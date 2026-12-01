@@ -341,12 +341,7 @@
   // Botão flutuante de WhatsApp (celular): aparece quando o botão do topo sai da tela e some no final
   var flut = document.getElementById('zap-flutuante');
   var topoVisivel = true, finalVisivel = false;
-  var topoFixo = document.getElementById('topo');
-  function atualizaFlut() {
-    flut.classList.toggle('mostra', !topoVisivel && !finalVisivel);
-    // No computador, o topo fixo troca o menu pela frase de segurança depois que os botões do hero saem da tela
-    topoFixo.classList.toggle('rolou', !topoVisivel);
-  }
+  function atualizaFlut() { flut.classList.toggle('mostra', !topoVisivel && !finalVisivel); }
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { topoVisivel = es[0].isIntersecting; atualizaFlut(); }).observe(document.querySelector('.hero .acoes'));
     new IntersectionObserver(function (es) { finalVisivel = es[0].isIntersecting; atualizaFlut(); }).observe(document.querySelector('.final'));
