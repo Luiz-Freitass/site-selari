@@ -44,6 +44,15 @@ p { margin: 0; }
 .btn-sec { background: transparent; color: var(--lua); border-color: var(--border); }
 .btn-sec:hover { border-color: var(--asa); }
 .seguranca { font-size: 14px; color: var(--neblina); }
+/* CTAs do meio da página: mesmo destino, estilo secundário (o amarelo cheio fica no topo, preço e final) */
+.cta-meio { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; }
+.cta-meio.centro { justify-content: center; text-align: center; }
+.cta-meio .btn-sec { border-color: rgba(255, 228, 92, .45); }
+.cta-meio .btn-sec:hover { border-color: var(--vagalume); box-shadow: 0 0 28px -6px var(--halo-forte); }
+.cta-meio p { font-size: 15px; color: var(--apoio); }
+.btn-peq { min-height: 42px; padding-inline: 18px; font-size: 15px; }
+.calc-res .btn { justify-self: start; margin-top: 10px; border-color: rgba(255, 228, 92, .45); }
+.calc-res .btn:hover { border-color: var(--vagalume); box-shadow: 0 0 28px -6px var(--halo-forte); }
 
 /* Topo */
 .topo { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(4, 6, 13, 0.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
@@ -467,6 +476,10 @@ footer .wrap { padding-block: 48px 40px; display: grid; gap: 28px; }
           </article>
         </div>
       </div>
+      <div class="cta-meio centro">
+        <a class="btn btn-sec" data-zap="numero" href="https://wa.me/?text=Oi%2C%20vi%20o%20site%20da%20Selari%20e%20quero%20o%20meu%20por%20R%24%20597.%20Meu%20Instagram%20%C3%A9%20%40" target="_blank" rel="noopener">Quero o meu por R$ 597</a>
+        <p>Metade agora, metade quando estiver pronto.</p>
+      </div>
     </div>
   </section>
 
@@ -482,6 +495,10 @@ footer .wrap { padding-block: 48px 40px; display: grid; gap: 28px; }
         <div class="passo"><b>2</b><h3>A gente monta</h3><p>Em até 3 dias úteis o seu site fica pronto, com a cara do seu perfil.</p></div>
         <div class="passo"><b>3</b><h3>Você aprova e ele vai ao ar</h3><p>Uma rodada de ajustes inclusa. Aprovou, paga a segunda parte e o site entra no seu endereço.</p></div>
       </div>
+      <div class="cta-meio">
+        <a class="btn btn-sec" data-zap="como" href="https://wa.me/?text=Oi%2C%20quero%20come%C3%A7ar%20meu%20site%20com%20a%20Selari.%20Meu%20Instagram%20%C3%A9%20%40" target="_blank" rel="noopener">Começar pelo WhatsApp</a>
+        <p>Leva 1 minuto: manda o seu Instagram.</p>
+      </div>
     </div>
   </section>
 
@@ -495,11 +512,11 @@ footer .wrap { padding-block: 48px 40px; display: grid; gap: 28px; }
       <div class="exemplos">
         <article class="exemplo">
           <div class="exemplo-capa nutri"><strong>Nutricionista</strong></div>
-          <div class="exemplo-info"><p>Serviços, consultas online, mapa e WhatsApp.</p><span class="em-breve">[link do exemplo]</span></div>
+          <div class="exemplo-info"><p>Serviços, consultas online, mapa e WhatsApp.</p><span class="em-breve">[link do exemplo]</span><a class="btn btn-sec btn-peq" data-zap="exemplo-nutri" href="https://wa.me/?text=Oi%2C%20vi%20o%20exemplo%20de%20nutricionista%20no%20site%20da%20Selari%20e%20quero%20um%20assim.%20Meu%20Instagram%20%C3%A9%20%40" target="_blank" rel="noopener">Quero um assim</a></div>
         </article>
         <article class="exemplo">
           <div class="exemplo-capa estetica"><strong>Clínica de estética</strong></div>
-          <div class="exemplo-info"><p>Procedimentos, fotos do espaço, mapa e WhatsApp.</p><span class="em-breve">[link do exemplo]</span></div>
+          <div class="exemplo-info"><p>Procedimentos, fotos do espaço, mapa e WhatsApp.</p><span class="em-breve">[link do exemplo]</span><a class="btn btn-sec btn-peq" data-zap="exemplo-estetica" href="https://wa.me/?text=Oi%2C%20vi%20o%20exemplo%20de%20cl%C3%ADnica%20de%20est%C3%A9tica%20no%20site%20da%20Selari%20e%20quero%20um%20assim.%20Meu%20Instagram%20%C3%A9%20%40" target="_blank" rel="noopener">Quero um assim</a></div>
         </article>
       </div>
     </div>
@@ -529,6 +546,7 @@ footer .wrap { padding-block: 48px 40px; display: grid; gap: 28px; }
           <strong id="calc-n">3</strong>
           <p id="calc-frase">atendimentos pagam o seu site inteiro.</p>
           <small>Conta feita só com o valor que você digitou: R$ 597 dividido pelo seu atendimento.</small>
+          <a class="btn btn-sec" id="calc-zap" data-zap="calculadora" href="https://wa.me/?text=Oi%2C%20vi%20o%20site%20da%20Selari%20e%20quero%20o%20meu.%20Meu%20Instagram%20%C3%A9%20%40" target="_blank" rel="noopener">Quero o meu site</a>
         </div>
       </div>
     </div>
@@ -605,6 +623,10 @@ footer .wrap { padding-block: 48px 40px; display: grid; gap: 28px; }
         <details><summary>Dá para mudar o site depois?</summary><p>Uma rodada de ajustes já está inclusa antes de ir ao ar. Mudanças depois disso a gente combina pelo WhatsApp.</p></details>
         <details><summary>Meu site vai aparecer no Google?</summary><p>O site é entregue pronto para o Google encontrar: título, descrição e endereço certos. A posição na busca depende de outros fatores, como a concorrência na sua cidade, e ninguém sério promete primeiro lugar.</p></details>
         <details><summary>Como é o pagamento?</summary><p>R$ 297 por Pix para começar. Os outros R$ 300 só quando o site estiver pronto, aprovado por você e no ar.</p></details>
+      </div>
+      <div class="cta-meio">
+        <p>Ficou alguma dúvida?</p>
+        <a class="btn btn-sec" data-zap="duvidas" href="https://wa.me/?text=Oi%2C%20vi%20o%20site%20da%20Selari%20e%20tenho%20uma%20d%C3%BAvida%3A%20" target="_blank" rel="noopener">Pergunta no WhatsApp</a>
       </div>
     </div>
   </section>
@@ -783,12 +805,20 @@ footer .wrap { padding-block: 48px 40px; display: grid; gap: 28px; }
   var campo = document.getElementById('valor-consulta');
   var n = document.getElementById('calc-n');
   var frase = document.getElementById('calc-frase');
+  var calcZap = document.getElementById('calc-zap');
+  var zapBase = 'https://wa.me/?text=';
   function calcula() {
     var v = parseFloat(String(campo.value).replace(',', '.'));
-    if (!v || v <= 0) { n.textContent = '?'; frase.textContent = 'Digite o valor de um atendimento.'; return; }
+    if (!v || v <= 0) {
+      n.textContent = '?'; frase.textContent = 'Digite o valor de um atendimento.';
+      calcZap.href = zapBase + encodeURIComponent('Oi, vi o site da Selari e quero o meu. Meu Instagram é @');
+      return;
+    }
     var q = Math.ceil(597 / v);
     n.textContent = q;
     frase.textContent = q === 1 ? 'atendimento paga o seu site inteiro.' : 'atendimentos pagam o seu site inteiro.';
+    // Botão no momento de maior vontade: repete o número da pessoa
+    calcZap.href = zapBase + encodeURIComponent('Oi, vi no site da Selari que ' + q + (q === 1 ? ' atendimento paga' : ' atendimentos pagam') + ' o site. Quero o meu. Meu Instagram é @');
   }
   campo.addEventListener('input', function () { calcula(); [].forEach.call(document.querySelectorAll('.atalhos button'), function (b) { b.classList.remove('ativo'); }); });
   [].forEach.call(document.querySelectorAll('.atalhos button'), function (b) {
