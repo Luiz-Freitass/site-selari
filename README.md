@@ -10,11 +10,11 @@ Abra `2026-11-30-prototipo-home.html` no navegador. É um arquivo só, sem insta
 
 - `2026-11-30-prototipo-home.html`: o protótipo atual.
 - `arquivo/`: versões anteriores do protótipo, guardadas a cada mudança.
-- `*.png`: fotos das ideias testadas (rastro do vagalume, abertura com o S, simulação do modo claro).
+- `*.png`: fotos das ideias testadas (rastro do vagalume, abertura com o S, simulação do modo claro, toque tech).
 - `2026-11-30-mockup-rastro-vagalume.*`: o desenho do rastro que fecha o S do logo.
 
 ## Pendências
 
 - Número do WhatsApp nos botões (hoje abrem o WhatsApp sem número).
-- Links dos sites de exemplo, fotos e textos do Júnior e do Márcio, CNPJ e domínio.
+- Links dos sites de exemplo, CNPJ e domínio.
 - Decidir se o site terá modo claro.

@@ -1,0 +1,947 @@
+<meta charset="utf-8">
+<title>Selari Home</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Sites para pequenos negócios: quem você é, serviços, endereço com mapa e botão de WhatsApp. R$ 597, sem mensalidade. Pronto em até 3 dias úteis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: uma noite em coluna única; cada seção é um horário, um rastro de vagalume desce pela lateral e acende o que passa. */
+:root {
+  --breu: #04060D;
+  --noite: #0A0F1F;
+  --raised: #0E1222;
+  --border: #1E2540;
+  --lua: #F3F5FB;
+  --asa: #C9D1E6;
+  --apoio: #B8C0D6;
+  --neblina: #8A93B0;
+  --vagalume: #FFE45C;
+  --halo: rgba(255, 228, 92, 0.14);
+  --halo-forte: rgba(255, 228, 92, 0.28);
+  --display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--breu); color: var(--lua); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--breu); }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.04em; line-height: 1.02; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+:focus-visible { outline: 2px solid var(--vagalume); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+.rotulo { font-family: var(--mono); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--neblina); }
+.hora { justify-self: start; width: max-content; display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.12em; color: var(--neblina); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; transition: color .6s, border-color .6s, box-shadow .6s; }
+.hora::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--neblina); transition: background .6s, box-shadow .6s; }
+.lit .hora { color: var(--vagalume); border-color: rgba(255, 228, 92, 0.35); }
+.lit .hora::before { background: var(--vagalume); box-shadow: 0 0 10px 3px var(--halo-forte); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding-inline: 26px; border-radius: 999px; font-family: var(--sans); font-weight: 600; font-size: 16px; text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: box-shadow .25s, transform .25s, background .25s; }
+.btn-principal { background: var(--vagalume); color: var(--noite); box-shadow: 0 0 0 0 var(--halo); }
+.btn-principal:hover { box-shadow: 0 0 32px 4px var(--halo-forte); transform: translateY(-1px); }
+.btn-sec { background: transparent; color: var(--lua); border-color: var(--border); }
+.btn-sec:hover { border-color: var(--asa); }
+.seguranca { font-size: 14px; color: var(--neblina); }
+
+/* Topo */
+.topo { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(4, 6, 13, 0.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+.topo .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.marca { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.marca span { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: -0.05em; }
+.menu { display: flex; gap: 28px; }
+.menu a { text-decoration: none; color: var(--apoio); font-size: 15px; }
+.menu a:hover { color: var(--lua); }
+.topo .btn { min-height: 42px; padding-inline: 18px; font-size: 15px; }
+@media (max-width: 860px) { .menu { display: none; } }
+
+/* Rastro do vagalume */
+.noite { position: relative; }
+.rastro { position: absolute; top: 0; bottom: 0; left: max(4px, calc(50% - 660px)); width: 64px; pointer-events: none; z-index: 1; }
+.rastro svg { width: 100%; height: 100%; display: block; overflow: visible; }
+@media (max-width: 1279px) { .rastro { display: none; } }
+/* Espaço onde o rastro fecha o S do logo, só no computador */
+.s-lugar { display: none; }
+@media (min-width: 1280px) { .s-lugar { display: block; width: 260px; height: 400px; margin-bottom: -8px; } }
+
+/* Vagalume que voa no celular e no tablet: desce pela margem esquerda, deixa pontinhos e pousa em cada horário */
+.voo { display: none; position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; transition: opacity .3s; pointer-events: none; z-index: 3; will-change: transform; }
+.voo svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.luz { animation: pulsa 1.6s ease-in-out infinite; transform-origin: 0px 36px; }
+/* Asas batendo: animação simples do navegador, leve. Voando bate rápido; pousado, devagar (--bate). */
+.asa { transform-origin: 0px -6px; animation: bate-e var(--bate, .14s) ease-in-out infinite alternate; }
+.asa-d { animation-name: bate-d; }
+@keyframes bate-e { from { transform: rotate(10deg); opacity: .9; } to { transform: rotate(-26deg) scaleY(.82); opacity: .55; } }
+@keyframes bate-d { from { transform: rotate(-10deg); opacity: .9; } to { transform: rotate(26deg) scaleY(.82); opacity: .55; } }
+@keyframes pulsa { 50% { opacity: .55; transform: scale(.82); } }
+.brilho { position: absolute; left: 0; top: 0; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: var(--vagalume); box-shadow: 0 0 8px 2px var(--halo-forte); pointer-events: none; z-index: 3; animation: apaga 1.5s ease-out forwards; }
+@keyframes apaga { from { opacity: .9; } to { opacity: 0; transform: scale(.3); } }
+@media (max-width: 1279px) {
+  .voo { display: block; }
+  :root { --gutter-l: max(30px, env(safe-area-inset-left, 0px)); --gutter-r: max(22px, env(safe-area-inset-right, 0px)); }
+}
+
+section { position: relative; z-index: 2; padding-block: clamp(72px, 10vw, 128px); }
+.cabeca { display: grid; gap: 18px; max-width: 760px; margin-bottom: 48px; }
+.cabeca h2 { font-size: clamp(34px, 5vw, 56px); }
+.cabeca p { color: var(--apoio); font-size: 18px; max-width: 62ch; }
+
+/* Hero */
+.hero { padding-block: clamp(56px, 8vw, 104px) clamp(72px, 9vw, 120px); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 56px; align-items: center; }
+.hero-texto { display: grid; gap: 26px; min-width: 0; }
+.nicho { font-family: var(--mono); font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--neblina); }
+.nicho b { color: var(--vagalume); font-weight: 500; display: inline-block; transition: opacity .35s, transform .35s; }
+.nicho b.sai { opacity: 0; transform: translateY(-6px); }
+.hero h1 { font-size: clamp(44px, 7.2vw, 88px); letter-spacing: -0.05em; }
+.hero h1 em { font-style: normal; color: var(--vagalume); text-shadow: 0 0 36px var(--halo-forte); }
+.hero-sub { font-size: 19px; color: var(--apoio); max-width: 54ch; }
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+@media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } }
+
+/* Celular */
+.palco { display: flex; flex-direction: column; align-items: center; gap: 18px; position: relative; }
+.palco::before { content: ""; position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, var(--halo) 0%, transparent 70%); top: 12%; }
+.celular { position: relative; width: 272px; max-width: 100%; min-height: 0; aspect-ratio: 272 / 560; border-radius: 40px; background: #000; border: 1px solid #2A3254; padding: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.tela { position: relative; width: 100%; height: 100%; border-radius: 31px; overflow: hidden; background: #F7F4EE; color: #23302A; }
+.tela-rola { animation: rolar 11s ease-in-out infinite; transition: opacity .3s; }
+.tela-rola.troca { opacity: 0; }
+.tela { --c1: #DCE6D8; --c2: #B9CCB3; --c3: #9DB596; }
+@keyframes rolar { 0%, 14% { transform: translateY(0); } 62%, 88% { transform: translateY(var(--rolar, -468px)); } 100% { transform: translateY(0); } }
+.ms { font-family: var(--sans); font-size: 11px; line-height: 1.45; }
+.ms-topo { display: flex; justify-content: space-between; align-items: center; padding: 30px 16px 10px; font-weight: 600; font-size: 11px; }
+.ms-topo i { width: 16px; height: 2px; background: #23302A; box-shadow: 0 5px 0 #23302A; display: block; }
+.ms-hero { margin: 0 12px; border-radius: 16px; background: var(--c1); transition: background .3s; height: 168px; position: relative; overflow: hidden; }
+.ms-hero::before { content: ""; position: absolute; width: 96px; height: 96px; border-radius: 50%; background: var(--c2); right: 18px; top: 26px; }
+.ms-hero::after { content: ""; position: absolute; width: 150px; height: 90px; border-radius: 80px 80px 0 0; background: var(--c3); right: -6px; bottom: 0; }
+.ms-corpo { padding: 14px 16px; display: grid; gap: 8px; }
+.ms-nome { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -0.03em; line-height: 1.05; color: #1C2A22; }
+.ms-cargo { color: #5A6B60; }
+.ms-sec { font-weight: 600; font-size: 12px; margin-top: 8px; color: #1C2A22; }
+.ms-serv { display: grid; gap: 6px; }
+.ms-serv div { background: #fff; border-radius: 10px; padding: 9px 11px; border: 1px solid #E6E1D6; }
+.ms-mapa { height: 96px; border-radius: 12px; background-color: #E8EDE4; background-image: linear-gradient(#D6DED0 1px, transparent 1px), linear-gradient(90deg, #D6DED0 1px, transparent 1px); background-size: 18px 18px; position: relative; }
+.ms-mapa::after { content: ""; position: absolute; left: 50%; top: 38%; width: 14px; height: 14px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #C0563E; }
+.ms-zap { margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border-radius: 999px; background: #1F7A4D; color: #fff; font-weight: 600; position: relative; }
+.ms-zap::after { content: ""; position: absolute; inset: -6px; border-radius: 999px; border: 2px solid var(--vagalume); opacity: 0; animation: toque 11s ease-out infinite; }
+@keyframes toque { 0%, 66% { opacity: 0; transform: scale(.9); } 70% { opacity: 1; transform: scale(1); box-shadow: 0 0 24px 6px var(--halo-forte); } 86% { opacity: 1; } 92%, 100% { opacity: 0; } }
+.ms-rodape { padding: 14px 16px 30px; color: #7A887E; font-size: 10px; }
+.abas { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 360px; position: relative; z-index: 2; }
+.abas button { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--neblina); background: var(--raised); border: 1px solid var(--border); border-radius: 999px; padding: 6px 11px; cursor: pointer; transition: color .2s, border-color .2s, box-shadow .2s; }
+.abas button:hover { color: var(--lua); }
+.abas button[aria-selected="true"] { color: var(--vagalume); border-color: rgba(255, 228, 92, .45); box-shadow: 0 0 18px -4px var(--halo-forte); }
+.etiqueta-exemplo { position: absolute; top: 18px; right: -8px; z-index: 3; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; background: var(--raised); border: 1px solid var(--border); color: var(--apoio); padding: 4px 10px; border-radius: 999px; }
+
+/* Problema: busca no Google */
+.duas { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
+@media (max-width: 900px) { .duas { grid-template-columns: 1fr; } }
+.busca { background: var(--noite); border: 1px solid var(--border); border-radius: 20px; padding: 20px; display: grid; gap: 14px; min-width: 0; }
+.campo { display: flex; align-items: center; gap: 10px; border: 1px solid var(--border); border-radius: 999px; padding: 12px 16px; font-size: 15px; color: var(--lua); background: var(--raised); }
+.campo svg { flex-shrink: 0; }
+.cursor { display: inline-block; width: 1px; height: 18px; background: var(--vagalume); vertical-align: middle; animation: pisca 1s steps(1) infinite; }
+@keyframes pisca { 50% { opacity: 0; } }
+.result { border-radius: 14px; padding: 14px 16px; display: grid; gap: 4px; border: 1px solid transparent; min-width: 0; }
+.result small { font-size: 13px; color: var(--neblina); overflow-wrap: anywhere; }
+.result strong { font-size: 17px; font-weight: 500; }
+.result p { font-size: 14px; color: var(--apoio); }
+.result.aceso { background: var(--raised); border-color: rgba(255, 228, 92, 0.3); box-shadow: 0 0 40px -10px var(--halo-forte); }
+.result.aceso strong { color: var(--vagalume); }
+.result.apagado { opacity: .42; border-color: var(--border); border-style: dashed; }
+.nota-apagado { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--neblina); text-transform: uppercase; }
+.problema-texto { display: grid; gap: 20px; }
+.problema-texto h2 { font-size: clamp(34px, 5vw, 56px); }
+.problema-texto p { color: var(--apoio); font-size: 18px; }
+
+/* Número gigante */
+.numero .hora, .final .hora { justify-self: center; }
+.numero .wrap { display: grid; justify-items: center; text-align: center; gap: 22px; }
+.numero-vagalume { width: 120px; height: 120px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 80px 10px var(--halo); }
+.preco-gigante { font-size: clamp(64px, 14vw, 176px); letter-spacing: -0.06em; line-height: .9; }
+.preco-gigante span { color: var(--vagalume); text-shadow: 0 0 60px var(--halo-forte); }
+.numero p { color: var(--apoio); font-size: 19px; }
+
+/* Cartões */
+.cartoes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1000px) { .cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .cartoes { grid-template-columns: 1fr; } }
+.cartao { background: var(--raised); border: 1px solid var(--border); border-radius: 20px; padding: 26px; display: grid; gap: 12px; align-content: start; }
+.cartao h3 { font-size: 22px; letter-spacing: -0.03em; }
+.cartao p { color: var(--apoio); font-size: 15px; }
+.icone { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--halo); color: var(--vagalume); }
+.icone svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Brilho ao passar o mouse: o cartão "acende" */
+.cartao, .exemplo, .plano, .pessoa, .faq details { transition: border-color .3s, box-shadow .3s, transform .3s; }
+@media (hover: hover) {
+  .cartao:hover, .exemplo:hover, .plano:hover, .pessoa:hover, .faq details:hover { border-color: rgba(255, 228, 92, .35); box-shadow: 0 0 44px -14px var(--halo-forte); }
+  .cartao:hover, .exemplo:hover { transform: translateY(-2px); }
+}
+
+/* Passos */
+.passos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: passo; }
+@media (max-width: 860px) { .passos { grid-template-columns: 1fr; } }
+.passo { border-top: 1px solid var(--border); padding-top: 22px; display: grid; gap: 10px; }
+.passo b { font-family: var(--mono); font-weight: 500; color: var(--vagalume); font-size: 14px; letter-spacing: .12em; }
+.passo h3 { font-size: 24px; letter-spacing: -0.03em; }
+.passo p { color: var(--apoio); font-size: 16px; }
+
+/* Exemplos */
+.exemplos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .exemplos { grid-template-columns: 1fr; } }
+.exemplo { background: var(--raised); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; display: grid; }
+.exemplo-capa { height: 220px; position: relative; display: flex; align-items: flex-end; padding: 20px; overflow: hidden; }
+.exemplo-capa.nutri { background: #DCE6D8; color: #1C2A22; }
+.exemplo-capa.estetica { background: #EADBD3; color: #3A2420; }
+.exemplo-capa::before { content: ""; position: absolute; right: -30px; top: -30px; width: 200px; height: 200px; border-radius: 50%; background: rgba(255,255,255,.4); }
+.exemplo-capa strong { position: relative; font-family: var(--display); font-size: 30px; letter-spacing: -0.03em; line-height: 1; }
+.exemplo-info { padding: 20px 22px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.exemplo-info p { color: var(--apoio); font-size: 15px; }
+.em-breve { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--neblina); border: 1px dashed var(--border); border-radius: 999px; padding: 8px 14px; }
+
+/* Calculadora */
+.calc { background: var(--noite); border: 1px solid var(--border); border-radius: 24px; padding: clamp(24px, 4vw, 44px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+@media (max-width: 760px) { .calc { grid-template-columns: 1fr; } }
+.calc label { display: grid; gap: 10px; font-size: 15px; color: var(--apoio); }
+.calc-campo { display: flex; align-items: center; gap: 8px; border: 1px solid var(--border); background: var(--raised); border-radius: 14px; padding: 6px 18px; }
+.calc-campo span { font-family: var(--mono); color: var(--neblina); }
+.calc input { width: 100%; background: transparent; border: 0; color: var(--lua); font-family: var(--display); font-weight: 700; font-size: 40px; letter-spacing: -0.03em; padding: 6px 0; font-variant-numeric: tabular-nums; }
+.calc input:focus { outline: none; }
+.calc-campo:focus-within { border-color: var(--vagalume); }
+.calc-entrada { display: grid; gap: 14px; }
+.atalhos { display: flex; flex-wrap: wrap; gap: 6px; }
+.atalhos button { font-family: var(--sans); font-size: 13px; color: var(--apoio); background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; cursor: pointer; transition: color .2s, border-color .2s; }
+.atalhos button:hover, .atalhos button.ativo { color: var(--vagalume); border-color: rgba(255, 228, 92, .45); }
+.atalhos-nota { color: var(--neblina); font-size: 12px; }
+.calc-res { display: grid; gap: 8px; }
+.calc-res strong { font-family: var(--display); font-size: clamp(56px, 8vw, 96px); letter-spacing: -0.05em; line-height: .9; color: var(--vagalume); font-variant-numeric: tabular-nums; }
+.calc-res p { color: var(--apoio); }
+.calc-res small { color: var(--neblina); font-size: 13px; }
+
+/* Preço */
+.planos { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 16px; align-items: stretch; }
+@media (max-width: 860px) { .planos { grid-template-columns: 1fr; } }
+.plano { border: 1px solid var(--border); border-radius: 24px; padding: clamp(24px, 4vw, 40px); display: grid; gap: 22px; align-content: start; background: var(--raised); }
+.plano.destaque { border-color: rgba(255, 228, 92, 0.45); box-shadow: 0 0 60px -20px var(--halo-forte); }
+.plano h3 { font-size: 26px; letter-spacing: -0.03em; }
+.plano .valor { font-family: var(--display); font-weight: 700; font-size: 64px; letter-spacing: -0.05em; line-height: 1; }
+.plano .valor small { font-family: var(--sans); font-weight: 400; font-size: 16px; letter-spacing: 0; color: var(--neblina); margin-left: 6px; }
+.lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lista li { display: flex; gap: 12px; align-items: flex-start; color: var(--apoio); }
+.lista svg { flex-shrink: 0; width: 20px; height: 20px; margin-top: 3px; fill: none; stroke: var(--vagalume); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.parcelas { font-size: 15px; color: var(--apoio); border-top: 1px solid var(--border); padding-top: 18px; }
+.parcelas b { color: var(--lua); font-weight: 600; }
+
+/* Comparação */
+.tabela-box { overflow-x: auto; border: 1px solid var(--border); border-radius: 20px; }
+table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 16px 18px; border-bottom: 1px solid var(--border); vertical-align: top; }
+thead th { font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--neblina); background: var(--noite); }
+tbody th { font-weight: 500; color: var(--lua); }
+td { color: var(--apoio); }
+tr:last-child th, tr:last-child td { border-bottom: 0; }
+tr.selari th, tr.selari td { background: rgba(255, 228, 92, 0.06); color: var(--lua); }
+tr.selari th { color: var(--vagalume); }
+
+/* Blocos que antes eram seções separadas */
+.numero-cartoes { justify-self: stretch; text-align: left; margin-top: 28px; }
+.bloco-extra { margin-top: clamp(56px, 8vw, 96px); }
+.sub-titulo { font-size: clamp(26px, 4vw, 40px); }
+.comparar { margin-top: 40px; }
+.comparar > summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--raised); padding: 18px 22px; font-family: var(--display); font-weight: 700; font-size: clamp(20px, 3vw, 28px); letter-spacing: -0.03em; }
+.comparar > summary::-webkit-details-marker { display: none; }
+.comparar > summary::after { content: "+"; font-family: var(--mono); font-weight: 400; color: var(--vagalume); font-size: 20px; }
+.comparar[open] > summary { margin-bottom: 16px; }
+.comparar[open] > summary::after { content: "−"; }
+
+/* Pessoas */
+.pessoas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 700px) { .pessoas { grid-template-columns: 1fr; } }
+.pessoa { display: flex; gap: 20px; align-items: center; background: var(--raised); border: 1px solid var(--border); border-radius: 20px; padding: 22px; }
+.foto { width: 88px; height: 88px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; border: 1px dashed var(--neblina); color: var(--neblina); font-family: var(--mono); font-size: 11px; text-align: center; line-height: 1.3; }
+.pessoa h3 { font-size: 22px; letter-spacing: -0.03em; }
+.pessoa p { color: var(--apoio); font-size: 15px; }
+
+.nao-e { margin-top: 40px; border: 1px dashed var(--border); border-radius: 20px; padding: 24px 26px; display: grid; gap: 10px; }
+.nao-e h3 { font-size: 20px; letter-spacing: -0.02em; }
+.nao-e p { color: var(--apoio); font-size: 15px; }
+
+/* FAQ */
+.faq { display: grid; gap: 10px; max-width: 820px; }
+.faq details { border: 1px solid var(--border); border-radius: 16px; background: var(--raised); }
+.faq summary { cursor: pointer; list-style: none; padding: 20px 22px; font-weight: 500; font-size: 17px; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-family: var(--mono); color: var(--vagalume); font-size: 20px; line-height: 1; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { padding: 0 22px 20px; color: var(--apoio); font-size: 16px; }
+
+/* Final */
+.final { text-align: center; }
+.final .wrap { display: grid; justify-items: center; gap: 24px; }
+.final h2 { font-size: clamp(38px, 6vw, 72px); max-width: 16ch; }
+.final h2 em { font-style: normal; color: var(--vagalume); text-shadow: 0 0 40px var(--halo-forte); }
+.final p { color: var(--apoio); font-size: 18px; }
+
+/* Botão flutuante (só no celular): aparece depois do topo e some no final */
+.zap-flutuante { display: none; }
+@media (max-width: 860px) {
+  .zap-flutuante { display: inline-flex; align-items: center; gap: 8px; position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 30; min-height: 50px; padding: 0 20px; border-radius: 999px; background: var(--vagalume); color: var(--noite); font-weight: 600; font-size: 15px; text-decoration: none; box-shadow: 0 0 30px 2px var(--halo-forte), 0 10px 30px rgba(0,0,0,.5); opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .3s, transform .3s; }
+  .zap-flutuante.mostra { opacity: 1; transform: none; pointer-events: auto; }
+}
+
+/* Rodapé */
+footer { position: relative; z-index: 2; border-top: 1px solid var(--border); background: var(--noite); }
+footer .wrap { padding-block: 48px 40px; display: grid; gap: 28px; }
+.rodape-linha { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; }
+.rodape-linha p { color: var(--neblina); font-size: 14px; }
+.segmentos summary { cursor: pointer; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--neblina); }
+.segmentos ul { list-style: none; padding: 16px 0 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.segmentos li { font-size: 14px; color: var(--apoio); }
+.selo { font-family: var(--mono); font-size: 12px; color: var(--neblina); letter-spacing: .06em; }
+
+/* Celular: página mais curta (tabela vira cartões, menos espaço entre seções, cartões 2 a 2) */
+@media (max-width: 700px) {
+  section { padding-block: 56px; }
+  .hero { padding-block: 40px 56px; }
+  .cabeca { margin-bottom: 28px; gap: 14px; }
+  .tabela-box { border: 0; overflow: visible; border-radius: 0; }
+  table { min-width: 0; }
+  thead { display: none; }
+  table, tbody, tbody th, td { display: block; }
+  tbody tr { border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; background: var(--raised); }
+  tbody th { padding: 0 0 6px; border: 0; font-size: 17px; }
+  tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+  tbody th { grid-column: 1 / -1; padding: 0; }
+  td { padding: 0; border: 0; font-size: 14px; line-height: 1.35; }
+  td::before { content: attr(data-rotulo); display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--neblina); margin-bottom: 2px; }
+  .exemplo-capa { height: 120px; }
+  .celular { width: 230px; }
+  .plano { gap: 16px; padding: 22px; }
+  .plano .valor { font-size: 52px; }
+  .lista { gap: 6px; }
+  .lista li { font-size: 15px; line-height: 1.45; }
+  .comparar { margin-top: 24px; }
+  .nao-e { margin-top: 24px; padding: 18px 20px; }
+  .plano:not(.destaque) .lista { display: flex; flex-wrap: wrap; gap: 8px; }
+  .plano:not(.destaque) .lista li { border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+  .plano:not(.destaque) .lista svg { display: none; }
+  tr.selari { border-color: rgba(255, 228, 92, .45); background: rgba(255, 228, 92, .06); }
+  tr.selari th, tr.selari td { background: transparent; }
+}
+@media (max-width: 520px) {
+  .cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cartao { padding: 16px; gap: 8px; border-radius: 16px; }
+  .cartao h3 { font-size: 16px; }
+  .cartao p { font-size: 13px; line-height: 1.45; }
+  .icone { width: 36px; height: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tela-rola, .ms-zap::after, .cursor { animation: none; }
+  .nicho b, .hora, .hora::before { transition: none; }
+  .voo, .brilho, .zap-flutuante { transition: none; }
+  .voo, .brilho { display: none !important; }
+  .asa, .luz { animation: none; }
+  .tela-rola.troca { opacity: 1; }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="vagalume" viewBox="0 0 400 400"><rect width="400" height="400" fill="#0A0F1F"/><circle cx="96" cy="72" r="2.5" fill="#C9D1E6" opacity="0.5"/><circle cx="330" cy="300" r="2" fill="#C9D1E6" opacity="0.4"/><circle cx="70" cy="330" r="2" fill="#C9D1E6" opacity="0.35"/><path d="M220,180 C166,162 106,184 122,232 C136,274 252,248 252,302 C252,346 168,354 126,328" fill="none" stroke="#FFE45C" stroke-width="17" stroke-linecap="round" stroke-dasharray="0.1 29"/><g transform="translate(264 126) rotate(55) scale(1.08)"><circle cx="0" cy="34" r="62" fill="#FFE45C" opacity="0.14"/><circle cx="0" cy="34" r="40" fill="#FFE45C" opacity="0.24"/><ellipse cx="-24" cy="2" rx="20" ry="44" transform="rotate(-18 -24 2)" fill="#DDE6FF" opacity="0.5"/><ellipse cx="24" cy="2" rx="20" ry="44" transform="rotate(18 24 2)" fill="#DDE6FF" opacity="0.5"/><ellipse cx="0" cy="36" rx="18" ry="28" fill="#FFE45C"/><ellipse cx="0" cy="-10" rx="16" ry="16" fill="#C9D1E6"/><circle cx="0" cy="-34" r="11" fill="#C9D1E6"/><path d="M-5,-42 C-12,-56 -18,-60 -24,-62 M5,-42 C12,-56 18,-60 24,-62" stroke="#C9D1E6" stroke-width="5" fill="none" stroke-linecap="round"/></g></symbol>
+    <symbol id="vagalume-compacto" viewBox="0 0 400 400"><rect width="400" height="400" fill="#0A0F1F"/><circle cx="148" cy="282" r="20" fill="#FFE45C"/><circle cx="100" cy="330" r="15" fill="#FFE45C" opacity="0.75"/><circle cx="62" cy="370" r="11" fill="#FFE45C" opacity="0.5"/><g transform="translate(232 172) rotate(45) scale(1.75)"><circle cx="0" cy="34" r="48" fill="#FFE45C" opacity="0.18"/><ellipse cx="-24" cy="2" rx="20" ry="44" transform="rotate(-18 -24 2)" fill="#DDE6FF" opacity="0.55"/><ellipse cx="24" cy="2" rx="20" ry="44" transform="rotate(18 24 2)" fill="#DDE6FF" opacity="0.55"/><ellipse cx="0" cy="36" rx="18" ry="28" fill="#FFE45C"/><ellipse cx="0" cy="-10" rx="16" ry="16" fill="#C9D1E6"/><circle cx="0" cy="-34" r="11" fill="#C9D1E6"/></g></symbol>
+    <symbol id="vagalume-voo" viewBox="-70 -34 140 140"><g class="luz"><circle cx="0" cy="36" r="56" fill="#FFE45C" opacity="0.16"/><circle cx="0" cy="36" r="34" fill="#FFE45C" opacity="0.26"/></g><g class="asa asa-e"><ellipse cx="-24" cy="2" rx="20" ry="44" transform="rotate(-18 -24 2)" fill="#DDE6FF" opacity="0.6"/></g><g class="asa asa-d"><ellipse cx="24" cy="2" rx="20" ry="44" transform="rotate(18 24 2)" fill="#DDE6FF" opacity="0.6"/></g><ellipse cx="0" cy="36" rx="18" ry="28" fill="#FFE45C"/><ellipse cx="0" cy="-10" rx="16" ry="16" fill="#C9D1E6"/><circle cx="0" cy="-34" r="11" fill="#C9D1E6"/><path d="M-5,-42 C-12,-56 -18,-60 -24,-62 M5,-42 C12,-56 18,-60 24,-62" stroke="#C9D1E6" stroke-width="5" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+  </defs>
+</svg>
+
+<header class="topo" id="topo">
+  <div class="wrap">
+    <a class="marca" href="#topo" aria-label="Selari, início">
+      <svg width="36" height="36" style="border-radius:50%" aria-hidden="true"><use href="#vagalume-compacto"/></svg>
+      <span>selari</span>
+    </a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#como">Como funciona</a>
+      <a href="#exemplos">Exemplos</a>
+      <a href="#preco">Preço</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn btn-principal" data-zap="topo" href="https://wa.me/?text=Oi%2C%20vi%20o%20site%20da%20Selari%20e%20quero%20o%20meu.%20Meu%20Instagram%20%C3%A9%20%40" target="_blank" rel="noopener">Quero meu site</a>
+  </div>
+</header>
+
+<main class="noite" id="noite">
+  <div class="rastro" aria-hidden="true"><svg id="rastro-svg"></svg></div>
+  <div class="voo" id="voo" aria-hidden="true"><svg><use href="#vagalume-voo"/></svg></div>
+
+  <!-- 19h00 · Hero -->
+  <section class="hero lit" aria-labelledby="h-hero">
+    <div class="wrap">
+      <div class="hero-texto">
+        <span class="hora">19h00</span>
+        <p class="nicho">Sites para <b id="nicho-palavra">nutricionistas</b></p>
+        <h1 id="h-hero">Quem te procura no Google precisa <em>te achar</em>.</h1>
+        <p class="hero-sub">Um site com a cara do seu Instagram: quem você é, seus serviços, endereço com mapa e um botão direto para o seu WhatsApp. Pronto em até 3 dias úteis.</p>
+        <div class="acoes">
+          <a class="btn btn-principal" data-zap="hero" href="https://wa.me/?text=Oi%2C%20vi%20o%20site%20da%20Selari%20e%20quero%20o%20meu.%20Meu%20Instagram%20%C3%A9%20%40" target="_blank" rel="noopener">Quero meu site</a>
+          <a class="btn btn-sec" href="#exemplos">Ver exemplos</a>
+        </div>
+        <p class="seguranca">Sem mensalidade. R$ 597, uma vez.</p>
+      </div>
+      <div class="palco">
+        <span class="etiqueta-exemplo">Exemplo</span>
+        <div class="celular" id="celular" role="img" aria-label="Celular mostrando um site de exemplo para nutricionistas, rolando até o botão de WhatsApp">
+          <div class="tela">
+            <div class="tela-rola ms">
+              <div class="ms-topo"><span id="ms-marca">Ana Lima</span><i></i></div>
+              <div class="ms-hero"></div>
+              <div class="ms-corpo">
+                <div class="ms-nome" id="ms-nome">Nutrição que cabe na sua rotina</div>
+                <div class="ms-cargo" id="ms-cargo">Nutricionista · consultas presenciais e online</div>
+                <div class="ms-sec">Atendimentos</div>
+                <div class="ms-serv" id="ms-serv"><div>Emagrecimento com acompanhamento</div><div>Nutrição esportiva</div><div>Gestantes e pós-parto</div></div>
+                <div class="ms-sec">Onde atendo</div>
+                <div class="ms-mapa"></div>
+                <div class="ms-cargo">Rua das Palmeiras, 120 · Centro</div>
+                <div class="ms-zap" id="ms-zap">Agendar pelo WhatsApp</div>
+              </div>
+              <div class="ms-rodape">Seg a sex, 8h às 18h</div>
+            </div>
+          </div>
+        </div>
+        <div class="abas" id="abas" role="tablist" aria-label="Ver o exemplo de outro ramo"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 23h47 · Problema -->
+  <section aria-labelledby="h-prob">
+    <div class="wrap duas">
+      <div class="problema-texto">
+        <span class="hora">23h47</span>
+        <h2 id="h-prob">Alguém pesquisa o que você faz. E acha a concorrência.</h2>
+        <p>Perfil no Instagram e link na bio não mostram seus serviços nem seu endereço para quem pesquisa no Google. Quem não te acha, chama outra pessoa.</p>
+      </div>
+      <div class="busca" aria-label="Exemplo de busca no Google">
+        <div class="campo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <span><span id="busca-termo">nutricionista</span> perto de mim</span><span class="cursor"></span>
+        </div>
+        <div class="result aceso">
+          <small>concorrente.com.br</small>
+          <strong><span id="busca-titulo">Nutricionista</span> no Centro · Agende pelo WhatsApp</strong>
+          <p>Serviços, horários, endereço com mapa e botão para conversar.</p>
+        </div>
+        <div class="result apagado">
+          <small>instagram.com/seuperfil</small>
+          <strong>Seu perfil</strong>
+          <p>Fotos e posts. Sem serviços, sem endereço, sem horário.</p>
+        </div>
+        <span class="nota-apagado">Você, hoje: no escuro</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 00h12 · Número -->
+  <section class="numero" aria-labelledby="h-num">
+    <div class="wrap">
+      <span class="hora">00h12</span>
+      <div class="numero-vagalume"><svg width="120" height="120" aria-hidden="true"><use href="#vagalume"/></svg></div>
+      <h2 id="h-num" class="preco-gigante">R$ 597. <span>Uma vez.</span></h2>
+      <p>Sem mensalidade. Domínio do primeiro ano incluso.</p>
+      <div class="numero-cartoes">
+        <div class="cartoes">
+          <article class="cartao">
+            <div class="icone"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg></div>
+            <h3>Sem mensalidade</h3>
+            <p>Você paga o site uma vez. A hospedagem não cobra por mês.</p>
+          </article>
+          <article class="cartao">
+            <div class="icone"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div>
+            <h3>Pronto em até 3 dias úteis</h3>
+            <p>Contados a partir do dia em que você manda fotos e informações.</p>
+          </article>
+          <article class="cartao">
+            <div class="icone"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 15l-5-4.5L6 19"/></svg></div>
+            <h3>Você manda as fotos, a gente monta</h3>
+            <p>Nada de aprender ferramenta nem perder noite arrastando bloco.</p>
+          </article>
+          <article class="cartao">
+            <div class="icone"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 8h7M12 16h7"/><circle cx="5" cy="8" r="1.5"/><circle cx="19" cy="16" r="1.5"/></svg></div>
+            <h3>Metade agora, metade no ar</h3>
+            <p>R$ 297 para começar e R$ 300 só com o site pronto, aprovado e no ar.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02h00 · Como funciona -->
+  <section id="como" aria-labelledby="h-como">
+    <div class="wrap">
+      <div class="cabeca">
+        <span class="hora">02h00</span>
+        <h2 id="h-como">Como funciona</h2>
+        <p>Três passos. Você cuida dos seus clientes enquanto isso.</p>
+      </div>
+      <div class="passos">
+        <div class="passo"><b>1</b><h3>Você chama no WhatsApp</h3><p>Manda o seu Instagram, fotos e as informações do seu trabalho.</p></div>
+        <div class="passo"><b>2</b><h3>A gente monta</h3><p>Em até 3 dias úteis o seu site fica pronto, com a cara do seu perfil.</p></div>
+        <div class="passo"><b>3</b><h3>Você aprova e ele vai ao ar</h3><p>Uma rodada de ajustes inclusa. Aprovou, paga a segunda parte e o site entra no seu endereço.</p></div>
+      </div>
+      <div class="bloco-extra">
+        <div class="cabeca">
+          <h3 class="sub-titulo" id="h-pessoas">Quem monta o seu site</h3>
+          <p>Gente de verdade, no WhatsApp, do primeiro oi até o site no ar.</p>
+        </div>
+        <div class="pessoas">
+          <div class="pessoa"><div class="foto">[foto do Júnior]</div><div><h3>Júnior</h3><p>[uma linha sobre o Júnior]</p></div></div>
+          <div class="pessoa"><div class="foto">[foto do Márcio]</div><div><h3>Márcio</h3><p>[uma linha sobre o Márcio]</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03h00 · Exemplos -->
+  <section id="exemplos" aria-labelledby="h-ex">
+    <div class="wrap">
+      <div class="cabeca">
+        <span class="hora">03h00</span>
+        <h2 id="h-ex">Veja como fica</h2>
+        <p>Sites de exemplo, do jeito que entregamos. Abra no celular, que é onde o seu cliente vai ver.</p>
+      </div>
+      <div class="exemplos">
+        <article class="exemplo">
+          <div class="exemplo-capa nutri"><strong>Nutricionista</strong></div>
+          <div class="exemplo-info"><p>Serviços, consultas online, mapa e WhatsApp.</p><span class="em-breve">[link do exemplo]</span></div>
+        </article>
+        <article class="exemplo">
+          <div class="exemplo-capa estetica"><strong>Clínica de estética</strong></div>
+          <div class="exemplo-info"><p>Procedimentos, fotos do espaço, mapa e WhatsApp.</p><span class="em-breve">[link do exemplo]</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04h00 · Calculadora -->
+  <section aria-labelledby="h-calc">
+    <div class="wrap">
+      <div class="cabeca">
+        <span class="hora">04h00</span>
+        <h2 id="h-calc">Quantos clientes pagam o seu site?</h2>
+      </div>
+      <div class="calc">
+        <div class="calc-entrada">
+          <label for="valor-consulta">Quanto você cobra por consulta ou atendimento?
+            <span class="calc-campo"><span>R$</span><input id="valor-consulta" type="number" inputmode="numeric" min="1" step="1" value="200"></span>
+          </label>
+          <div class="atalhos" aria-label="Atalhos com valores de exemplo">
+            <button type="button" data-v="200">Consulta de nutri</button>
+            <button type="button" data-v="50">Corte de cabelo</button>
+            <button type="button" data-v="150">Sessão de terapia</button>
+            <button type="button" data-v="180">Limpeza de pele</button>
+            <button type="button" data-v="300">Consulta jurídica</button>
+          </div>
+          <small class="atalhos-nota">Os atalhos usam valores de exemplo. Troque pelo seu.</small>
+        </div>
+        <div class="calc-res" aria-live="polite">
+          <strong id="calc-n">3</strong>
+          <p id="calc-frase">atendimentos pagam o seu site inteiro.</p>
+          <small>Conta feita só com o valor que você digitou: R$ 597 dividido pelo seu atendimento.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05h00 · Preço -->
+  <section id="preco" aria-labelledby="h-preco">
+    <div class="wrap">
+      <div class="cabeca">
+        <span class="hora">05h00</span>
+        <h2 id="h-preco">Preço na mesa</h2>
+        <p>Sem plano escondido e sem letra miúda.</p>
+      </div>
+      <div class="planos">
+        <article class="plano destaque">
+          <div><p class="rotulo">Site de uma página</p></div>
+          <p class="valor">R$ 597<small>pagamento único</small></p>
+          <ul class="lista">
+            <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Feito para celular, ótimo no computador</li>
+            <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Quem você é, serviços e fotos</li>
+            <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Endereço com mapa do Google</li>
+            <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Botão direto para o seu WhatsApp</li>
+            <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Domínio do primeiro ano incluso</li>
+            <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Hospedagem sem mensalidade</li>
+            <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Uma rodada de ajustes</li>
+          </ul>
+          <p class="parcelas"><b>R$ 297</b> para começar e <b>R$ 300</b> com o site pronto, aprovado e no ar. Por Pix.</p>
+          <a class="btn btn-principal" data-zap="preco" href="https://wa.me/?text=Oi%2C%20vi%20o%20site%20da%20Selari%20e%20quero%20o%20meu.%20Meu%20Instagram%20%C3%A9%20%40" target="_blank" rel="noopener">Quero meu site</a>
+        </article>
+        <article class="plano">
+          <div><p class="rotulo">Sob medida</p></div>
+          <h3>Precisa de mais?</h3>
+          <ul class="lista">
+            <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Mais páginas</li>
+            <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Logo</li>
+            <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Textos escritos do zero</li>
+            <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>E-mail no seu domínio</li>
+            <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Loja virtual</li>
+          </ul>
+          <a class="btn btn-sec" data-zap="sob-medida" href="https://wa.me/?text=Oi%2C%20vi%20o%20site%20da%20Selari%20e%20quero%20um%20or%C3%A7amento%20sob%20medida." target="_blank" rel="noopener">Pedir orçamento</a>
+        </article>
+      </div>
+      <details class="comparar" id="comparar">
+        <summary><span>O que olhar antes de escolher</span></summary>
+        <div class="tabela-box">
+          <table>
+            <thead><tr><th scope="col">Opção</th><th scope="col">Quem pesquisa no Google vê</th><th scope="col">Mensalidade</th><th scope="col">Quem monta</th><th scope="col">Prazo</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Só Instagram</th><td data-rotulo="No Google">Só o perfil</td><td data-rotulo="Mensalidade">Não</td><td data-rotulo="Quem monta">Você</td><td data-rotulo="Prazo">Na hora</td></tr>
+              <tr><th scope="row">Linktree</th><td data-rotulo="No Google">Uma página de links</td><td data-rotulo="Mensalidade">Grátis ou plano pago</td><td data-rotulo="Quem monta">Você</td><td data-rotulo="Prazo">Na hora</td></tr>
+              <tr><th scope="row">Fazer sozinho no Wix</th><td data-rotulo="No Google">Seu site</td><td data-rotulo="Mensalidade">Plano pago para usar seu domínio</td><td data-rotulo="Quem monta">Você</td><td data-rotulo="Prazo">O tempo que você tiver</td></tr>
+              <tr><th scope="row">Agência tradicional</th><td data-rotulo="No Google">Seu site</td><td data-rotulo="Mensalidade">Varia</td><td data-rotulo="Quem monta">A agência</td><td data-rotulo="Prazo">Varia</td></tr>
+              <tr class="selari"><th scope="row">Selari</th><td data-rotulo="No Google">Seu site, com serviços, mapa e WhatsApp</td><td data-rotulo="Mensalidade">Não</td><td data-rotulo="Quem monta">A gente</td><td data-rotulo="Prazo">Até 3 dias úteis</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <div class="nao-e">
+        <h3>Pra quem não é</h3>
+        <p>Se você precisa de loja virtual completa, de um sistema com login ou de um site com muitas páginas, a oferta de R$ 597 não serve. Chama a gente no sob medida.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06h00 · Dúvidas -->
+  <section id="duvidas" aria-labelledby="h-faq">
+    <div class="wrap">
+      <div class="cabeca">
+        <span class="hora">06h00</span>
+        <h2 id="h-faq">Dúvidas</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Tenho que pagar todo mês?</summary><p>Não. O site custa R$ 597, uma vez. A hospedagem é sem mensalidade.</p></details>
+        <details><summary>E depois do primeiro ano?</summary><p>O primeiro ano do domínio (o endereço do site) já está incluso. Depois, a renovação fica em cerca de R$ 40 por ano, paga por você direto no registro.</p></details>
+        <details><summary>Quem escreve os textos?</summary><p>A gente organiza os textos a partir do seu Instagram e das informações que você manda. Texto escrito do zero entra no sob medida.</p></details>
+        <details><summary>Dá para mudar o site depois?</summary><p>Uma rodada de ajustes já está inclusa antes de ir ao ar. Mudanças depois disso a gente combina pelo WhatsApp.</p></details>
+        <details><summary>Meu site vai aparecer no Google?</summary><p>O site é entregue pronto para o Google encontrar: título, descrição e endereço certos. A posição na busca depende de outros fatores, como a concorrência na sua cidade, e ninguém sério promete primeiro lugar.</p></details>
+        <details><summary>Como é o pagamento?</summary><p>R$ 297 por Pix para começar. Os outros R$ 300 só quando o site estiver pronto, aprovado por você e no ar.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07h00 · Final -->
+  <section class="final" aria-labelledby="h-final">
+    <div class="wrap">
+      <div class="s-lugar" id="s-lugar" aria-hidden="true"></div>
+      <span class="hora">07h00</span>
+      <h2 id="h-final">Você leu até aqui. <em>Imagina seu cliente lendo o seu.</em></h2>
+      <p>Seu negócio, aceso.</p>
+      <a class="btn btn-principal" data-zap="final" href="https://wa.me/?text=Oi%2C%20vi%20o%20site%20da%20Selari%20e%20quero%20o%20meu.%20Meu%20Instagram%20%C3%A9%20%40" target="_blank" rel="noopener">Quero meu site</a>
+      <p class="seguranca">Sem mensalidade. Pronto em até 3 dias úteis.</p>
+    </div>
+  </section>
+</main>
+
+<a class="zap-flutuante" id="zap-flutuante" data-zap="flutuante" href="https://wa.me/?text=Oi%2C%20vi%20o%20site%20da%20Selari%20e%20quero%20o%20meu.%20Meu%20Instagram%20%C3%A9%20%40" target="_blank" rel="noopener" aria-label="Quero meu site, falar no WhatsApp">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8L4 20z"/><path d="M9 10h6M9 13.5h4"/></svg>
+  <span>Quero meu site</span>
+</a>
+
+<footer>
+  <div class="wrap">
+    <div class="rodape-linha">
+      <a class="marca" href="#topo" aria-label="Selari, voltar ao início">
+        <svg width="36" height="36" style="border-radius:50%" aria-hidden="true"><use href="#vagalume-compacto"/></svg>
+        <span>selari</span>
+      </a>
+      <p>Instagram @selari.ag · WhatsApp [número]</p>
+    </div>
+    <details class="segmentos">
+      <summary>Ver todos os segmentos</summary>
+      <ul>
+        <li>Sites para nutricionistas</li><li>Sites para clínicas de estética</li><li>Sites para psicólogos</li><li>Sites para dentistas</li><li>Sites para advogados</li><li>Sites para barbearias</li><li>Sites para salões de beleza</li><li>Sites para personal trainers</li><li>Sites para fisioterapeutas</li><li>Sites para veterinários</li>
+      </ul>
+    </details>
+    <div class="rodape-linha">
+      <p>Selari · [CNPJ]</p>
+      <span class="selo">Este site abre em [X]s. O seu também vai.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Ramo do topo: a palavra, o site dentro do celular e o termo da busca mudam juntos.
+  // As abas embaixo do celular deixam a pessoa escolher o ramo (aí a troca automática para).
+  // Nomes e serviços são de exemplo.
+  var nichos = [
+    { p: 'nutricionistas', s: 'nutricionista', t: 'Nutricionista', aba: 'Nutrição', marca: 'Ana Lima', nome: 'Nutrição que cabe na sua rotina', cargo: 'Nutricionista · consultas presenciais e online', serv: ['Emagrecimento com acompanhamento', 'Nutrição esportiva', 'Gestantes e pós-parto'], zap: 'Agendar pelo WhatsApp', c: ['#DCE6D8', '#B9CCB3', '#9DB596'] },
+    { p: 'advogados', s: 'advogado', t: 'Advogado', aba: 'Advocacia', marca: 'Paula Reis Advocacia', nome: 'Seus direitos, explicados sem juridiquês', cargo: 'Advogada · família e consumidor', serv: ['Divórcio e pensão', 'Problemas com compras', 'Inventário'], zap: 'Falar pelo WhatsApp', c: ['#DDE3EC', '#BAC6D8', '#94A6C0'] },
+    { p: 'barbearias', s: 'barbearia', t: 'Barbearia', aba: 'Barbearia', marca: 'Barbearia do Léo', nome: 'Corte na hora marcada, sem fila', cargo: 'Barbearia · Centro', serv: ['Corte', 'Barba completa', 'Corte e barba'], zap: 'Marcar horário', c: ['#E6DED2', '#CDBFA9', '#A9977C'] },
+    { p: 'psicólogos', s: 'psicólogo', t: 'Psicólogo', aba: 'Psicologia', marca: 'Marina Costa', nome: 'Um espaço seguro para falar', cargo: 'Psicóloga · presencial e online', serv: ['Terapia individual', 'Ansiedade', 'Orientação para pais'], zap: 'Agendar uma conversa', c: ['#E4E0EE', '#C9C1DD', '#A79CC6'] },
+    { p: 'clínicas de estética', s: 'clínica de estética', t: 'Clínica de estética', aba: 'Estética', marca: 'Clínica Bella', nome: 'Pele cuidada, resultado natural', cargo: 'Estética facial e corporal', serv: ['Limpeza de pele', 'Drenagem', 'Avaliação facial'], zap: 'Agendar avaliação', c: ['#EADBD3', '#D9BFB3', '#C49F90'] },
+    { p: 'dentistas', s: 'dentista', t: 'Dentista', aba: 'Odonto', marca: 'Rafael Nunes Odonto', nome: 'Seu sorriso tratado com calma', cargo: 'Dentista · clínica geral e estética', serv: ['Limpeza', 'Clareamento', 'Aparelho'], zap: 'Agendar consulta', c: ['#DCEAEA', '#B5D3D2', '#8DBAB8'] },
+    { p: 'personal trainers', s: 'personal trainer', t: 'Personal trainer', aba: 'Personal', marca: 'Bruno Alves', nome: 'Treino feito para a sua rotina', cargo: 'Personal trainer · academia e online', serv: ['Emagrecimento', 'Ganho de massa', 'Treino em casa'], zap: 'Começar pelo WhatsApp', c: ['#E8E4D4', '#D3CCAE', '#B8AE84'] }
+  ];
+  var palavra = document.getElementById('nicho-palavra');
+  var termo = document.getElementById('busca-termo');
+  var titulo = document.getElementById('busca-titulo');
+  var rola = document.querySelector('.tela-rola');
+  var tela = document.querySelector('.tela');
+  var celular = document.getElementById('celular');
+  var abas = document.getElementById('abas');
+  var i = 0, giro = null;
+  nichos.forEach(function (n, k) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = n.aba;
+    b.setAttribute('aria-selected', k === 0 ? 'true' : 'false');
+    b.addEventListener('click', function () { clearInterval(giro); giro = null; mostra(k); });
+    abas.appendChild(b);
+  });
+  // quanto o site de exemplo rola dentro do celular: até o fim do conteúdo, sem sobrar vazio
+  function medeRolagem() {
+    var falta = rola.scrollHeight - tela.clientHeight;
+    if (falta > 0) tela.style.setProperty('--rolar', -falta + 'px');
+  }
+  window.addEventListener('resize', medeRolagem);
+  window.addEventListener('load', medeRolagem);
+  function preenche(n) {
+    document.getElementById('ms-marca').textContent = n.marca;
+    document.getElementById('ms-nome').textContent = n.nome;
+    document.getElementById('ms-cargo').textContent = n.cargo;
+    document.getElementById('ms-zap').textContent = n.zap;
+    document.getElementById('ms-serv').innerHTML = n.serv.map(function (x) { return '<div>' + x + '</div>'; }).join('');
+    tela.style.setProperty('--c1', n.c[0]); tela.style.setProperty('--c2', n.c[1]); tela.style.setProperty('--c3', n.c[2]);
+    medeRolagem();
+    celular.setAttribute('aria-label', 'Celular mostrando um site de exemplo para ' + n.p + ', rolando até o botão de WhatsApp');
+  }
+  function mostra(k) {
+    if (k === i && giro === null && palavra.textContent === nichos[k].p) return;
+    i = k;
+    var n = nichos[k];
+    [].forEach.call(abas.children, function (b, j) { b.setAttribute('aria-selected', j === k ? 'true' : 'false'); });
+    palavra.classList.add('sai'); rola.classList.add('troca');
+    setTimeout(function () {
+      palavra.textContent = n.p; termo.textContent = n.s; titulo.textContent = n.t;
+      preenche(n);
+      palavra.classList.remove('sai'); rola.classList.remove('troca');
+    }, reduz ? 0 : 320);
+  }
+  if (!reduz) giro = setInterval(function () { mostra((i + 1) % nichos.length); }, 3600);
+
+  // Comparação: aberta no computador, recolhida no celular (encurta a página)
+  if (window.matchMedia('(min-width: 861px)').matches) document.getElementById('comparar').open = true;
+
+  // Calculadora
+  var campo = document.getElementById('valor-consulta');
+  var n = document.getElementById('calc-n');
+  var frase = document.getElementById('calc-frase');
+  function calcula() {
+    var v = parseFloat(String(campo.value).replace(',', '.'));
+    if (!v || v <= 0) { n.textContent = '?'; frase.textContent = 'Digite o valor de um atendimento.'; return; }
+    var q = Math.ceil(597 / v);
+    n.textContent = q;
+    frase.textContent = q === 1 ? 'atendimento paga o seu site inteiro.' : 'atendimentos pagam o seu site inteiro.';
+  }
+  campo.addEventListener('input', function () { calcula(); [].forEach.call(document.querySelectorAll('.atalhos button'), function (b) { b.classList.remove('ativo'); }); });
+  [].forEach.call(document.querySelectorAll('.atalhos button'), function (b) {
+    b.addEventListener('click', function () {
+      campo.value = b.getAttribute('data-v'); calcula();
+      [].forEach.call(document.querySelectorAll('.atalhos button'), function (o) { o.classList.toggle('ativo', o === b); });
+    });
+  });
+  calcula();
+
+  // No celular quem acende o horário é o vagalume; no computador, a seção ao entrar na tela
+  var voo = document.getElementById('voo');
+  function vooAtivo() { return !reduz && getComputedStyle(voo).display !== 'none'; }
+
+  // Seções acendem ao entrar na tela (o conteúdo já é visível; só o horário acende)
+  var secoes = document.querySelectorAll('main section');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting && !vooAtivo()) e.target.classList.add('lit'); });
+    }, { rootMargin: '0px 0px -35% 0px' });
+    secoes.forEach(function (s) { io.observe(s); });
+  } else {
+    secoes.forEach(function (s) { s.classList.add('lit'); });
+  }
+
+  // Rastro do vagalume (computador): desce pela lateral com o vagalume na ponta.
+  // Perto do fim faz uma curva longa até a ponta de baixo do S e, ao chegar lá, sobe desenhando o S do logo.
+  var main = document.getElementById('noite');
+  var svg = document.getElementById('rastro-svg');
+  var lugar = document.getElementById('s-lugar');
+  var NS = 'http://www.w3.org/2000/svg';
+  var K = 1.5; // escala do S em relação ao logo (400x400)
+  var cabX = 0, cabY = 0, cabAng = 180, introRodando = false;
+  var mA, mB, cab, lenA = 0, lenB = 0, caudaY = 0, sProg = 0, sAlvo = 0, sAnim = false;
+  function el(n, at) { var e = document.createElementNS(NS, n); for (var k in at) e.setAttribute(k, at[k]); return e; }
+  function desenha() {
+    var h = main.offsetHeight, w = 64;
+    if (!h || getComputedStyle(svg.parentNode).display === 'none') { lenA = 0; return; }
+    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    var sr = svg.getBoundingClientRect(), lr = lugar.getBoundingClientRect();
+    // origem do S: centrado no espaço reservado, com a base do S perto da base do espaço
+    var ox = lr.left - sr.left + lr.width / 2 - 179 * K;
+    var oy = lr.top - sr.top + lr.height - 354 * K - 6;
+    function P(x, y) { return (ox + x * K).toFixed(1) + ' ' + (oy + y * K).toFixed(1); }
+    var cx = 126 * K + ox, cy = 328 * K + oy; // ponta de baixo do S, onde o rastro entra
+    caudaY = cy;
+    // lateral até 340px acima da ponta do S
+    var fimLat = cy - 340;
+    function lx(y) { return 32 + 20 * Math.sin(y / 260); }
+    var d = 'M 32 40', y0 = 40;
+    for (var y = 40; y <= fimLat; y += 20) { d += ' L ' + lx(y).toFixed(1) + ' ' + y; y0 = y; }
+    // curva longa e aberta: sai descendo na direção da lateral e chega na ponta do S já na direção em que o S continua
+    var x0 = lx(y0), inc = (20 / 260) * Math.cos(y0 / 260);
+    var dir = [42 / 49.4, 26 / 49.4];
+    d += ' C ' + (x0 + inc * 220).toFixed(1) + ' ' + (y0 + 220).toFixed(1) + ' ' +
+         (cx - dir[0] * 300).toFixed(1) + ' ' + (cy - dir[1] * 300).toFixed(1) + ' ' + cx.toFixed(1) + ' ' + cy.toFixed(1);
+    // o S do logo percorrido de baixo para cima
+    var dS = 'M ' + P(126, 328) + ' C ' + P(168, 354) + ' ' + P(252, 346) + ' ' + P(252, 302) +
+             ' C ' + P(252, 248) + ' ' + P(136, 274) + ' ' + P(122, 232) + ' C ' + P(106, 184) + ' ' + P(166, 162) + ' ' + P(220, 180);
+    svg.innerHTML = '';
+    var defs = el('defs', {});
+    var k1 = el('mask', { id: 'rastro-mascara', maskUnits: 'userSpaceOnUse', x: -200, y: -200, width: 4000, height: h + 400 });
+    mA = el('path', { d: d, fill: 'none', stroke: '#fff', 'stroke-width': 16 });
+    k1.appendChild(mA);
+    var k2 = el('mask', { id: 's-mascara', maskUnits: 'userSpaceOnUse', x: -200, y: -200, width: 4000, height: h + 400 });
+    mB = el('path', { d: dS, fill: 'none', stroke: '#fff', 'stroke-width': 24 });
+    k2.appendChild(mB);
+    defs.appendChild(k1); defs.appendChild(k2); svg.appendChild(defs);
+    svg.appendChild(el('path', { d: d, fill: 'none', stroke: '#1E2540', 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-dasharray': '0.1 22' }));
+    svg.appendChild(el('path', { d: d, fill: 'none', stroke: '#FFE45C', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-dasharray': '0.1 22', mask: 'url(#rastro-mascara)' }));
+    svg.appendChild(el('path', { d: dS, fill: 'none', stroke: '#FFE45C', 'stroke-width': 11, 'stroke-linecap': 'round', 'stroke-dasharray': '0.1 27', mask: 'url(#s-mascara)' }));
+    cab = el('g', {});
+    cab.appendChild(el('use', { href: '#vagalume-voo', x: -28, y: -28, width: 56, height: 56 }));
+    cab.style.opacity = introRodando ? 0 : 1;
+    svg.appendChild(cab);
+    lenA = mA.getTotalLength(); lenB = mB.getTotalLength();
+    mA.setAttribute('stroke-dasharray', lenA + ' ' + lenA);
+    mB.setAttribute('stroke-dasharray', lenB + ' ' + lenB);
+    atualiza();
+  }
+  function angulo(pth, L, len) {
+    var a = pth.getPointAtLength(Math.max(0, L - 3)), b = pth.getPointAtLength(Math.min(len, L + 3));
+    return Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + 90;
+  }
+  function mistura(a, b, t) { return a + ((((b - a) % 360) + 540) % 360 - 180) * t; }
+  function suave(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+  function atualiza() {
+    if (!lenA) return;
+    var r = main.getBoundingClientRect();
+    var ancora = window.innerHeight * 0.6 - r.top; // ponto da página que está a 60% da altura da tela
+    // na lateral e na curva o vagalume acompanha a rolagem pela altura
+    var L = lenA;
+    if (ancora < caudaY) {
+      var lo = 0, hi = lenA;
+      for (var i = 0; i < 22; i++) { var m = (lo + hi) / 2; if (mA.getPointAtLength(m).y < ancora) lo = m; else hi = m; }
+      L = Math.max(lenA * 0.004, lo);
+    }
+    mA.setAttribute('stroke-dashoffset', lenA - L);
+    // o S anda sozinho (cerca de 1,4s) quando o vagalume chega na ponta dele, e desfaz se a pessoa subir
+    sAlvo = ancora >= caudaY ? 1 : 0;
+    if (sProg !== sAlvo && !sAnim) { sAnim = true; requestAnimationFrame(anima); }
+    mB.setAttribute('stroke-dashoffset', lenB * (1 - suave(sProg)));
+    var x, y, a, esc = 1;
+    if (sProg > 0) {
+      var e = suave(sProg), LB = lenB * e, pt = mB.getPointAtLength(LB);
+      var fim = suave((sProg - 0.86) / 0.14);
+      a = mistura(angulo(mB, LB, lenB), 55, fim);         // termina na pose do logo
+      x = pt.x + 12 * K * fim; y = pt.y - 32 * K * fim;   // e no lugar do vagalume do logo
+      esc = 1 + 0.45 * e;
+    } else {
+      var p = mA.getPointAtLength(L);
+      x = p.x; y = p.y; a = angulo(mA, L, lenA);
+    }
+    cab.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + a.toFixed(1) + ') scale(' + esc.toFixed(3) + ')');
+    cab.style.setProperty('--bate', sProg >= 1 ? '.9s' : '.14s');
+    cabX = x; cabY = y; cabAng = a;
+  }
+  function anima() {
+    var passo = 1 / 84;
+    if (reduz) sProg = sAlvo;
+    else sProg = sAlvo > sProg ? Math.min(sAlvo, sProg + passo) : Math.max(sAlvo, sProg - passo * 1.6);
+    atualiza();
+    if (sProg !== sAlvo) requestAnimationFrame(anima); else sAnim = false;
+  }
+  var pedido = false;
+  window.addEventListener('scroll', function () {
+    if (pedido) return; pedido = true;
+    requestAnimationFrame(function () { pedido = false; atualiza(); });
+  }, { passive: true });
+  window.addEventListener('resize', desenha);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(desenha); else desenha();
+  window.addEventListener('load', desenha);
+
+  // Vagalume do celular: segue um ponto a 60% da tela, pousa em cada horário que passa perto e deixa pontinhos que se apagam
+  var horas = [].slice.call(document.querySelectorAll('main section .hora'));
+  var vx = null, vy = 0, ang = 180, ultimo = { x: 0, y: 0 }, voando = false;
+  function pousos() {
+    var mr = main.getBoundingClientRect();
+    return horas.map(function (h) {
+      var r = h.getBoundingClientRect();
+      return { x: r.left - mr.left + 16, y: r.top - mr.top + r.height / 2, s: h.closest('section') };
+    });
+  }
+  function solta(x, y) {
+    var b = document.createElement('span');
+    b.className = 'brilho';
+    b.style.left = x + 'px'; b.style.top = y + 'px';
+    b.addEventListener('animationend', function () { b.remove(); });
+    main.appendChild(b);
+  }
+  function passo() {
+    if (!vooAtivo()) { voando = false; return; }
+    var mr = main.getBoundingClientRect();
+    var a = window.innerHeight * 0.6 - mr.top;
+    var ps = pousos(), ult = ps[ps.length - 1];
+    var faixa = Math.max(12, (ps[0].x - 16) * 0.42);
+    var t = { x: faixa + 4 * Math.sin(a / 70), y: a };
+    if (a <= ps[0].y || window.scrollY < 40) t = ps[0];
+    else if (a >= ult.y) t = ult;
+    ps.forEach(function (p) {
+      if (Math.abs(a - p.y) < 64) t = p;
+      if (a > p.y + 64) p.s.classList.add('lit');
+    });
+    if (vx === null) { vx = t.x; vy = t.y; }
+    var dx = (t.x - vx) * 0.12, dy = (t.y - vy) * 0.12;
+    vx += dx; vy += dy;
+    var vel = Math.sqrt(dx * dx + dy * dy);
+    var pousado = t.s && Math.abs(t.x - vx) < 8 && Math.abs(t.y - vy) < 8;
+    var quer = pousado ? 45 : (vel > 0.4 ? Math.atan2(dy, dx) * 180 / Math.PI + 90 : ang);
+    ang += (((quer - ang) % 360 + 540) % 360 - 180) * (pousado ? 0.1 : 0.14);
+    voo.style.transform = 'translate(' + vx.toFixed(1) + 'px,' + vy.toFixed(1) + 'px) rotate(' + ang.toFixed(1) + 'deg)';
+    voo.style.setProperty('--bate', pousado ? '.9s' : '.14s');
+    ps.forEach(function (p) {
+      if (Math.abs(vx - p.x) < 6 && Math.abs(vy - p.y) < 6) p.s.classList.add('lit');
+    });
+    if (Math.abs(vx - ultimo.x) + Math.abs(vy - ultimo.y) > 28) { solta(vx, vy); ultimo = { x: vx, y: vy }; }
+    if (vel > 0.05 || Math.abs((((quer - ang) % 360) + 540) % 360 - 180) > 1) requestAnimationFrame(passo); else voando = false;
+  }
+  function acorda() { if (!voando && vooAtivo()) { voando = true; requestAnimationFrame(passo); } }
+  window.addEventListener('scroll', acorda, { passive: true });
+  window.addEventListener('resize', acorda);
+  window.addEventListener('load', acorda);
+  acorda();
+
+  // Botão flutuante de WhatsApp (celular): aparece quando o botão do topo sai da tela e some no final
+  var flut = document.getElementById('zap-flutuante');
+  var topoVisivel = true, finalVisivel = false;
+  function atualizaFlut() { flut.classList.toggle('mostra', !topoVisivel && !finalVisivel); }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { topoVisivel = es[0].isIntersecting; atualizaFlut(); }).observe(document.querySelector('.hero .acoes'));
+    new IntersectionObserver(function (es) { finalVisivel = es[0].isIntersecting; atualizaFlut(); }).observe(document.querySelector('.final'));
+  }
+})();
+</script>
