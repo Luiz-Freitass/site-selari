@@ -106,29 +106,57 @@ section { position: relative; z-index: 2; padding-block: clamp(72px, 10vw, 128px
 .celular { position: relative; width: 272px; max-width: 100%; min-height: 0; aspect-ratio: 272 / 560; border-radius: 40px; background: #000; border: 1px solid #2A3254; padding: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
 .tela { position: relative; width: 100%; height: 100%; border-radius: 31px; overflow: hidden; background: #F7F4EE; color: #23302A; }
 .tela-rola { transition: opacity .3s; }
-.tela.rodando .tela-rola { animation: rolar 7s ease-in-out both; }
+.tela.rodando .tela-rola { animation: rolar 8s ease-in-out both; }
 .tela-rola.troca { opacity: 0; }
-.tela { --c1: #DCE6D8; --c2: #B9CCB3; --c3: #9DB596; }
+.tela { --c1: #DCE6D8; --c2: #B9CCB3; --c3: #9DB596; --a: #4E7A4A; }
 @keyframes rolar { 0%, 12% { transform: translateY(0); } 70%, 100% { transform: translateY(var(--rolar, -468px)); } }
 .ms { font-family: var(--sans); font-size: 11px; line-height: 1.45; }
-.ms-topo { display: flex; justify-content: space-between; align-items: center; padding: 30px 16px 10px; font-weight: 600; font-size: 11px; }
-.ms-topo i { width: 16px; height: 2px; background: #23302A; box-shadow: 0 5px 0 #23302A; display: block; }
-.ms-hero { margin: 0 12px; border-radius: 16px; background: var(--c1); transition: background .3s; height: 168px; position: relative; overflow: hidden; }
-.ms-hero::before { content: ""; position: absolute; width: 96px; height: 96px; border-radius: 50%; background: var(--c2); right: 18px; top: 26px; }
-.ms-hero::after { content: ""; position: absolute; width: 150px; height: 90px; border-radius: 80px 80px 0 0; background: var(--c3); right: -6px; bottom: 0; }
-.ms-corpo { padding: 14px 16px; display: grid; gap: 8px; }
-.ms-nome { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -0.03em; line-height: 1.05; color: #1C2A22; }
-.ms-cargo { color: #5A6B60; }
-.ms-sec { font-weight: 600; font-size: 12px; margin-top: 8px; color: #1C2A22; }
+.ms-topo { display: flex; justify-content: space-between; align-items: center; padding: 30px 14px 10px; font-weight: 700; font-size: 11.5px; letter-spacing: -.01em; }
+.ms-logo { display: flex; align-items: center; gap: 7px; }
+.ms-logo i { font-style: normal; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--a); color: #fff; font-size: 9px; letter-spacing: .02em; }
+.ms-menu { width: 16px; height: 2px; background: #23302A; box-shadow: 0 5px 0 #23302A; display: block; }
+.ms-hero { margin: 0 12px; border-radius: 18px; height: 176px; position: relative; overflow: hidden; background: linear-gradient(160deg, var(--c1), var(--c2)); transition: background .3s; }
+.ms-pessoa { position: absolute; right: -8px; bottom: 0; width: 200px; height: 168px; }
+.ms-icone { position: absolute; left: 12px; top: 12px; width: 34px; height: 34px; border-radius: 12px; background: rgba(255, 255, 255, .85); display: grid; place-items: center; color: var(--a); }
+.ms-icone svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ms-selo { position: absolute; left: 10px; bottom: 10px; background: #fff; border-radius: 999px; padding: 4px 9px; font-size: 9.5px; color: #5A6B60; box-shadow: 0 4px 12px rgba(0, 0, 0, .12); }
+.ms-selo b { color: #B98900; }
+.ms-corpo { padding: 14px 14px; display: grid; gap: 8px; }
+.ms-cargo { color: var(--a); font-weight: 600; font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; }
+.ms-nome { font-family: var(--display); font-weight: 700; font-size: 21px; letter-spacing: -0.03em; line-height: 1.05; color: #1C2A22; }
+.ms-acoes { display: flex; gap: 6px; }
+.ms-acoes span { font-weight: 600; font-size: 10.5px; padding: 7px 12px; border-radius: 999px; }
+.ms-b1 { background: var(--a); color: #fff; }
+.ms-b2 { border: 1px solid #D9D3C6; color: #23302A; }
+.ms-sec { font-weight: 700; font-size: 12px; margin-top: 8px; color: #1C2A22; }
 .ms-serv { display: grid; gap: 6px; }
-.ms-serv div { background: #fff; border-radius: 10px; padding: 9px 11px; border: 1px solid #E6E1D6; }
-.ms-mapa { height: 96px; border-radius: 12px; background-color: #E8EDE4; background-image: linear-gradient(#D6DED0 1px, transparent 1px), linear-gradient(90deg, #D6DED0 1px, transparent 1px); background-size: 18px 18px; position: relative; }
-.ms-mapa::after { content: ""; position: absolute; left: 50%; top: 38%; width: 14px; height: 14px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #C0563E; }
-.ms-zap { margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border-radius: 999px; background: #1F7A4D; color: #fff; font-weight: 600; position: relative; }
+.ms-serv div { background: #fff; border-radius: 12px; padding: 8px 10px; border: 1px solid #ECE6DA; display: flex; align-items: center; gap: 9px; }
+.ms-serv i { width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0; background: var(--c1); color: var(--a); display: grid; place-items: center; }
+.ms-serv i svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ms-serv b { display: block; font-size: 10.5px; color: #1C2A22; }
+.ms-serv small { color: #7A887E; font-size: 9.5px; }
+.ms-depo { margin-top: 6px; background: var(--c1); border-radius: 14px; padding: 11px 12px; display: grid; gap: 3px; }
+.ms-depo p { margin: 0; font-size: 11px; font-weight: 600; color: #1C2A22; line-height: 1.35; }
+.ms-depo small { color: #5A6B60; font-size: 9.5px; }
+.ms-estrelas { color: #D9A400; font-size: 10px; letter-spacing: 1px; }
+.ms-insta { display: grid; gap: 6px; margin-top: 4px; }
+.ms-insta > span { font-weight: 600; font-size: 10px; color: #5A6B60; }
+.ms-insta > span::before { content: ""; display: inline-block; width: 9px; height: 9px; border: 1.5px solid #5A6B60; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.ms-insta div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.ms-insta i { aspect-ratio: 1; border-radius: 6px; background: var(--c2); }
+.ms-insta i:nth-child(1) { background: linear-gradient(135deg, var(--c1), var(--c3)); }
+.ms-insta i:nth-child(2) { background: radial-gradient(circle at 50% 40%, var(--c3) 0 28%, var(--c1) 29%); }
+.ms-insta i:nth-child(3) { background: linear-gradient(0deg, var(--c3) 0 35%, var(--c2) 35%); }
+.ms-mapa { height: 92px; border-radius: 12px; position: relative; overflow: hidden; background-color: #ECEFE7; background-image: linear-gradient(#DCE1D6 1px, transparent 1px), linear-gradient(90deg, #DCE1D6 1px, transparent 1px); background-size: 18px 18px; }
+.ms-mapa::before { content: ""; position: absolute; left: -10%; right: -10%; top: 58%; height: 8px; background: #fff; transform: rotate(-9deg); }
+.ms-mapa::after { content: ""; position: absolute; left: 30%; top: -10%; bottom: -10%; width: 7px; background: #fff; transform: rotate(14deg); }
+.ms-pino { position: absolute; z-index: 1; left: 50%; top: 32%; width: 16px; height: 16px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--a); box-shadow: 0 0 0 5px rgba(255, 255, 255, .7); }
+.ms-end { color: #5A6B60; font-size: 10px; }
+.ms-zap { margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 7px; height: 40px; border-radius: 999px; background: #1F7A4D; color: #fff; font-weight: 600; position: relative; }
+.ms-zap svg { width: 15px; height: 15px; }
 .ms-zap::after { content: ""; position: absolute; inset: -6px; border-radius: 999px; border: 2px solid var(--vagalume); opacity: 0; }
-.tela.rodando .ms-zap::after { animation: toque 7s ease-out both; }
-@keyframes toque { 0%, 72% { opacity: 0; transform: scale(.9); } 78%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 24px 6px var(--halo-forte); } }
-.ms-rodape { padding: 14px 16px 30px; color: #7A887E; font-size: 10px; }
+.tela.rodando .ms-zap::after { animation: toque 8s ease-out both; }
+.ms-rodape { padding: 14px 14px 30px; color: #7A887E; font-size: 9.5px; }
 .abas { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 360px; position: relative; z-index: 2; }
 .abas button { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--neblina); background: var(--raised); border: 1px solid var(--border); border-radius: 999px; padding: 6px 11px; cursor: pointer; transition: color .2s, border-color .2s, box-shadow .2s; }
 .abas button:hover { color: var(--lua); }
@@ -422,19 +450,26 @@ footer .wrap { padding-block: 48px 40px; display: grid; gap: 28px; }
         <div class="celular" id="celular" role="img" aria-label="Celular mostrando um site de exemplo para nutricionistas, rolando até o botão de WhatsApp">
           <div class="tela">
             <div class="tela-rola ms">
-              <div class="ms-topo"><span id="ms-marca">Ana Lima</span><i></i></div>
-              <div class="ms-hero"></div>
-              <div class="ms-corpo">
-                <div class="ms-nome" id="ms-nome">Nutrição que cabe na sua rotina</div>
-                <div class="ms-cargo" id="ms-cargo">Nutricionista · consultas presenciais e online</div>
-                <div class="ms-sec">Atendimentos</div>
-                <div class="ms-serv" id="ms-serv"><div>Emagrecimento com acompanhamento</div><div>Nutrição esportiva</div><div>Gestantes e pós-parto</div></div>
-                <div class="ms-sec">Onde atendo</div>
-                <div class="ms-mapa"></div>
-                <div class="ms-cargo">Rua das Palmeiras, 120 · Centro</div>
-                <div class="ms-zap" id="ms-zap">Agendar pelo WhatsApp</div>
+              <div class="ms-topo"><span class="ms-logo"><i id="ms-ini">AL</i><span id="ms-marca">Ana Lima</span></span><span class="ms-menu"></span></div>
+              <div class="ms-hero">
+                <svg class="ms-pessoa" viewBox="0 0 200 168" aria-hidden="true"><rect x="48" y="12" width="114" height="170" rx="57" style="fill:var(--c2)"/><path d="M44 168c5-36 30-54 61-54s56 18 61 54z" style="fill:var(--a)"/><path d="M92 112l13 16 13-16z" fill="#fff" opacity=".85"/><rect x="95" y="94" width="20" height="22" rx="6" fill="#E3B996"/><ellipse cx="105" cy="76" rx="25" ry="29" fill="#EBC5A5"/><path d="M78 80c-3-28 11-44 29-44 19 0 33 15 28 44-3-13-12-22-29-23-15 0-24 9-28 23z" fill="#3A2A22"/></svg>
+                <span class="ms-icone" id="ms-icone"></span>
+                <span class="ms-selo"><b>★ 4,9</b> 86 avaliações</span>
               </div>
-              <div class="ms-rodape">Seg a sex, 8h às 18h</div>
+              <div class="ms-corpo">
+                <div class="ms-cargo" id="ms-cargo">Nutricionista · consultas presenciais e online</div>
+                <div class="ms-nome" id="ms-nome">Nutrição que cabe na sua rotina</div>
+                <div class="ms-acoes"><span class="ms-b1">Agendar</span><span class="ms-b2">Ver serviços</span></div>
+                <div class="ms-sec">Atendimentos</div>
+                <div class="ms-serv" id="ms-serv"></div>
+                <div class="ms-depo"><span class="ms-estrelas">★★★★★</span><p id="ms-depo">“Mudou minha relação com a comida.”</p><small id="ms-depo-nome">Carla M.</small></div>
+                <div class="ms-insta"><span id="ms-ig">@analimanutri</span><div><i></i><i></i><i></i></div></div>
+                <div class="ms-sec">Onde atendo</div>
+                <div class="ms-mapa"><span class="ms-pino"></span></div>
+                <div class="ms-end">Rua das Palmeiras, 120 · Centro</div>
+                <div class="ms-zap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><span id="ms-zap">Agendar pelo WhatsApp</span></div>
+              </div>
+              <div class="ms-rodape">Seg a sex, 8h às 18h · <span id="ms-site">analimanutri.com.br</span></div>
             </div>
           </div>
         </div>
@@ -689,13 +724,13 @@ footer .wrap { padding-block: 48px 40px; display: grid; gap: 28px; }
   // As abas embaixo do celular deixam a pessoa escolher o ramo (aí a troca automática para).
   // Nomes e serviços são de exemplo.
   var nichos = [
-    { p: 'nutricionistas', outros: ['Clínica Equilíbrio', 'Consultório Nutri Centro'], site: 'analimanutri.com.br', s: 'nutricionista', t: 'Nutricionista', aba: 'Nutrição', marca: 'Ana Lima', nome: 'Nutrição que cabe na sua rotina', cargo: 'Nutricionista · consultas presenciais e online', serv: ['Emagrecimento com acompanhamento', 'Nutrição esportiva', 'Gestantes e pós-parto'], zap: 'Agendar pelo WhatsApp', c: ['#DCE6D8', '#B9CCB3', '#9DB596'] },
-    { p: 'advogados', outros: ['Escritório Martins', 'Advocacia Centro'], site: 'paulareis.adv.br', s: 'advogado', t: 'Advogado', aba: 'Advocacia', marca: 'Paula Reis Advocacia', nome: 'Seus direitos, explicados sem juridiquês', cargo: 'Advogada · família e consumidor', serv: ['Divórcio e pensão', 'Problemas com compras', 'Inventário'], zap: 'Falar pelo WhatsApp', c: ['#DDE3EC', '#BAC6D8', '#94A6C0'] },
-    { p: 'barbearias', outros: ['Barbearia Central', 'Studio Corte'], site: 'barbeariadoleo.com.br', s: 'barbearia', t: 'Barbearia', aba: 'Barbearia', marca: 'Barbearia do Léo', nome: 'Corte na hora marcada, sem fila', cargo: 'Barbearia · Centro', serv: ['Corte', 'Barba completa', 'Corte e barba'], zap: 'Marcar horário', c: ['#E6DED2', '#CDBFA9', '#A9977C'] },
-    { p: 'psicólogos', outros: ['Espaço Acolher', 'Clínica Mente Leve'], site: 'marinacosta.com.br', s: 'psicólogo', t: 'Psicólogo', aba: 'Psicologia', marca: 'Marina Costa', nome: 'Um espaço seguro para falar', cargo: 'Psicóloga · presencial e online', serv: ['Terapia individual', 'Ansiedade', 'Orientação para pais'], zap: 'Agendar uma conversa', c: ['#E4E0EE', '#C9C1DD', '#A79CC6'] },
-    { p: 'clínicas de estética', outros: ['Estética Rosa', 'Espaço Pele'], site: 'clinicabella.com.br', s: 'clínica de estética', t: 'Clínica de estética', aba: 'Estética', marca: 'Clínica Bella', nome: 'Pele cuidada, resultado natural', cargo: 'Estética facial e corporal', serv: ['Limpeza de pele', 'Drenagem', 'Avaliação facial'], zap: 'Agendar avaliação', c: ['#EADBD3', '#D9BFB3', '#C49F90'] },
-    { p: 'dentistas', outros: ['Clínica Sorriso', 'Odonto Centro'], site: 'rafaelnunesodonto.com.br', s: 'dentista', t: 'Dentista', aba: 'Odonto', marca: 'Rafael Nunes Odonto', nome: 'Seu sorriso tratado com calma', cargo: 'Dentista · clínica geral e estética', serv: ['Limpeza', 'Clareamento', 'Aparelho'], zap: 'Agendar consulta', c: ['#DCEAEA', '#B5D3D2', '#8DBAB8'] },
-    { p: 'personal trainers', outros: ['Academia Forma', 'Studio Treino'], site: 'brunoalves.com.br', s: 'personal trainer', t: 'Personal trainer', aba: 'Personal', marca: 'Bruno Alves', nome: 'Treino feito para a sua rotina', cargo: 'Personal trainer · academia e online', serv: ['Emagrecimento', 'Ganho de massa', 'Treino em casa'], zap: 'Começar pelo WhatsApp', c: ['#E8E4D4', '#D3CCAE', '#B8AE84'] }
+    { p: 'nutricionistas', a: '#4E7A4A', ico: '<path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14z"/><path d="M5 19l8-8"/>', dur: ['60 min · presencial ou online', '50 min · plano de treino junto', '60 min · acompanhamento mensal'], depo: 'Perdi 8 kg sem largar o que eu gosto de comer.', dnome: 'Carla M.', ig: '@analimanutri', end: 'Rua das Palmeiras, 120 · Centro', outros: ['Clínica Equilíbrio', 'Consultório Nutri Centro'], site: 'analimanutri.com.br', s: 'nutricionista', t: 'Nutricionista', aba: 'Nutrição', marca: 'Ana Lima', nome: 'Nutrição que cabe na sua rotina', cargo: 'Nutricionista · consultas presenciais e online', serv: ['Emagrecimento com acompanhamento', 'Nutrição esportiva', 'Gestantes e pós-parto'], zap: 'Agendar pelo WhatsApp', c: ['#DCE6D8', '#B9CCB3', '#9DB596'] },
+    { p: 'advogados', a: '#33456B', ico: '<path d="M12 4v16M7 20h10M5 8h14"/><path d="M7 8l-3 6h6zM17 8l-3 6h6z"/>', dur: ['primeira conversa sem compromisso', 'análise do seu caso', 'do início ao fim do processo'], depo: 'Explicou tudo com calma e resolveu rápido.', dnome: 'Roberto S.', ig: '@paulareis.adv', end: 'Av. Brasil, 455 · sala 12', outros: ['Escritório Martins', 'Advocacia Centro'], site: 'paulareis.adv.br', s: 'advogado', t: 'Advogado', aba: 'Advocacia', marca: 'Paula Reis Advocacia', nome: 'Seus direitos, explicados sem juridiquês', cargo: 'Advogada · família e consumidor', serv: ['Divórcio e pensão', 'Problemas com compras', 'Inventário'], zap: 'Falar pelo WhatsApp', c: ['#DDE3EC', '#BAC6D8', '#94A6C0'] },
+    { p: 'barbearias', a: '#6B4F32', ico: '<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M8 15L18 4M16 15L6 4"/>', dur: ['40 min · R$ 45', '30 min · R$ 35', '1h · R$ 70'], depo: 'Marco pelo WhatsApp e não espero nada.', dnome: 'Diego R.', ig: '@barbeariadoleo', end: 'Rua XV de Novembro, 88', outros: ['Barbearia Central', 'Studio Corte'], site: 'barbeariadoleo.com.br', s: 'barbearia', t: 'Barbearia', aba: 'Barbearia', marca: 'Barbearia do Léo', nome: 'Corte na hora marcada, sem fila', cargo: 'Barbearia · Centro', serv: ['Corte', 'Barba completa', 'Corte e barba'], zap: 'Marcar horário', c: ['#E6DED2', '#CDBFA9', '#A9977C'] },
+    { p: 'psicólogos', a: '#5E4B8B', ico: '<path d="M4 5h16v11H9l-5 4z"/>', dur: ['50 min · presencial ou online', '50 min · semanal', 'encontros com pais e responsáveis'], depo: 'Me senti ouvida desde a primeira sessão.', dnome: 'Juliana P.', ig: '@marinacosta.psi', end: 'Rua das Acácias, 300 · sala 4', outros: ['Espaço Acolher', 'Clínica Mente Leve'], site: 'marinacosta.com.br', s: 'psicólogo', t: 'Psicólogo', aba: 'Psicologia', marca: 'Marina Costa', nome: 'Um espaço seguro para falar', cargo: 'Psicóloga · presencial e online', serv: ['Terapia individual', 'Ansiedade', 'Orientação para pais'], zap: 'Agendar uma conversa', c: ['#E4E0EE', '#C9C1DD', '#A79CC6'] },
+    { p: 'clínicas de estética', a: '#9A5B4B', ico: '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>', dur: ['1h · pele renovada', '50 min · menos inchaço', '30 min · plano para você'], depo: 'Atendimento impecável e resultado natural.', dnome: 'Fernanda L.', ig: '@clinicabella', end: 'Rua Sete de Setembro, 210', outros: ['Estética Rosa', 'Espaço Pele'], site: 'clinicabella.com.br', s: 'clínica de estética', t: 'Clínica de estética', aba: 'Estética', marca: 'Clínica Bella', nome: 'Pele cuidada, resultado natural', cargo: 'Estética facial e corporal', serv: ['Limpeza de pele', 'Drenagem', 'Avaliação facial'], zap: 'Agendar avaliação', c: ['#EADBD3', '#D9BFB3', '#C49F90'] },
+    { p: 'dentistas', a: '#2F7D7A', ico: '<path d="M7 4C4 4 3 7 4 10c1 3 1 10 3 10s2-5 5-5 3 5 5 5 2-7 3-10c1-3 0-6-3-6-2 0-3 1-5 1S9 4 7 4z"/>', dur: ['40 min · com avaliação', 'em consultório ou em casa', 'avaliação sem custo'], depo: 'Perdi o medo de dentista. Recomendo!', dnome: 'Marcos T.', ig: '@rafaelnunes.odonto', end: 'Rua Goiás, 77 · Centro', outros: ['Clínica Sorriso', 'Odonto Centro'], site: 'rafaelnunesodonto.com.br', s: 'dentista', t: 'Dentista', aba: 'Odonto', marca: 'Rafael Nunes Odonto', nome: 'Seu sorriso tratado com calma', cargo: 'Dentista · clínica geral e estética', serv: ['Limpeza', 'Clareamento', 'Aparelho'], zap: 'Agendar consulta', c: ['#DCEAEA', '#B5D3D2', '#8DBAB8'] },
+    { p: 'personal trainers', a: '#7A6A2E', ico: '<path d="M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12"/>', dur: ['3x por semana · com dieta', 'treino com progressão', '30 min · sem equipamento'], depo: 'Em 3 meses mudei meu corpo e minha rotina.', dnome: 'Patrícia A.', ig: '@brunoalves.personal', end: 'Academia Forma · Centro', outros: ['Academia Forma', 'Studio Treino'], site: 'brunoalves.com.br', s: 'personal trainer', t: 'Personal trainer', aba: 'Personal', marca: 'Bruno Alves', nome: 'Treino feito para a sua rotina', cargo: 'Personal trainer · academia e online', serv: ['Emagrecimento', 'Ganho de massa', 'Treino em casa'], zap: 'Começar pelo WhatsApp', c: ['#E8E4D4', '#D3CCAE', '#B8AE84'] }
   ];
   var palavra = document.getElementById('nicho-palavra');
   var termo = document.getElementById('busca-termo');
@@ -724,8 +759,15 @@ footer .wrap { padding-block: 48px 40px; display: grid; gap: 28px; }
     document.getElementById('ms-nome').textContent = n.nome;
     document.getElementById('ms-cargo').textContent = n.cargo;
     document.getElementById('ms-zap').textContent = n.zap;
-    document.getElementById('ms-serv').innerHTML = n.serv.map(function (x) { return '<div>' + x + '</div>'; }).join('');
-    tela.style.setProperty('--c1', n.c[0]); tela.style.setProperty('--c2', n.c[1]); tela.style.setProperty('--c3', n.c[2]);
+    document.getElementById('ms-serv').innerHTML = n.serv.map(function (x, j) { return '<div><i><svg viewBox="0 0 24 24">' + n.ico + '</svg></i><span><b>' + x + '</b><small>' + n.dur[j] + '</small></span></div>'; }).join('');
+    document.getElementById('ms-ini').textContent = n.marca.split(' ').filter(function (w) { return w.length > 2; }).slice(0, 2).map(function (w) { return w[0]; }).join('');
+    document.getElementById('ms-icone').innerHTML = '<svg viewBox="0 0 24 24">' + n.ico + '</svg>';
+    document.getElementById('ms-depo').textContent = '“' + n.depo + '”';
+    document.getElementById('ms-depo-nome').textContent = n.dnome;
+    document.getElementById('ms-ig').textContent = n.ig;
+    document.querySelector('.ms-end').textContent = n.end;
+    document.getElementById('ms-site').textContent = n.site;
+    tela.style.setProperty('--c1', n.c[0]); tela.style.setProperty('--c2', n.c[1]); tela.style.setProperty('--c3', n.c[2]); tela.style.setProperty('--a', n.a);
     medeRolagem();
     celular.setAttribute('aria-label', 'Celular mostrando alguém pesquisar ' + n.s + ' perto de mim, achar o site de exemplo e abrir até o botão de WhatsApp');
   }
@@ -807,7 +849,7 @@ footer .wrap { padding-block: 48px 40px; display: grid; gap: 28px; }
           tq.className = 'bv-toque'; tq.style.left = (st.x + st.w / 2) + 'px'; tq.style.top = (st.y + st.h / 2) + 'px'; bv.appendChild(tq);
         });
         depois(2000, function () { bv.classList.add('fora'); void tela.offsetWidth; tela.classList.add('rodando'); });
-        depois(2000 + 7200, function () { rodaCelular(escolhido ? ic : (ic + 1) % nichos.length); });
+        depois(2000 + 8200, function () { rodaCelular(escolhido ? ic : (ic + 1) % nichos.length); });
       });
     });
   }
