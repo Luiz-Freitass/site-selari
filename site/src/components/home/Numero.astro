@@ -1,0 +1,39 @@
+---
+import { zap } from '../../data/site';
+---
+<!-- Número -->
+<section class="numero" aria-labelledby="h-num">
+  <div class="wrap">
+    <div class="numero-vagalume"><svg width="120" height="120" aria-hidden="true"><use href="#vagalume"/></svg></div>
+    <h2 id="h-num" class="preco-gigante">R$ 597. <span>Uma vez.</span></h2>
+    <p>Sem mensalidade. Domínio do primeiro ano incluso.</p>
+    <div class="numero-cartoes">
+      <div class="cartoes">
+        <article class="cartao">
+          <div class="icone"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg></div>
+          <h3>Sem mensalidade</h3>
+          <p>Você paga o site uma vez. A hospedagem não cobra por mês.</p>
+        </article>
+        <article class="cartao">
+          <div class="icone"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div>
+          <h3>Pronto em até 3 dias úteis</h3>
+          <p>Contados a partir do dia em que você manda fotos e informações.</p>
+        </article>
+        <article class="cartao">
+          <div class="icone"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 15l-5-4.5L6 19"/></svg></div>
+          <h3>Você manda as fotos, a gente monta</h3>
+          <p>Nada de aprender ferramenta nem perder noite arrastando bloco.</p>
+        </article>
+        <article class="cartao">
+          <div class="icone"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 8h7M12 16h7"/><circle cx="5" cy="8" r="1.5"/><circle cx="19" cy="16" r="1.5"/></svg></div>
+          <h3>Metade agora, metade no ar</h3>
+          <p>R$ 297 para começar e R$ 300 só com o site pronto, aprovado e no ar.</p>
+        </article>
+      </div>
+    </div>
+    <div class="cta-meio centro">
+      <a class="btn btn-sec" data-zap="numero" href={zap("Oi, vi o site da Selari e quero o meu por R$ 597. Meu Instagram é @")} target="_blank" rel="noopener">Quero o meu por R$ 597</a>
+      <p>Metade agora, metade quando estiver pronto.</p>
+    </div>
+  </div>
+</section>

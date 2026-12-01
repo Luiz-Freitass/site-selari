@@ -1,0 +1,32 @@
+---
+import { zap } from '../../data/site';
+---
+<!-- Calculadora -->
+<section aria-labelledby="h-calc">
+  <div class="wrap">
+    <div class="cabeca">
+      <h2 id="h-calc">Quantos clientes pagam o seu site?</h2>
+    </div>
+    <div class="calc">
+      <div class="calc-entrada">
+        <label for="valor-consulta">Quanto você cobra por consulta ou atendimento?
+          <span class="calc-campo"><span>R$</span><input id="valor-consulta" type="number" inputmode="numeric" min="1" step="1" value="200"></span>
+        </label>
+        <div class="atalhos" aria-label="Atalhos com valores de exemplo">
+          <button type="button" data-v="200">Consulta de nutri</button>
+          <button type="button" data-v="50">Corte de cabelo</button>
+          <button type="button" data-v="150">Sessão de terapia</button>
+          <button type="button" data-v="180">Limpeza de pele</button>
+          <button type="button" data-v="300">Consulta jurídica</button>
+        </div>
+        <small class="atalhos-nota">Os atalhos usam valores de exemplo. Troque pelo seu.</small>
+      </div>
+      <div class="calc-res" aria-live="polite">
+        <strong id="calc-n">3</strong>
+        <p id="calc-frase">atendimentos pagam o seu site inteiro.</p>
+        <small>Conta feita só com o valor que você digitou: R$ 597 dividido pelo seu atendimento.</small>
+        <a class="btn btn-sec" id="calc-zap" data-zap="calculadora" href={zap("Oi, vi o site da Selari e quero o meu. Meu Instagram é @")} target="_blank" rel="noopener">Quero o meu site</a>
+      </div>
+    </div>
+  </div>
+</section>

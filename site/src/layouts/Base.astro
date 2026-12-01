@@ -1,0 +1,40 @@
+---
+// Molde de todas as páginas: cabeça da página, fontes, estilo, desenhos do vagalume, topo, rodapé e botão flutuante.
+// Cada página só manda o título, a descrição e o próprio conteúdo.
+import '../styles/global.css';
+import Simbolos from '../components/Simbolos.astro';
+import Topo from '../components/Topo.astro';
+import Rodape from '../components/Rodape.astro';
+import ZapFlutuante from '../components/ZapFlutuante.astro';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+}
+const { titulo, descricao } = Astro.props;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" />
+  </head>
+  <body>
+    <Simbolos />
+    <Topo />
+    <main class="noite" id="noite">
+      <div class="rastro" aria-hidden="true"><svg id="rastro-svg"></svg></div>
+      <div class="voo" id="voo" aria-hidden="true"><svg><use href="#vagalume-voo"/></svg></div>
+      <slot />
+    </main>
+    <ZapFlutuante />
+    <Rodape />
+    <slot name="depois" />
+  </body>
+</html>

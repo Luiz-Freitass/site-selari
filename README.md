@@ -2,7 +2,11 @@
 
 Protótipo da página inicial do site da Selari: sites de uma página para pequenos negócios, R$ 597, pagamento único, sem mensalidade.
 
-## Como abrir
+## Site em Astro
+
+A partir de 2026-12-01 o site de verdade fica em `site/` (Astro). Veja `site/README.md`. O protótipo em arquivo único continua aqui como referência.
+
+## Como abrir o protótipo
 
 Abra `2026-11-30-prototipo-home.html` no navegador. É um arquivo só, sem instalação.
 

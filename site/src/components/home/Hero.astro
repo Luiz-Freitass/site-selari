@@ -1,0 +1,23 @@
+---
+import { zap } from '../../data/site';
+---
+<!-- Hero -->
+<section class="hero lit" aria-labelledby="h-hero">
+  <div class="wrap">
+    <div class="hero-texto">
+      <p class="nicho">Sites para <b id="nicho-palavra">nutricionistas</b></p>
+      <h1 id="h-hero">Quem te procura no Google precisa <em>te achar</em>.</h1>
+      <p class="hero-sub">Um site com a cara do seu Instagram: quem você é, seus serviços, endereço com mapa e um botão direto para o seu WhatsApp. Pronto em até 3 dias úteis.</p>
+      <div class="acoes">
+        <a class="btn btn-principal" data-zap="hero" href={zap("Oi, vi o site da Selari e quero o meu. Meu Instagram é @")} target="_blank" rel="noopener">Quero meu site</a>
+        <a class="btn btn-sec" href="#exemplos">Ver exemplos</a>
+      </div>
+      <p class="seguranca">Sem mensalidade. R$ 597, uma vez.</p>
+    </div>
+    <div class="palco">
+      <span class="etiqueta-exemplo">Exemplo</span>
+      <div class="rs" id="rs" role="img" aria-label="Exemplo: alguém pesquisa no Google, acha o site da nutricionista Ana Lima e manda mensagem no WhatsApp dizendo que viu no site"></div>
+      <div class="abas" id="abas" role="tablist" aria-label="Ver o exemplo de outro ramo"></div>
+    </div>
+  </div>
+</section>

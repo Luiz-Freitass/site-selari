@@ -1,0 +1,60 @@
+---
+import { zap } from '../../data/site';
+---
+<!-- Preço -->
+<section id="preco" aria-labelledby="h-preco">
+  <div class="wrap">
+    <div class="cabeca">
+      <h2 id="h-preco">Preço na mesa</h2>
+      <p>Sem plano escondido e sem letra miúda.</p>
+    </div>
+    <div class="planos">
+      <article class="plano destaque">
+        <div><p class="rotulo">Site de uma página</p></div>
+        <p class="valor">R$ 597<small>pagamento único</small></p>
+        <ul class="lista">
+          <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Feito para celular, ótimo no computador</li>
+          <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Quem você é, serviços e fotos</li>
+          <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Endereço com mapa do Google</li>
+          <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Botão direto para o seu WhatsApp</li>
+          <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Domínio do primeiro ano incluso</li>
+          <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Hospedagem sem mensalidade</li>
+          <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Uma rodada de ajustes</li>
+        </ul>
+        <p class="parcelas"><b>R$ 297</b> para começar e <b>R$ 300</b> com o site pronto, aprovado e no ar. Por Pix.</p>
+        <a class="btn btn-principal" data-zap="preco" href={zap("Oi, vi o site da Selari e quero o meu. Meu Instagram é @")} target="_blank" rel="noopener">Quero meu site</a>
+      </article>
+      <article class="plano">
+        <div><p class="rotulo">Sob medida</p></div>
+        <h3>Precisa de mais?</h3>
+        <ul class="lista">
+          <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Mais páginas</li>
+          <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Logo</li>
+          <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Textos escritos do zero</li>
+          <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>E-mail no seu domínio</li>
+          <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Loja virtual</li>
+        </ul>
+        <a class="btn btn-sec" data-zap="sob-medida" href={zap("Oi, vi o site da Selari e quero um orçamento sob medida.")} target="_blank" rel="noopener">Pedir orçamento</a>
+      </article>
+    </div>
+    <details class="comparar" id="comparar">
+      <summary><span>O que olhar antes de escolher</span></summary>
+      <div class="tabela-box">
+        <table>
+          <thead><tr><th scope="col">Opção</th><th scope="col">Quem pesquisa no Google vê</th><th scope="col">Mensalidade</th><th scope="col">Quem monta</th><th scope="col">Prazo</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Só Instagram</th><td data-rotulo="No Google">Só o perfil</td><td data-rotulo="Mensalidade">Não</td><td data-rotulo="Quem monta">Você</td><td data-rotulo="Prazo">Na hora</td></tr>
+            <tr><th scope="row">Linktree</th><td data-rotulo="No Google">Uma página de links</td><td data-rotulo="Mensalidade">Grátis ou plano pago</td><td data-rotulo="Quem monta">Você</td><td data-rotulo="Prazo">Na hora</td></tr>
+            <tr><th scope="row">Fazer sozinho no Wix</th><td data-rotulo="No Google">Seu site</td><td data-rotulo="Mensalidade">Plano pago para usar seu domínio</td><td data-rotulo="Quem monta">Você</td><td data-rotulo="Prazo">O tempo que você tiver</td></tr>
+            <tr><th scope="row">Agência tradicional</th><td data-rotulo="No Google">Seu site</td><td data-rotulo="Mensalidade">Varia</td><td data-rotulo="Quem monta">A agência</td><td data-rotulo="Prazo">Varia</td></tr>
+            <tr class="selari"><th scope="row">Selari</th><td data-rotulo="No Google">Seu site, com serviços, mapa e WhatsApp</td><td data-rotulo="Mensalidade">Não</td><td data-rotulo="Quem monta">A gente</td><td data-rotulo="Prazo">Até 3 dias úteis</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <div class="nao-e">
+      <h3>Pra quem não é</h3>
+      <p>Se você precisa de loja virtual completa, de um sistema com login ou de um site com muitas páginas, a oferta de R$ 597 não serve. Chama a gente no sob medida.</p>
+    </div>
+  </div>
+</section>

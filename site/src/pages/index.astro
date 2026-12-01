@@ -1,0 +1,33 @@
+---
+// Página inicial (home). Cada seção fica no seu arquivo em components/home.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import Problema from '../components/home/Problema.astro';
+import Numero from '../components/home/Numero.astro';
+import ComoFunciona from '../components/home/ComoFunciona.astro';
+import Exemplos from '../components/home/Exemplos.astro';
+import Calculadora from '../components/home/Calculadora.astro';
+import Preco from '../components/home/Preco.astro';
+import Duvidas from '../components/home/Duvidas.astro';
+import Final from '../components/home/Final.astro';
+import { nichos } from '../data/nichos';
+import { zapBase } from '../data/site';
+import codigo from '../scripts/home.js?raw';
+---
+<Base
+  titulo="Selari | Sites para pequenos negócios"
+  descricao="Sites para pequenos negócios: quem você é, serviços, endereço com mapa e botão de WhatsApp. R$ 597, sem mensalidade. Pronto em até 3 dias úteis."
+>
+  <Hero />
+  <Problema />
+  <Numero />
+  <ComoFunciona />
+  <Exemplos />
+  <Calculadora />
+  <Preco />
+  <Duvidas />
+  <Final />
+  <Fragment slot="depois">
+    <script is:inline set:html={`var nichos = ${JSON.stringify(nichos)}; var zapBase = ${JSON.stringify(zapBase)};\n${codigo}`}></script>
+  </Fragment>
+</Base>
