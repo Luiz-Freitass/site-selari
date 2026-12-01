@@ -840,6 +840,7 @@ footer .wrap { padding-block: 48px 40px; display: grid; gap: 28px; }
     function lx(y) { return 32 + 20 * Math.sin(y / 260); }
     var d = 'M 32 40', y0 = 40;
     for (var y = 40; y <= fimLat; y += 20) { d += ' L ' + lx(y).toFixed(1) + ' ' + y; y0 = y; }
+    var dLat = d; // só a lateral, para saber onde a curva começa
     // curva longa e aberta: sai descendo na direção da lateral e chega na ponta do S já na direção em que o S continua
     var x0 = lx(y0), inc = (20 / 260) * Math.cos(y0 / 260);
     var dir = [42 / 49.4, 26 / 49.4];
@@ -857,9 +858,24 @@ footer .wrap { padding-block: 48px 40px; display: grid; gap: 28px; }
     mB = el('path', { d: dS, fill: 'none', stroke: '#fff', 'stroke-width': 24 });
     k2.appendChild(mB);
     defs.appendChild(k1); defs.appendChild(k2); svg.appendChild(defs);
-    svg.appendChild(el('path', { d: d, fill: 'none', stroke: '#1E2540', 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-dasharray': '0.1 22' }));
-    svg.appendChild(el('path', { d: d, fill: 'none', stroke: '#FFE45C', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-dasharray': '0.1 22', mask: 'url(#rastro-mascara)' }));
-    svg.appendChild(el('path', { d: dS, fill: 'none', stroke: '#FFE45C', 'stroke-width': 11, 'stroke-linecap': 'round', 'stroke-dasharray': '0.1 27', mask: 'url(#s-mascara)' }));
+    // Bolinhas uma a uma: na lateral são pequenas; na curva crescem aos poucos até chegar no tamanho das do S,
+    // e o espaço entre elas acompanha. Nenhuma fica em cima da emenda entre a curva e o S (era onde aparecia cortada).
+    var lenTudo = mA.getTotalLength();
+    var medidor = el('path', { d: dLat }); defs.appendChild(medidor);
+    var lenLat = medidor.getTotalLength(); defs.removeChild(medidor);
+    var base = el('g', { fill: '#1E2540' }), acesa = el('g', { fill: '#FFE45C', mask: 'url(#rastro-mascara)' });
+    var pos = 11;
+    while (pos < lenTudo - 13) {
+      var t = suave((pos - lenLat) / Math.max(1, lenTudo - lenLat));
+      var raio = 3 + 2.5 * t, pt = mA.getPointAtLength(pos);
+      base.appendChild(el('circle', { cx: pt.x.toFixed(1), cy: pt.y.toFixed(1), r: (raio - .5).toFixed(2) }));
+      acesa.appendChild(el('circle', { cx: pt.x.toFixed(1), cy: pt.y.toFixed(1), r: raio.toFixed(2) }));
+      pos += 22 + 5 * t;
+    }
+    svg.appendChild(base); svg.appendChild(acesa);
+    var noS = el('g', { fill: '#FFE45C', mask: 'url(#s-mascara)' }), lenS = mB.getTotalLength();
+    for (var q = 13.5; q < lenS; q += 27) { var ps = mB.getPointAtLength(q); noS.appendChild(el('circle', { cx: ps.x.toFixed(1), cy: ps.y.toFixed(1), r: 5.5 })); }
+    svg.appendChild(noS);
     cab = el('g', {});
     cab.appendChild(el('use', { href: '#vagalume-voo', x: -28, y: -28, width: 56, height: 56 }));
     cab.style.opacity = introRodando ? 0 : 1;
