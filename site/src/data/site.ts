@@ -2,7 +2,7 @@
 
 // Número do WhatsApp da Selari: só dígitos, com 55 e DDD (ex.: 5511999999999).
 // Vazio por enquanto: os botões abrem o WhatsApp para a pessoa escolher o contato.
-export const whatsapp = '';
+export const whatsapp = '557999239401';
 
 // Começo de todo link de WhatsApp do site
 export const zapBase = `https://wa.me/${whatsapp}?text=`;
