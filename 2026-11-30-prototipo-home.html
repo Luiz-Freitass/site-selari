@@ -92,7 +92,7 @@ section { position: relative; z-index: 2; padding-block: clamp(72px, 10vw, 128px
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 56px; align-items: center; }
 .hero-texto { display: grid; gap: 26px; min-width: 0; }
 .nicho { font-family: var(--mono); font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--neblina); }
-.nicho b { color: var(--vagalume); font-weight: 500; display: inline-block; transition: opacity .35s, transform .35s; }
+.nicho b { color: var(--vagalume); font-weight: 500; display: inline-block; transition: opacity .18s, transform .18s; }
 .nicho b.sai { opacity: 0; transform: translateY(-6px); }
 .hero h1 { font-size: clamp(44px, 7.2vw, 88px); letter-spacing: -0.05em; }
 .hero h1 em { font-style: normal; color: var(--vagalume); text-shadow: 0 0 36px var(--halo-forte); }
@@ -105,10 +105,11 @@ section { position: relative; z-index: 2; padding-block: clamp(72px, 10vw, 128px
 .palco::before { content: ""; position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, var(--halo) 0%, transparent 70%); top: 12%; }
 .celular { position: relative; width: 272px; max-width: 100%; min-height: 0; aspect-ratio: 272 / 560; border-radius: 40px; background: #000; border: 1px solid #2A3254; padding: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
 .tela { position: relative; width: 100%; height: 100%; border-radius: 31px; overflow: hidden; background: #F7F4EE; color: #23302A; }
-.tela-rola { animation: rolar 11s ease-in-out infinite; transition: opacity .3s; }
+.tela-rola { transition: opacity .3s; }
+.tela.rodando .tela-rola { animation: rolar 7s ease-in-out both; }
 .tela-rola.troca { opacity: 0; }
 .tela { --c1: #DCE6D8; --c2: #B9CCB3; --c3: #9DB596; }
-@keyframes rolar { 0%, 14% { transform: translateY(0); } 62%, 88% { transform: translateY(var(--rolar, -468px)); } 100% { transform: translateY(0); } }
+@keyframes rolar { 0%, 12% { transform: translateY(0); } 70%, 100% { transform: translateY(var(--rolar, -468px)); } }
 .ms { font-family: var(--sans); font-size: 11px; line-height: 1.45; }
 .ms-topo { display: flex; justify-content: space-between; align-items: center; padding: 30px 16px 10px; font-weight: 600; font-size: 11px; }
 .ms-topo i { width: 16px; height: 2px; background: #23302A; box-shadow: 0 5px 0 #23302A; display: block; }
@@ -124,8 +125,9 @@ section { position: relative; z-index: 2; padding-block: clamp(72px, 10vw, 128px
 .ms-mapa { height: 96px; border-radius: 12px; background-color: #E8EDE4; background-image: linear-gradient(#D6DED0 1px, transparent 1px), linear-gradient(90deg, #D6DED0 1px, transparent 1px); background-size: 18px 18px; position: relative; }
 .ms-mapa::after { content: ""; position: absolute; left: 50%; top: 38%; width: 14px; height: 14px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #C0563E; }
 .ms-zap { margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border-radius: 999px; background: #1F7A4D; color: #fff; font-weight: 600; position: relative; }
-.ms-zap::after { content: ""; position: absolute; inset: -6px; border-radius: 999px; border: 2px solid var(--vagalume); opacity: 0; animation: toque 11s ease-out infinite; }
-@keyframes toque { 0%, 66% { opacity: 0; transform: scale(.9); } 70% { opacity: 1; transform: scale(1); box-shadow: 0 0 24px 6px var(--halo-forte); } 86% { opacity: 1; } 92%, 100% { opacity: 0; } }
+.ms-zap::after { content: ""; position: absolute; inset: -6px; border-radius: 999px; border: 2px solid var(--vagalume); opacity: 0; }
+.tela.rodando .ms-zap::after { animation: toque 7s ease-out both; }
+@keyframes toque { 0%, 72% { opacity: 0; transform: scale(.9); } 78%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 24px 6px var(--halo-forte); } }
 .ms-rodape { padding: 14px 16px 30px; color: #7A887E; font-size: 10px; }
 .abas { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 360px; position: relative; z-index: 2; }
 .abas button { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--neblina); background: var(--raised); border: 1px solid var(--border); border-radius: 999px; padding: 6px 11px; cursor: pointer; transition: color .2s, border-color .2s, box-shadow .2s; }
@@ -331,13 +333,46 @@ footer .wrap { padding-block: 48px 40px; display: grid; gap: 28px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .tela-rola, .ms-zap::after, .cursor { animation: none; }
+  .tela-rola, .ms-zap::after, .cursor, .tela.rodando .tela-rola, .tela.rodando .ms-zap::after { animation: none; }
   .nicho b { transition: none; }
   .voo, .brilho, .zap-flutuante { transition: none; }
   .voo, .brilho { display: none !important; }
   .asa, .luz { animation: none; }
   .tela-rola.troca { opacity: 1; }
 }
+/* Busca viva: dentro do celular, alguém pesquisa, o vagalume acha o resultado da cliente e o site dela abre */
+.bv { position: absolute; inset: 0; z-index: 5; transition: opacity .45s; background: #FFFFFF; color: #1F2430; font-family: var(--sans); font-size: 11px; line-height: 1.35; padding: 30px 12px 12px; display: flex; flex-direction: column; gap: 10px; }
+.bv-barra { display: flex; align-items: center; gap: 8px; height: 38px; border-radius: 999px; border: 1px solid #DADCE3; padding: 0 12px; box-shadow: 0 2px 8px rgba(30, 40, 60, .08); font-size: 12px; color: #1F2430; }
+.bv-barra svg { width: 14px; height: 14px; flex-shrink: 0; stroke: #6B7390; fill: none; stroke-width: 2.4; stroke-linecap: round; }
+.bv-cursor { display: inline-block; width: 1.5px; height: 14px; background: #1F2430; margin-left: 1px; vertical-align: -2px; }
+.bv-abas { display: flex; gap: 14px; font-size: 10px; color: #6B7390; padding: 0 4px; border-bottom: 1px solid #ECEEF2; }
+.bv-abas span { padding-bottom: 6px; }
+.bv-abas span:first-child { color: #1F2430; font-weight: 600; border-bottom: 2px solid #1F2430; }
+.bv-mapa { height: 92px; border-radius: 12px; position: relative; overflow: hidden; background-color: #EEF0EA; background-image: linear-gradient(#DDE1D7 1px, transparent 1px), linear-gradient(90deg, #DDE1D7 1px, transparent 1px); background-size: 16px 16px; }
+.bv-mapa::before { content: ""; position: absolute; left: -10%; right: -10%; top: 54%; height: 9px; background: #FFFFFF; transform: rotate(-8deg); }
+.bv-pino { position: absolute; width: 12px; height: 12px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #9AA1B6; }
+.bv-pino.dela { background: #FFE45C; box-shadow: 0 0 0 3px rgba(255, 228, 92, .35), 0 0 14px 4px rgba(255, 228, 92, .7); }
+.bv-res { border: 1px solid #ECEEF2; border-radius: 12px; padding: 9px 10px; display: grid; gap: 2px; background: #fff; transition: all .4s; }
+.bv-res b { font-size: 12px; color: #1F2430; }
+.bv-res .bv-link { font-size: 9.5px; color: #3A6B4F; }
+.bv-res .bv-info { font-size: 9.5px; color: #6B7390; }
+.bv-estrelas { color: #E0A800; letter-spacing: -1px; }
+.bv-res.apagado { opacity: .55; }
+.bv-res.dela { border-color: #FFE45C; box-shadow: 0 0 0 2px rgba(255, 228, 92, .55), 0 6px 22px -4px rgba(255, 200, 40, .55); background: #FFFDF0; }
+.bv-botoes { display: flex; gap: 6px; margin-top: 5px; }
+.bv-botoes span { font-size: 9.5px; font-weight: 600; padding: 5px 10px; border-radius: 999px; border: 1px solid #DADCE3; color: #1F2430; }
+.bv-botoes span.zap { background: #1F7A4D; border-color: #1F7A4D; color: #fff; }
+.bv-voo { position: absolute; left: 0; top: 0; width: 40px; height: 40px; opacity: 0; z-index: 6; pointer-events: none; overflow: visible; }
+.bv-rastro { animation: some-bv 1.6s ease-out forwards; position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #FFE45C; box-shadow: 0 0 6px 2px rgba(255, 228, 92, .7); z-index: 6; }
+.bv-toque { animation: toque-bv .6s ease-out forwards; position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 2px solid #FFE45C; background: rgba(255, 228, 92, .25); z-index: 7; }
+@keyframes some-bv { from { opacity: .9; } to { opacity: 0; } }
+@keyframes toque-bv { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.3); opacity: 0; } }
+.bv.fora { opacity: 0; pointer-events: none; }
+.bv-lista { display: flex; flex-direction: column; gap: 10px; opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .35s; }
+.bv-lista.mostra { opacity: 1; transform: none; }
+.bv-res.apagado { opacity: .45; }
+.bv-cursor { animation: pisca 1s steps(1) infinite; }
+@media (max-width: 700px) { .bv { padding: 26px 10px 10px; gap: 8px; font-size: 10px; } .bv-barra { height: 34px; font-size: 11px; } .bv-mapa { height: 74px; } .bv-res { padding: 8px 9px; } .bv-res b { font-size: 11px; } .bv-lista { gap: 8px; } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -654,13 +689,13 @@ footer .wrap { padding-block: 48px 40px; display: grid; gap: 28px; }
   // As abas embaixo do celular deixam a pessoa escolher o ramo (aí a troca automática para).
   // Nomes e serviços são de exemplo.
   var nichos = [
-    { p: 'nutricionistas', s: 'nutricionista', t: 'Nutricionista', aba: 'Nutrição', marca: 'Ana Lima', nome: 'Nutrição que cabe na sua rotina', cargo: 'Nutricionista · consultas presenciais e online', serv: ['Emagrecimento com acompanhamento', 'Nutrição esportiva', 'Gestantes e pós-parto'], zap: 'Agendar pelo WhatsApp', c: ['#DCE6D8', '#B9CCB3', '#9DB596'] },
-    { p: 'advogados', s: 'advogado', t: 'Advogado', aba: 'Advocacia', marca: 'Paula Reis Advocacia', nome: 'Seus direitos, explicados sem juridiquês', cargo: 'Advogada · família e consumidor', serv: ['Divórcio e pensão', 'Problemas com compras', 'Inventário'], zap: 'Falar pelo WhatsApp', c: ['#DDE3EC', '#BAC6D8', '#94A6C0'] },
-    { p: 'barbearias', s: 'barbearia', t: 'Barbearia', aba: 'Barbearia', marca: 'Barbearia do Léo', nome: 'Corte na hora marcada, sem fila', cargo: 'Barbearia · Centro', serv: ['Corte', 'Barba completa', 'Corte e barba'], zap: 'Marcar horário', c: ['#E6DED2', '#CDBFA9', '#A9977C'] },
-    { p: 'psicólogos', s: 'psicólogo', t: 'Psicólogo', aba: 'Psicologia', marca: 'Marina Costa', nome: 'Um espaço seguro para falar', cargo: 'Psicóloga · presencial e online', serv: ['Terapia individual', 'Ansiedade', 'Orientação para pais'], zap: 'Agendar uma conversa', c: ['#E4E0EE', '#C9C1DD', '#A79CC6'] },
-    { p: 'clínicas de estética', s: 'clínica de estética', t: 'Clínica de estética', aba: 'Estética', marca: 'Clínica Bella', nome: 'Pele cuidada, resultado natural', cargo: 'Estética facial e corporal', serv: ['Limpeza de pele', 'Drenagem', 'Avaliação facial'], zap: 'Agendar avaliação', c: ['#EADBD3', '#D9BFB3', '#C49F90'] },
-    { p: 'dentistas', s: 'dentista', t: 'Dentista', aba: 'Odonto', marca: 'Rafael Nunes Odonto', nome: 'Seu sorriso tratado com calma', cargo: 'Dentista · clínica geral e estética', serv: ['Limpeza', 'Clareamento', 'Aparelho'], zap: 'Agendar consulta', c: ['#DCEAEA', '#B5D3D2', '#8DBAB8'] },
-    { p: 'personal trainers', s: 'personal trainer', t: 'Personal trainer', aba: 'Personal', marca: 'Bruno Alves', nome: 'Treino feito para a sua rotina', cargo: 'Personal trainer · academia e online', serv: ['Emagrecimento', 'Ganho de massa', 'Treino em casa'], zap: 'Começar pelo WhatsApp', c: ['#E8E4D4', '#D3CCAE', '#B8AE84'] }
+    { p: 'nutricionistas', outros: ['Clínica Equilíbrio', 'Consultório Nutri Centro'], site: 'analimanutri.com.br', s: 'nutricionista', t: 'Nutricionista', aba: 'Nutrição', marca: 'Ana Lima', nome: 'Nutrição que cabe na sua rotina', cargo: 'Nutricionista · consultas presenciais e online', serv: ['Emagrecimento com acompanhamento', 'Nutrição esportiva', 'Gestantes e pós-parto'], zap: 'Agendar pelo WhatsApp', c: ['#DCE6D8', '#B9CCB3', '#9DB596'] },
+    { p: 'advogados', outros: ['Escritório Martins', 'Advocacia Centro'], site: 'paulareis.adv.br', s: 'advogado', t: 'Advogado', aba: 'Advocacia', marca: 'Paula Reis Advocacia', nome: 'Seus direitos, explicados sem juridiquês', cargo: 'Advogada · família e consumidor', serv: ['Divórcio e pensão', 'Problemas com compras', 'Inventário'], zap: 'Falar pelo WhatsApp', c: ['#DDE3EC', '#BAC6D8', '#94A6C0'] },
+    { p: 'barbearias', outros: ['Barbearia Central', 'Studio Corte'], site: 'barbeariadoleo.com.br', s: 'barbearia', t: 'Barbearia', aba: 'Barbearia', marca: 'Barbearia do Léo', nome: 'Corte na hora marcada, sem fila', cargo: 'Barbearia · Centro', serv: ['Corte', 'Barba completa', 'Corte e barba'], zap: 'Marcar horário', c: ['#E6DED2', '#CDBFA9', '#A9977C'] },
+    { p: 'psicólogos', outros: ['Espaço Acolher', 'Clínica Mente Leve'], site: 'marinacosta.com.br', s: 'psicólogo', t: 'Psicólogo', aba: 'Psicologia', marca: 'Marina Costa', nome: 'Um espaço seguro para falar', cargo: 'Psicóloga · presencial e online', serv: ['Terapia individual', 'Ansiedade', 'Orientação para pais'], zap: 'Agendar uma conversa', c: ['#E4E0EE', '#C9C1DD', '#A79CC6'] },
+    { p: 'clínicas de estética', outros: ['Estética Rosa', 'Espaço Pele'], site: 'clinicabella.com.br', s: 'clínica de estética', t: 'Clínica de estética', aba: 'Estética', marca: 'Clínica Bella', nome: 'Pele cuidada, resultado natural', cargo: 'Estética facial e corporal', serv: ['Limpeza de pele', 'Drenagem', 'Avaliação facial'], zap: 'Agendar avaliação', c: ['#EADBD3', '#D9BFB3', '#C49F90'] },
+    { p: 'dentistas', outros: ['Clínica Sorriso', 'Odonto Centro'], site: 'rafaelnunesodonto.com.br', s: 'dentista', t: 'Dentista', aba: 'Odonto', marca: 'Rafael Nunes Odonto', nome: 'Seu sorriso tratado com calma', cargo: 'Dentista · clínica geral e estética', serv: ['Limpeza', 'Clareamento', 'Aparelho'], zap: 'Agendar consulta', c: ['#DCEAEA', '#B5D3D2', '#8DBAB8'] },
+    { p: 'personal trainers', outros: ['Academia Forma', 'Studio Treino'], site: 'brunoalves.com.br', s: 'personal trainer', t: 'Personal trainer', aba: 'Personal', marca: 'Bruno Alves', nome: 'Treino feito para a sua rotina', cargo: 'Personal trainer · academia e online', serv: ['Emagrecimento', 'Ganho de massa', 'Treino em casa'], zap: 'Começar pelo WhatsApp', c: ['#E8E4D4', '#D3CCAE', '#B8AE84'] }
   ];
   var palavra = document.getElementById('nicho-palavra');
   var termo = document.getElementById('busca-termo');
@@ -669,12 +704,12 @@ footer .wrap { padding-block: 48px 40px; display: grid; gap: 28px; }
   var tela = document.querySelector('.tela');
   var celular = document.getElementById('celular');
   var abas = document.getElementById('abas');
-  var i = 0, giro = null;
+  var i = 0, giro = null, ic = 0, escolhido = false;
   nichos.forEach(function (n, k) {
     var b = document.createElement('button');
     b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = n.aba;
     b.setAttribute('aria-selected', k === 0 ? 'true' : 'false');
-    b.addEventListener('click', function () { clearInterval(giro); giro = null; mostra(k); });
+    b.addEventListener('click', function () { clearInterval(giro); giro = null; escolhido = true; mostra(k); rodaCelular(k); });
     abas.appendChild(b);
   });
   // quanto o site de exemplo rola dentro do celular: até o fim do conteúdo, sem sobrar vazio
@@ -692,21 +727,92 @@ footer .wrap { padding-block: 48px 40px; display: grid; gap: 28px; }
     document.getElementById('ms-serv').innerHTML = n.serv.map(function (x) { return '<div>' + x + '</div>'; }).join('');
     tela.style.setProperty('--c1', n.c[0]); tela.style.setProperty('--c2', n.c[1]); tela.style.setProperty('--c3', n.c[2]);
     medeRolagem();
-    celular.setAttribute('aria-label', 'Celular mostrando um site de exemplo para ' + n.p + ', rolando até o botão de WhatsApp');
+    celular.setAttribute('aria-label', 'Celular mostrando alguém pesquisar ' + n.s + ' perto de mim, achar o site de exemplo e abrir até o botão de WhatsApp');
   }
+  // A palavra da esquerda troca rápido e sozinha; o celular conta a história de um ramo por vez
   function mostra(k) {
-    if (k === i && giro === null && palavra.textContent === nichos[k].p) return;
     i = k;
     var n = nichos[k];
-    [].forEach.call(abas.children, function (b, j) { b.setAttribute('aria-selected', j === k ? 'true' : 'false'); });
-    palavra.classList.add('sai'); rola.classList.add('troca');
+    palavra.classList.add('sai');
     setTimeout(function () {
       palavra.textContent = n.p; termo.textContent = n.s; titulo.textContent = n.t;
-      preenche(n);
-      palavra.classList.remove('sai'); rola.classList.remove('troca');
-    }, reduz ? 0 : 320);
+      palavra.classList.remove('sai');
+    }, reduz ? 0 : 180);
   }
-  if (!reduz) giro = setInterval(function () { mostra((i + 1) % nichos.length); }, 3600);
+
+  // Busca viva dentro do celular: alguém pesquisa, o vagalume acha o resultado da cliente, ela acende e o site abre
+  var bv = document.createElement('div'); bv.className = 'bv'; bv.setAttribute('aria-hidden', 'true');
+  bv.innerHTML = '<div class="bv-barra"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span><span class="bv-texto"></span><i class="bv-cursor"></i></span></div>' +
+    '<div class="bv-lista"><div class="bv-abas"><span>Todos</span><span>Mapa</span><span>Imagens</span><span>Notícias</span></div>' +
+    '<div class="bv-mapa"><i class="bv-pino" style="left:22%;top:26%"></i><i class="bv-pino dela" style="left:54%;top:40%"></i><i class="bv-pino" style="left:78%;top:20%"></i><i class="bv-pino" style="left:36%;top:68%"></i></div>' +
+    '<div class="bv-res bv-dela"><b class="bv-nome"></b><span class="bv-link"></span><span class="bv-info"><span class="bv-estrelas">★★★★★</span> 4,9 (86) · Aberto agora · 1,2 km</span><div class="bv-botoes"><span class="bv-site">Ver site</span><span class="zap">WhatsApp</span><span>Rota</span></div></div>' +
+    '<div class="bv-res bv-outro"><b></b><span class="bv-info"></span></div><div class="bv-res bv-outro"><b></b><span class="bv-info"></span></div></div>' +
+    '<svg class="bv-voo" viewBox="-70 -34 140 140"><use href="#vagalume-voo"/></svg>';
+  tela.appendChild(bv);
+  var bvTexto = bv.querySelector('.bv-texto'), bvLista = bv.querySelector('.bv-lista'), bvDela = bv.querySelector('.bv-dela'), bvVoo = bv.querySelector('.bv-voo');
+  var bvOutros = bv.querySelectorAll('.bv-outro');
+  var passos = [];
+  function depois(ms, fn) { passos.push(setTimeout(fn, ms)); }
+  function limpa() { passos.forEach(clearTimeout); passos = []; voando = null; [].forEach.call(bv.querySelectorAll('.bv-rastro, .bv-toque'), function (e) { e.remove(); }); }
+  function rel(el) { var r = el.getBoundingClientRect(), t = tela.getBoundingClientRect(); return { x: r.left - t.left, y: r.top - t.top, w: r.width, h: r.height }; }
+  var voando = null;
+  function voa(de, para, dur, fim) {
+    var t0 = null, ult = -1, eu = {}; voando = eu;
+    bvVoo.style.opacity = 1; bvVoo.style.setProperty('--bate', '.14s');
+    function quadro(agora) {
+      if (voando !== eu) return;
+      if (t0 === null) t0 = agora;
+      var t = Math.min(1, (agora - t0) / dur), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      var cx = (de.x + para.x) / 2 + 60, cy = (de.y + para.y) / 2 - 20;
+      var x = (1 - e) * (1 - e) * de.x + 2 * (1 - e) * e * cx + e * e * para.x;
+      var y = (1 - e) * (1 - e) * de.y + 2 * (1 - e) * e * cy + e * e * para.y;
+      var ang = 150 - 120 * e;
+      bvVoo.style.transform = 'translate(' + (x - 20).toFixed(1) + 'px,' + (y - 20).toFixed(1) + 'px) rotate(' + ang.toFixed(0) + 'deg)';
+      var marca = Math.floor(t * 8);
+      if (marca !== ult && t < .95) {
+        ult = marca;
+        var p = document.createElement('i'); p.className = 'bv-rastro'; p.style.left = x + 'px'; p.style.top = (y + 6) + 'px';
+        p.addEventListener('animationend', function () { p.remove(); }); bv.appendChild(p);
+      }
+      if (t < 1) requestAnimationFrame(quadro); else { bvVoo.style.setProperty('--bate', '.9s'); if (fim) fim(); }
+    }
+    requestAnimationFrame(quadro);
+  }
+  function rodaCelular(k) {
+    limpa(); ic = k;
+    [].forEach.call(abas.children, function (b, j) { b.setAttribute('aria-selected', j === k ? 'true' : 'false'); });
+    var n = nichos[k], frase = n.s + ' perto de mim';
+    preenche(n);
+    tela.classList.remove('rodando');
+    bv.classList.remove('fora'); bvLista.classList.remove('mostra'); bvDela.classList.remove('dela');
+    [].forEach.call(bvOutros, function (o, j) {
+      o.classList.remove('apagado');
+      o.querySelector('b').textContent = n.outros[j];
+      o.querySelector('.bv-info').textContent = n.t + ' · ' + (j ? '3,4' : '2,8') + ' km';
+    });
+    bv.querySelector('.bv-nome').textContent = n.marca + ' · ' + n.t;
+    bv.querySelector('.bv-link').textContent = n.site;
+    bvVoo.style.opacity = 0; bvTexto.textContent = '';
+    if (reduz) { bv.classList.add('fora'); return; }
+    for (var c = 1; c <= frase.length; c++) (function (c) { depois(300 + c * 55, function () { bvTexto.textContent = frase.slice(0, c); }); })(c);
+    var fimDigita = 300 + frase.length * 55;
+    depois(fimDigita + 350, function () { bvLista.classList.add('mostra'); });
+    depois(fimDigita + 900, function () {
+      var d = rel(bvDela), b = rel(bv.querySelector('.bv-barra'));
+      voa({ x: b.x + 30, y: b.y + b.h / 2 }, { x: d.x + d.w - 12, y: d.y + 2 }, 1300, function () {
+        bvDela.classList.add('dela');
+        [].forEach.call(bvOutros, function (o) { o.classList.add('apagado'); });
+        depois(900, function () {
+          var st = rel(bv.querySelector('.bv-site')), tq = document.createElement('i');
+          tq.className = 'bv-toque'; tq.style.left = (st.x + st.w / 2) + 'px'; tq.style.top = (st.y + st.h / 2) + 'px'; bv.appendChild(tq);
+        });
+        depois(2000, function () { bv.classList.add('fora'); void tela.offsetWidth; tela.classList.add('rodando'); });
+        depois(2000 + 7200, function () { rodaCelular(escolhido ? ic : (ic + 1) % nichos.length); });
+      });
+    });
+  }
+  rodaCelular(0);
+  if (!reduz) giro = setInterval(function () { mostra((i + 1) % nichos.length); }, 1800);
 
   // Comparação: aberta no computador, recolhida no celular (encurta a página)
   if (window.matchMedia('(min-width: 861px)').matches) document.getElementById('comparar').open = true;
