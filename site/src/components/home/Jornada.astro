@@ -17,7 +17,7 @@ const rival = n.rival.split('|').pop()!.trim();
     <div class="j-cena" aria-hidden="true">
       <div class="j-mapa" id="j-mapa">
         <div class="j-parque"></div><div class="j-rio"></div>
-        <svg class="j-rota" viewBox="0 0 1000 1000"><path pathLength="1" d="M312 690 L312 625 L500 625 L500 500 L565 500 L565 468"/></svg>
+        <svg class="j-rota" viewBox="0 0 1000 1000"><path pathLength="1" d="M312 674 L312 625 L500 625 L500 500 L565 500 L565 468"/></svg>
         <div class="j-chao"></div>
         <div class="j-pino j-rival" style="left:420px;top:330px"><div><span class="j-cx" data-j="rival">{rival}</span><span class="j-pt"></span></div></div>
         <div class="j-pino j-rival" style="left:740px;top:400px"><div><span class="j-cx">Concorrente</span><span class="j-pt"></span></div></div>
@@ -98,7 +98,7 @@ const rival = n.rival.split('|').pop()!.trim();
 </script>
 
 <style>
-.j { position: relative; z-index: 2; height: 420vh; padding: 0; }
+.j { position: relative; z-index: 2; height: 260vh; padding: 0; }
 .j-palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; max-width: 1120px; margin: 0 auto; padding: 66px var(--gutter-r) 0 var(--gutter-l); }
 .j-estrelas { position: absolute; inset: -30% 0; pointer-events: none; }
 .j-e1 { background-image: radial-gradient(1.2px 1.2px at 20px 30px, #C9D1E6 50%, transparent 51%); background-size: 140px 120px; opacity: .35; transform: translateY(calc(var(--p, 0) * -60px)); }
@@ -134,7 +134,7 @@ const rival = n.rival.split('|').pop()!.trim();
 .j-pino > div { position: absolute; left: 0; bottom: 0; transform-origin: 50% 100%; display: flex; flex-direction: column; align-items: center; opacity: var(--po, 0);
   transform: translateX(-50%) rotateZ(calc(var(--giro, 0) * -1deg)) rotateX(calc(var(--tilt, 20) * -1deg)) scale(var(--ps, 1)); }
 .j-cx { font-family: var(--sans); font-size: 22px; font-weight: 600; line-height: 1.25; white-space: nowrap; padding: 9px 16px; border-radius: 14px; background: #1A2140; color: #B8C0D6; border: 1px solid #2A3560; box-shadow: 0 10px 24px -8px #000; text-align: center; }
-.j-pt { width: 32px; height: 32px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); margin-top: 6px; background: #4A5478; }
+.j-pt { width: 32px; height: 32px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); margin: 6px 0 7px; background: #4A5478; }
 .j-rival > div { filter: brightness(calc(1 - var(--recua, 0) * .45)); }
 .j-voce .j-cx { background: var(--vagalume); color: #0A0F1F; border-color: var(--vagalume); box-shadow: 0 0 40px 6px rgba(255, 228, 92, .45); }
 .j-voce .j-cx b { display: block; font-weight: 600; }
