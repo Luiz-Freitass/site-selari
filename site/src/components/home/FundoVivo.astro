@@ -1,0 +1,89 @@
+---
+// Fundo vivo do hero: neblina noturna que se move devagar, com vagalumes piscando ao fundo e grão fino.
+// Desenhado pela placa de vídeo (WebGL) num <canvas>, sem imagem nem vídeo: uns 3 KB.
+// Pausa quando o hero sai da tela; com "reduzir movimento" ligado, fica parado num quadro só.
+// Sem WebGL, o canvas fica vazio e o hero mostra o fundo liso de sempre.
+---
+<canvas class="fundo-vivo" id="fundo-vivo" aria-hidden="true"></canvas>
+
+<style>
+  /* "screen" soma a luz por cima do fundo: o preto do canvas some e o rastro do vagalume continua aparecendo.
+     A máscara apaga as bordas de cima e de baixo para emendar com o resto da noite. */
+  .fundo-vivo {
+    position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; pointer-events: none;
+    mix-blend-mode: screen; opacity: 0; transition: opacity 1.2s ease;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 72%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 72%, transparent 100%);
+  }
+  .fundo-vivo.pronto { opacity: 1; }
+</style>
+
+<script>
+  const cv = document.getElementById('fundo-vivo') as HTMLCanvasElement | null;
+  const gl = cv?.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+
+  if (cv && gl) {
+    const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    // Ruído em camadas (fbm) torcido por ele mesmo = neblina; 6 pontos amarelos que pulsam = vagalumes; grão por cima.
+    const fs = `precision mediump float;uniform vec2 r;uniform float t;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+void main(){vec2 uv=gl_FragCoord.xy/r;vec2 q=uv*vec2(r.x/r.y,1.)*1.6;float s=t*.035;
+vec2 w=vec2(fb(q+s),fb(q+vec2(5.2,1.3)-s));float f=fb(q+2.2*w+vec2(s*.6,0.));
+vec3 c=mix(vec3(0.),vec3(.03,.045,.10),smoothstep(.25,.75,f));
+c=mix(c,vec3(.09,.06,.19),smoothstep(.55,.95,f)*.55);
+c=mix(c,vec3(.05,.08,.21),smoothstep(.6,1.,w.x)*.4);
+c*=.75+.35*uv.y;
+for(int i=0;i<6;i++){float fi=float(i);vec2 pp=vec2(.55+.4*sin(t*.07*(1.+fi*.3)+fi*2.1),.2+.6*fract(.15*fi+.5+.25*sin(t*.05+fi)));
+vec2 d=(uv-pp)*vec2(r.x/r.y,1.);float pul=.6+.4*sin(t*(.8+fi*.17)+fi*3.);c+=vec3(1.,.89,.36)*(.0009/(dot(d,d)+.0006))*pul*.5;}
+c+=(h(gl_FragCoord.xy+fract(t)*91.)-.5)*.03;
+gl_FragColor=vec4(max(c,0.),1.);}`;
+
+    const sh = (tipo: number, src: string) => { const o = gl.createShader(tipo)!; gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    const pr = gl.createProgram()!;
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(pr);
+
+    if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
+      gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const lp = gl.getAttribLocation(pr, 'p');
+      gl.enableVertexAttribArray(lp);
+      gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
+      const ur = gl.getUniformLocation(pr, 'r'), ut = gl.getUniformLocation(pr, 't');
+
+      const parado = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const t0 = performance.now();
+      let visivel = true, rodando = false;
+
+      // Desenha em resolução baixa (a neblina é borrada mesmo): poupa a placa de vídeo do celular.
+      const ajusta = () => {
+        const d = Math.min(window.devicePixelRatio || 1, 1.5) * 0.5;
+        cv.width = Math.max(1, Math.round(cv.clientWidth * d));
+        cv.height = Math.max(1, Math.round(cv.clientHeight * d));
+        gl.viewport(0, 0, cv.width, cv.height);
+      };
+      const desenha = (seg: number) => {
+        gl.uniform2f(ur, cv.width, cv.height);
+        gl.uniform1f(ut, seg);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      };
+      const quadro = () => {
+        if (!visivel) { rodando = false; return; }
+        desenha((performance.now() - t0) / 1000 + 20);
+        requestAnimationFrame(quadro);
+      };
+      const liga = () => { if (!rodando && visivel && !parado) { rodando = true; requestAnimationFrame(quadro); } };
+
+      ajusta();
+      desenha(20);
+      cv.classList.add('pronto');
+      window.addEventListener('resize', () => { ajusta(); if (parado || !rodando) desenha(20); });
+      new IntersectionObserver((es) => { visivel = es[0].isIntersecting; liga(); }).observe(cv);
+      liga();
+    }
+  }
+</script>
