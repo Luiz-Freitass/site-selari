@@ -16,7 +16,7 @@
     var b = document.createElement('button');
     b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = n.aba;
     b.setAttribute('aria-selected', k === 0 ? 'true' : 'false');
-    b.addEventListener('click', function () { clearInterval(giro); giro = null; escolhido = true; mostra(k); roda(k); });
+    b.addEventListener('click', function () { clearInterval(giro); giro = null; escolhido = true; mostra(k); roda(k); document.dispatchEvent(new CustomEvent('selari:nicho', { detail: nichos[k] })); });
     abas.appendChild(b);
   });
   function mostra(k) {
@@ -24,7 +24,7 @@
     var n = nichos[k];
     palavra.classList.add('sai');
     setTimeout(function () {
-      palavra.textContent = n.p; termo.textContent = n.q; titulo.textContent = n.rival;
+      palavra.textContent = n.p; if (termo) termo.textContent = n.q; if (titulo) titulo.textContent = n.rival;
       palavra.classList.remove('sai');
     }, reduz ? 0 : 180);
   }

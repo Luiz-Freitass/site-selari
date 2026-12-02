@@ -1,0 +1,165 @@
+---
+// Jornada em cenas no mapa (2,5D). Substitui a antiga seção "Problema".
+// A rolagem conduz 3 cenas: concorrentes no mapa, o seu pino cai do céu, a rota da cliente até você.
+// Sem imagem nem vídeo: só CSS e um script pequeno. Quem pede "reduzir movimento" vê a cena final parada.
+import { nichos } from '../../data/nichos';
+const n = nichos[0];
+const rival = n.rival.split('|').pop()!.trim();
+---
+<section class="j" id="jornada" aria-labelledby="h-prob">
+  <div class="j-palco">
+    <div class="j-estrelas j-e1"></div><div class="j-estrelas j-e2"></div><div class="j-estrelas j-e3"></div>
+    <div class="j-legendas">
+      <div class="j-leg on" data-c="1"><small>21h14, a 1,2 km de você</small><h2 id="h-prob">Alguém pesquisa o que você faz. E acha a concorrência.</h2><p>Três concorrentes aparecem no mapa. Você, não.</p></div>
+      <div class="j-leg" data-c="2"><small>Com um site</small><h3>Você <em>entra no mapa</em>.</h3><p>Endereço, serviços e o botão do WhatsApp para quem pesquisa perto de você.</p></div>
+      <div class="j-leg j-ult" data-c="3"><small>21h16</small><h3>E o cliente chega até você.</h3><p>Viu seu site, achou o endereço e chamou no WhatsApp.</p></div>
+    </div>
+    <div class="j-cena" aria-hidden="true">
+      <div class="j-mapa" id="j-mapa">
+        <div class="j-parque"></div><div class="j-rio"></div>
+        <svg class="j-rota" viewBox="0 0 1000 1000"><path pathLength="1" d="M312 690 L312 625 L500 625 L500 500 L565 500 L565 468"/></svg>
+        <div class="j-chao"></div>
+        <div class="j-pino j-rival" style="left:420px;top:330px"><div><span class="j-cx" data-j="rival">{rival}</span><span class="j-pt"></span></div></div>
+        <div class="j-pino j-rival" style="left:740px;top:400px"><div><span class="j-cx">Concorrente</span><span class="j-pt"></span></div></div>
+        <div class="j-pino j-rival" style="left:660px;top:650px"><div><span class="j-cx">Concorrente</span><span class="j-pt"></span></div></div>
+        <div class="j-pino j-casa" style="left:312px;top:690px"><div><span class="j-cx" data-j="de">{n.de}</span><span class="j-pt"></span></div></div>
+        <div class="j-pino j-voce" style="left:565px;top:468px"><div><span class="j-cx"><b data-j="marca">{n.marca}</b><span>site · mapa · WhatsApp</span></span><span class="j-pt"></span></div></div>
+      </div>
+      <div class="j-notif"><span class="j-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span><div><b data-j="de">{n.de}</b><span data-j="msg">{n.msg}</span></div></div>
+    </div>
+    <div class="j-marcas" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+  </div>
+</section>
+
+<script is:inline>
+(function () {
+  var j = document.getElementById('jornada'), mapa = document.getElementById('j-mapa'), ceu = document.getElementById('ceu');
+  if (!j) return;
+  var rivais = [].slice.call(j.querySelectorAll('.j-rival')), casa = j.querySelector('.j-casa'), voce = j.querySelector('.j-voce');
+  var legs = [].slice.call(j.querySelectorAll('.j-leg')), m = [].slice.call(j.querySelectorAll('.j-marcas i'));
+  function c(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function f(p, a, b) { return c((p - a) / (b - a)); }
+  function s(t) { return t * t * (3 - 2 * t); }
+  function mix(a, b, t) { return a + (b - a) * t; }
+  function set(e, k, v) { e.style.setProperty(k, v); }
+
+  // quando a pessoa escolhe um ramo nas abas do topo, o mapa usa os nomes daquele ramo
+  document.addEventListener('selari:nicho', function (e) {
+    var n = e.detail;
+    [].forEach.call(j.querySelectorAll('[data-j]'), function (el) {
+      var k = el.getAttribute('data-j');
+      el.textContent = k === 'rival' ? n.rival.split('|').pop().trim() : n[k];
+    });
+  });
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    j.classList.add('j-parado');
+    set(mapa, '--tilt', 55); set(mapa, '--z', innerWidth < 860 ? .62 : .78);
+    set(mapa, '--ox', '50px'); set(mapa, '--oy', '-90px');
+    [].forEach.call(j.querySelectorAll('.j-pino'), function (e) { set(e, '--po', 1); });
+    set(mapa, '--cai', 1); set(mapa, '--rota', 1); set(j, '--t3', 1);
+    legs.forEach(function (l) { l.classList.toggle('on', l.getAttribute('data-c') === '3'); });
+    return;
+  }
+  var pend = false, celular = innerWidth < 860;
+  function quadro() {
+    pend = false;
+    var r = j.getBoundingClientRect(), vh = innerHeight, p = c(-r.top / (r.height - vh));
+    set(j, '--p', p.toFixed(4));
+    // câmera: começa vendo de cima, inclina como um GPS, gira e anda
+    var inc = s(f(p, 0, .22)), foco1 = s(f(p, .3, .45)), foco2 = s(f(p, .62, .82));
+    set(mapa, '--tilt', mix(18, 58, inc).toFixed(2));
+    set(mapa, '--giro', (mix(-6, 10, inc) - foco2 * 12).toFixed(2));
+    set(mapa, '--z', (mix(celular ? .5 : .62, celular ? .66 : .82, inc) + foco1 * .12 - foco2 * .06).toFixed(3));
+    var fx = mix(mix(560, 565, foco1), 450, foco2), fy = mix(mix(470, 468, foco1), 590, foco2);
+    set(mapa, '--ox', (500 - fx).toFixed(1) + 'px'); set(mapa, '--oy', (500 - fy).toFixed(1) + 'px');
+    // cena 1: concorrentes aparecem um a um
+    rivais.forEach(function (e, i) { var a = .08 + i * .05, t = s(f(p, a, a + .06)); set(e, '--po', t.toFixed(3)); set(e, '--ps', (.6 + .4 * t).toFixed(3)); });
+    // cena 2: o seu pino cai do céu, os concorrentes escurecem
+    set(mapa, '--cai', s(f(p, .34, .5)).toFixed(3));
+    set(voce, '--po', f(p, .33, .36).toFixed(3));
+    set(voce, '--ps', (1 + .1 * s(f(p, .5, .56)) - .1 * s(f(p, .56, .62))).toFixed(3));
+    set(mapa, '--recua', s(f(p, .5, .6)).toFixed(3));
+    // cena 3: a casa da cliente, a rota até você e a mensagem
+    set(casa, '--po', s(f(p, .64, .7)).toFixed(3));
+    set(mapa, '--rota', s(f(p, .7, .86)).toFixed(3));
+    set(j, '--t3', s(f(p, .88, .95)).toFixed(3));
+    var cn = p < .3 ? 1 : p < .64 ? 2 : 3;
+    legs.forEach(function (l) { l.classList.toggle('on', +l.getAttribute('data-c') === cn); });
+    set(m[0], '--m', f(p, 0, .3)); set(m[1], '--m', f(p, .3, .64)); set(m[2], '--m', f(p, .64, 1));
+    // céu: a noite clareia até um amanhecer no fim da página
+    if (ceu) { var tot = document.documentElement.scrollHeight - vh; set(document.documentElement, '--ceu', (Math.pow(c(scrollY / tot), 1.6) * .9).toFixed(3)); }
+  }
+  function pede() { if (!pend) { pend = true; requestAnimationFrame(quadro); } }
+  addEventListener('scroll', pede, { passive: true });
+  addEventListener('resize', function () { celular = innerWidth < 860; pede(); });
+  quadro();
+})();
+</script>
+
+<style>
+.j { position: relative; z-index: 2; height: 420vh; padding: 0; }
+.j-palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; max-width: 1120px; margin: 0 auto; padding: 66px var(--gutter-r) 0 var(--gutter-l); }
+.j-estrelas { position: absolute; inset: -30% 0; pointer-events: none; }
+.j-e1 { background-image: radial-gradient(1.2px 1.2px at 20px 30px, #C9D1E6 50%, transparent 51%); background-size: 140px 120px; opacity: .35; transform: translateY(calc(var(--p, 0) * -60px)); }
+.j-e2 { background-image: radial-gradient(1.6px 1.6px at 60px 80px, #C9D1E6 50%, transparent 51%); background-size: 230px 190px; opacity: .45; transform: translateY(calc(var(--p, 0) * -160px)); }
+.j-e3 { background-image: radial-gradient(2.4px 2.4px at 100px 40px, #FFE45C 50%, transparent 51%); background-size: 380px 310px; opacity: .35; filter: blur(.6px); transform: translateY(calc(var(--p, 0) * -340px)); }
+.j-legendas { position: relative; z-index: 3; min-height: 280px; }
+.j-leg { position: absolute; inset: 0 auto auto 0; opacity: 0; transform: translateY(24px); transition: opacity .5s, transform .5s; max-width: 440px; }
+.j-leg.on { opacity: 1; transform: none; }
+.j-leg small { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--vagalume); }
+.j-leg h2, .j-leg h3 { margin-top: 10px; font-family: var(--display); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; font-size: clamp(28px, 4.2vw, 48px); }
+.j-leg em { font-style: normal; color: var(--vagalume); }
+.j-leg p { color: var(--apoio); margin-top: 14px; }
+.j-marcas { position: absolute; z-index: 4; left: var(--gutter-l); bottom: 22px; display: flex; gap: 6px; width: 240px; }
+.j-marcas span { flex: 1; height: 3px; border-radius: 3px; background: #ffffff22; overflow: hidden; }
+.j-marcas i { display: block; height: 100%; background: var(--vagalume); transform-origin: left; transform: scaleX(var(--m, 0)); }
+
+.j-cena { position: relative; z-index: 2; height: 100%; perspective: 900px; perspective-origin: 50% 30%;
+  -webkit-mask-image: radial-gradient(70% 62% at 50% 52%, #000 55%, transparent 100%); mask-image: radial-gradient(70% 62% at 50% 52%, #000 55%, transparent 100%); }
+.j-mapa { position: absolute; left: 50%; top: 55%; width: 1000px; height: 1000px; transform-style: preserve-3d;
+  transform: translate(-50%, -50%) scale(var(--z, 1)) rotateX(calc(var(--tilt, 20) * 1deg)) rotateZ(calc(var(--giro, 0) * 1deg)) translate(var(--ox, 0px), var(--oy, 0px));
+  background:
+    linear-gradient(90deg, transparent 49.2%, #2A3560 49.2% 50.8%, transparent 50.8%) 0 0/250px 250px,
+    linear-gradient(0deg, transparent 49.2%, #2A3560 49.2% 50.8%, transparent 50.8%) 0 0/250px 250px,
+    linear-gradient(90deg, transparent 48%, #1C2546 48% 52%, transparent 52%) 0 0/62.5px 62.5px,
+    linear-gradient(0deg, transparent 48%, #1C2546 48% 52%, transparent 52%) 0 0/62.5px 62.5px,
+    #0D1328; }
+.j-mapa::before { content: ""; position: absolute; inset: -700px; background: inherit; z-index: -1; }
+.j-parque { position: absolute; left: 640px; top: 140px; width: 220px; height: 150px; border-radius: 30px; background: #10261E; box-shadow: inset 0 0 0 1px #1B3A2C; }
+.j-rio { position: absolute; left: -40px; top: 820px; width: 1100px; height: 70px; background: #0F2240; transform: rotate(-8deg); border-radius: 40px; }
+.j-rota { position: absolute; inset: 0; overflow: visible; }
+.j-rota path { fill: none; stroke: var(--vagalume); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--rota, 0)); filter: drop-shadow(0 0 8px rgba(255, 228, 92, .8)); }
+.j-pino { position: absolute; width: 0; height: 0; transform-style: preserve-3d; }
+.j-pino > div { position: absolute; left: 0; bottom: 0; transform-origin: 50% 100%; display: flex; flex-direction: column; align-items: center; opacity: var(--po, 0);
+  transform: translateX(-50%) rotateZ(calc(var(--giro, 0) * -1deg)) rotateX(calc(var(--tilt, 20) * -1deg)) scale(var(--ps, 1)); }
+.j-cx { font-family: var(--sans); font-size: 22px; font-weight: 600; line-height: 1.25; white-space: nowrap; padding: 9px 16px; border-radius: 14px; background: #1A2140; color: #B8C0D6; border: 1px solid #2A3560; box-shadow: 0 10px 24px -8px #000; text-align: center; }
+.j-pt { width: 32px; height: 32px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); margin-top: 6px; background: #4A5478; }
+.j-rival > div { filter: brightness(calc(1 - var(--recua, 0) * .45)); }
+.j-voce .j-cx { background: var(--vagalume); color: #0A0F1F; border-color: var(--vagalume); box-shadow: 0 0 40px 6px rgba(255, 228, 92, .45); }
+.j-voce .j-cx b { display: block; font-weight: 600; }
+.j-voce .j-cx span { display: block; font-size: 17px; font-weight: 500; opacity: .75; }
+.j-voce .j-pt { background: var(--vagalume); box-shadow: 0 0 22px 4px rgba(255, 228, 92, .7); }
+.j-voce > div { transform: translateX(-50%) rotateZ(calc(var(--giro, 0) * -1deg)) rotateX(calc(var(--tilt, 20) * -1deg)) translateY(calc((1 - var(--cai, 0)) * -360px)) scale(var(--ps, 1)); }
+.j-chao { position: absolute; left: 565px; top: 468px; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 228, 92, .55), rgba(255, 228, 92, .1) 50%, transparent 70%); opacity: var(--cai, 0); transform: scale(calc(.4 + var(--cai, 0) * .8)); }
+.j-casa .j-pt { background: #8FB4FF; }
+.j-casa .j-cx { background: #14203F; color: #DDE6FF; border-color: #33456B; }
+.j-notif { position: absolute; z-index: 6; left: 50%; top: 9%; width: min(320px, 86%); background: rgba(250, 250, 252, .97); border-radius: 16px; padding: 11px 13px; display: flex; gap: 10px;
+  box-shadow: 0 18px 40px -10px #000c; font-family: var(--sans); font-size: 13px; line-height: 1.4; color: #111; opacity: var(--t3, 0); transform: translateX(-50%) translateY(calc((1 - var(--t3, 0)) * -60px)); }
+.j-ic { flex: none; width: 30px; height: 30px; border-radius: 8px; background: #25D366; display: grid; place-items: center; }
+.j-notif b { display: block; }
+
+@media (max-width: 860px) {
+  .j-palco { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: start; padding-top: 84px; }
+  .j-legendas { min-height: 190px; text-align: center; }
+  .j-leg { left: 0; right: 0; margin: auto; }
+  .j-leg h2, .j-leg h3 { font-size: 25px; }
+  .j-leg p { font-size: 15px; margin-top: 8px; }
+  .j-mapa { top: 50%; }
+  .j-marcas { left: 50%; transform: translateX(-50%); width: 200px; }
+}
+/* versão parada (reduzir movimento): só a cena final */
+.j.j-parado { height: auto; }
+.j-parado .j-palco { position: relative; height: 100vh; height: 100svh; }
+.j-parado .j-leg { transition: none; }
+</style>

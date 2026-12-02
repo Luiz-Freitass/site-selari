@@ -47,7 +47,7 @@ p { margin: 0; }
 .calc-res .btn:hover { border-color: var(--vagalume); box-shadow: 0 0 28px -6px var(--halo-forte); }
 
 /* Topo */
-.topo { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(4, 6, 13, 0.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+.topo { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(4, 6, 13, 0.86); background: color-mix(in srgb, color-mix(in srgb, #0A1230 calc(var(--ceu, 0) * 100%), #04060D) 86%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
 .topo .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
 .marca { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
 .marca span { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: -0.05em; }
@@ -305,7 +305,8 @@ tr.selari th { color: var(--vagalume); }
 }
 
 /* Rodapé */
-footer { position: relative; z-index: 2; border-top: 1px solid var(--border); background: var(--noite); }
+footer { position: relative; z-index: 2; border-top: 1px solid var(--border); background: var(--noite); background: color-mix(in srgb, var(--noite) calc(100% - var(--ceu, 0) * 111%), transparent); }
+/* o fundo atrás do rodapé acompanha o céu (o .ceu fica preso na tela e o rodapé deixa ele aparecer) */
 footer .wrap { padding-block: 48px 40px; display: grid; gap: 28px; }
 .rodape-linha { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; }
 .rodape-linha p { color: var(--neblina); font-size: 14px; }
@@ -358,3 +359,7 @@ footer .wrap { padding-block: 48px 40px; display: grid; gap: 28px; }
   .voo, .brilho { display: none !important; }
   .asa, .luz { animation: none; }
 }
+
+/* Céu: a noite clareia até um amanhecer conforme a pessoa desce a home (opacidade controlada pelo script da Jornada) */
+.ceu { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: var(--ceu, 0);
+  background: radial-gradient(120% 70% at 50% 115%, rgba(255, 170, 90, .55), rgba(255, 120, 80, .18) 35%, transparent 65%), linear-gradient(180deg, #0A1230 0%, #1A1D46 55%, #3A2A55 100%); }

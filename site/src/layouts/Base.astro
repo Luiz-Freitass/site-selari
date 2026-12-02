@@ -6,12 +6,14 @@ import Simbolos from '../components/Simbolos.astro';
 import Topo from '../components/Topo.astro';
 import Rodape from '../components/Rodape.astro';
 import ZapFlutuante from '../components/ZapFlutuante.astro';
+import Abertura from '../components/Abertura.astro';
 
 interface Props {
   titulo: string;
   descricao: string;
+  abertura?: boolean; // vinheta do vagalume (só a home usa)
 }
-const { titulo, descricao } = Astro.props;
+const { titulo, descricao, abertura = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -27,6 +29,7 @@ const { titulo, descricao } = Astro.props;
   </head>
   <body>
     <Simbolos />
+    {abertura && <Abertura />}
     <Topo />
     <main class="noite" id="noite">
       <div class="rastro" aria-hidden="true"><svg id="rastro-svg"></svg></div>

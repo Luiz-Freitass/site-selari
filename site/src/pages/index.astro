@@ -2,7 +2,7 @@
 // Página inicial (home). Cada seção fica no seu arquivo em components/home.
 import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
-import Problema from '../components/home/Problema.astro';
+import Jornada from '../components/home/Jornada.astro';
 import Numero from '../components/home/Numero.astro';
 import ComoFunciona from '../components/home/ComoFunciona.astro';
 import Exemplos from '../components/home/Exemplos.astro';
@@ -15,11 +15,13 @@ import { zapBase } from '../data/site';
 import codigo from '../scripts/home.js?raw';
 ---
 <Base
+  abertura
   titulo="Selari | Sites para pequenos negócios"
   descricao="Sites para pequenos negócios: quem você é, serviços, endereço com mapa e botão de WhatsApp. R$ 597, sem mensalidade. Pronto em até 3 dias úteis."
 >
+  <div class="ceu" id="ceu" aria-hidden="true"></div>
   <Hero />
-  <Problema />
+  <Jornada />
   <Numero />
   <ComoFunciona />
   <Exemplos />

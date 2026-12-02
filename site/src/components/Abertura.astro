@@ -1,0 +1,62 @@
+---
+// Abertura de menos de 1 segundo: o vagalume desenha o S, aparece "selari" e ele sai voando.
+// Regras: não segura o site (a página carrega por baixo), só 1 vez a cada 24 h, tocar/rolar pula,
+// e quem pede "reduzir movimento" não vê. Usa o desenho do vagalume que já está na página.
+---
+<div class="ab" id="ab" aria-hidden="true">
+  <div class="ab-meio">
+    <svg class="ab-s" viewBox="0 0 400 400">
+      <defs><mask id="ab-mask"><path id="ab-tr" d="M126,328 C168,354 252,346 252,302 C252,248 136,274 122,232 C106,184 166,162 220,180" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"/></mask></defs>
+      <path d="M126,328 C168,354 252,346 252,302 C252,248 136,274 122,232 C106,184 166,162 220,180" fill="none" stroke="#FFE45C" stroke-width="17" stroke-linecap="round" stroke-dasharray="0.1 29" mask="url(#ab-mask)"/>
+      <g id="ab-v"><use href="#vagalume-voo" x="-70" y="-34" width="140" height="140" transform="scale(.62)"/></g>
+    </svg>
+    <p class="ab-nome">selari</p>
+    <p class="ab-frase">Sites que fazem o cliente te achar.</p>
+  </div>
+</div>
+<script is:inline>
+(function () {
+  var ab = document.getElementById('ab');
+  var ja = 0;
+  try { ja = +localStorage.getItem('selari-abertura') || 0; } catch (e) {}
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || Date.now() - ja < 864e5) { ab.remove(); return; }
+  try { localStorage.setItem('selari-abertura', Date.now()); } catch (e) {}
+  ab.classList.add('roda');
+  var tr = document.getElementById('ab-tr'), v = document.getElementById('ab-v');
+  var L = tr.getTotalLength(); tr.style.strokeDasharray = L; tr.style.strokeDashoffset = L;
+  var t0 = performance.now(), fim = false;
+  function sai(rapido) {
+    if (fim) return; fim = true;
+    ab.style.transition = 'opacity ' + (rapido ? 150 : 320) + 'ms ease';
+    ab.style.opacity = 0;
+    setTimeout(function () { ab.remove(); }, rapido ? 170 : 340);
+  }
+  ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) { addEventListener(ev, function () { sai(true); }, { once: true, passive: true }); });
+  function s(t) { return t * t * (3 - 2 * t); }
+  function quadro(agora) {
+    if (!ab.isConnected) return;
+    var t = agora - t0;
+    // 0 a 750 ms: o vagalume sobe pelo S deixando o rastro de pontos
+    var a = Math.min(1, t / 750), d = s(a) * L;
+    tr.style.strokeDashoffset = L - d;
+    var p = tr.getPointAtLength(Math.min(d, L)), q = tr.getPointAtLength(Math.min(d + 2, L));
+    var x = p.x, y = p.y, ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI + 90;
+    // 750 a 1150 ms: pousa no alto do S (o nome aparece); 1150 a 1600 ms: acelera e sai pela direita
+    if (t > 750 && t <= 1150) { var h = (t - 750) / 400; x = 220 + Math.sin(h * Math.PI) * 6; y = 180 - Math.sin(h * Math.PI * 2) * 4; ang = 55; }
+    if (t > 1150) { var b = Math.min(1, (t - 1150) / 450), e = b * b * b; x = 220 + e * 700; y = 180 - e * 420; ang = 55; }
+    v.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + ang.toFixed(0) + ')');
+    if (t > 1400) sai(false);
+    requestAnimationFrame(quadro);
+  }
+  requestAnimationFrame(quadro);
+})();
+</script>
+<style>
+.ab { display: none; }
+.ab.roda { display: grid; position: fixed; inset: 0; z-index: 100; place-items: center; background: var(--breu); }
+.ab-meio { display: grid; justify-items: center; }
+.ab-s { width: min(220px, 52vw); height: auto; overflow: visible; }
+.ab-nome { font-family: var(--display); font-weight: 700; font-size: clamp(40px, 9vw, 64px); line-height: 1; letter-spacing: -.03em; color: var(--lua); margin-top: -18px; opacity: 0; animation: ab-entra .45s .45s ease-out forwards; }
+.ab-frase { font-family: var(--sans); font-size: 15px; color: var(--apoio); margin-top: 10px; opacity: 0; animation: ab-entra .45s .65s ease-out forwards; }
+@keyframes ab-entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+</style>
