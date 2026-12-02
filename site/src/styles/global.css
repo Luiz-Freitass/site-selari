@@ -60,6 +60,8 @@ p { margin: 0; }
 /* Rastro do vagalume */
 .noite { position: relative; }
 .rastro { position: absolute; top: 0; bottom: 0; left: max(4px, calc(50% - 660px)); width: 64px; pointer-events: none; z-index: 1; }
+/* corta as primeiras bolinhas, que sobravam acima da neblina do hero (lados e base folgados para não cortar a curva do S) */
+.rastro { clip-path: inset(300px -3000px -400px -3000px); }
 .rastro svg { width: 100%; height: 100%; display: block; overflow: visible; }
 @media (max-width: 1279px) { .rastro { display: none; } }
 /* Espaço onde o rastro fecha o S do logo, só no computador */
@@ -89,9 +91,8 @@ section { position: relative; z-index: 2; padding-block: clamp(72px, 10vw, 128px
 .cabeca p { color: var(--apoio); font-size: 18px; max-width: 62ch; }
 
 /* Hero */
-/* z-index auto: o hero não fecha uma camada própria, então a neblina (0) fica atrás do rastro (1) e o texto (2) na frente */
-.hero { z-index: auto; padding-block: clamp(56px, 8vw, 104px) clamp(72px, 9vw, 120px); }
-.hero .wrap { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 56px; align-items: center; }
+.hero { padding-block: clamp(56px, 8vw, 104px) clamp(72px, 9vw, 120px); }
+.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 56px; align-items: center; }
 .hero-texto { display: grid; gap: 26px; min-width: 0; }
 .nicho { font-family: var(--mono); font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--neblina); }
 .nicho b { color: var(--vagalume); font-weight: 500; display: inline-block; transition: opacity .18s, transform .18s; }
