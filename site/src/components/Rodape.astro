@@ -1,14 +1,14 @@
 ---
-import { segmentos } from '../data/site';
+import { segmentos, whatsappLegivel } from '../data/site';
 ---
 <footer>
   <div class="wrap">
     <div class="rodape-linha">
-      <a class="marca" href="#topo" aria-label="Selari, voltar ao início">
+      <a class="marca" href="/#topo" aria-label="Selari, voltar ao início">
         <svg width="36" height="36" style="border-radius:50%" aria-hidden="true"><use href="#vagalume-compacto"/></svg>
         <span>selari</span>
       </a>
-      <p>Instagram @selari.ag · WhatsApp [número]</p>
+      <p>Instagram @selari.ag · WhatsApp {whatsappLegivel}</p>
     </div>
     <details class="segmentos">
       <summary>Ver todos os segmentos</summary>
@@ -17,8 +17,7 @@ import { segmentos } from '../data/site';
       </ul>
     </details>
     <div class="rodape-linha">
-      <p>Selari · [CNPJ]</p>
-      <span class="selo">Este site abre em [X]s. O seu também vai.</span>
+      <p>Selari</p>
     </div>
   </div>
 </footer>

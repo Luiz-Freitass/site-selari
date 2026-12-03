@@ -4,6 +4,9 @@
 // Vazio por enquanto: os botões abrem o WhatsApp para a pessoa escolher o contato.
 export const whatsapp = '557999239401';
 
+// O mesmo número escrito para leitura, ex.: (79) 9923-9401
+export const whatsappLegivel = whatsapp.replace(/^55(\d{2})(\d+)(\d{4})$/, '($1) $2-$3');
+
 // Começo de todo link de WhatsApp do site
 export const zapBase = `https://wa.me/${whatsapp}?text=`;
 
