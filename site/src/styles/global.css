@@ -212,8 +212,14 @@ section { position: relative; z-index: 2; padding-block: clamp(72px, 10vw, 128px
 /* Exemplos */
 .exemplos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 760px) { .exemplos { grid-template-columns: 1fr; } }
+.exemplos.um { grid-template-columns: minmax(0, 760px); }
+.exemplos.um .exemplo-info { justify-content: flex-start; }
+.exemplos.um .exemplo-info p { flex-basis: 100%; }
 .exemplo { background: var(--raised); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; display: grid; }
 .exemplo-capa { height: 220px; position: relative; display: flex; align-items: flex-end; padding: 20px; overflow: hidden; }
+.exemplo-foto { display: block; }
+.exemplo-foto img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
+.exemplo-info p strong { color: var(--lua); font-weight: 600; }
 .exemplo-capa.nutri { background: #DCE6D8; color: #1C2A22; }
 .exemplo-capa.estetica { background: #EADBD3; color: #3A2420; }
 .exemplo-capa::before { content: ""; position: absolute; right: -30px; top: -30px; width: 200px; height: 200px; border-radius: 50%; background: rgba(255,255,255,.4); }
