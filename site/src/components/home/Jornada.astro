@@ -126,17 +126,17 @@ const rival = n.rival.split('|').pop()!.trim();
     linear-gradient(0deg, transparent 48%, #1C2546 48% 52%, transparent 52%) 0 0/62.5px 62.5px,
     #0D1328; }
 .j-mapa::before { content: ""; position: absolute; inset: -700px; background: inherit; z-index: -1; }
-.j-parque { position: absolute; left: 640px; top: 140px; width: 220px; height: 150px; border-radius: 30px; background: #10261E; box-shadow: inset 0 0 0 1px #1B3A2C; }
+.j-parque { position: absolute; left: 640px; top: 140px; width: 220px; height: 150px; border-radius: 30px; background: #10261E; border: 1px solid #1B3A2C; }
 .j-rio { position: absolute; left: -40px; top: 820px; width: 1100px; height: 70px; background: #0F2240; transform: rotate(-8deg); border-radius: 40px; }
 .j-rota { position: absolute; inset: 0; overflow: visible; }
 .j-rota path { fill: none; stroke: var(--vagalume); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--rota, 0)); filter: drop-shadow(0 0 8px rgba(255, 228, 92, .8)); }
 .j-pino { position: absolute; width: 0; height: 0; transform-style: preserve-3d; }
 .j-pino > div { position: absolute; left: 0; bottom: 0; transform-origin: 50% 100%; display: flex; flex-direction: column; align-items: center; opacity: var(--po, 0);
   transform: translateX(-50%) rotateZ(calc(var(--giro, 0) * -1deg)) rotateX(calc(var(--tilt, 20) * -1deg)) scale(var(--ps, 1)); }
-.j-cx { font-family: var(--sans); font-size: 22px; font-weight: 600; line-height: 1.25; white-space: nowrap; padding: 9px 16px; border-radius: 14px; background: #1A2140; color: #B8C0D6; border: 1px solid #2A3560; box-shadow: 0 10px 24px -8px #000; text-align: center; }
+.j-cx { font-family: var(--sans); font-size: 22px; font-weight: 600; line-height: 1.25; white-space: nowrap; padding: 9px 16px; border-radius: 14px; background: #1A2140; color: #B8C0D6; border: 1px solid #2A3560; text-align: center; }
 .j-pt { width: 32px; height: 32px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); margin: 6px 0 7px; background: #4A5478; }
 .j-rival > div { filter: brightness(calc(1 - var(--recua, 0) * .45)); }
-.j-voce .j-cx { background: var(--vagalume); color: #0A0F1F; border-color: var(--vagalume); box-shadow: 0 0 40px 6px rgba(255, 228, 92, .45); }
+.j-voce .j-cx { background: var(--vagalume); color: #0A0F1F; border-color: var(--vagalume); }
 .j-voce .j-cx b { display: block; font-weight: 600; }
 .j-voce .j-cx span { display: block; font-size: 17px; font-weight: 500; opacity: .75; }
 .j-voce .j-pt { background: var(--vagalume); box-shadow: 0 0 22px 4px rgba(255, 228, 92, .7); }
@@ -144,8 +144,8 @@ const rival = n.rival.split('|').pop()!.trim();
 .j-chao { position: absolute; left: 565px; top: 468px; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 228, 92, .55), rgba(255, 228, 92, .1) 50%, transparent 70%); opacity: var(--cai, 0); transform: scale(calc(.4 + var(--cai, 0) * .8)); }
 .j-casa .j-pt { background: #8FB4FF; }
 .j-casa .j-cx { background: #14203F; color: #DDE6FF; border-color: #33456B; }
-.j-notif { position: absolute; z-index: 6; left: 50%; top: 9%; width: min(320px, 86%); background: rgba(250, 250, 252, .97); border-radius: 16px; padding: 11px 13px; display: flex; gap: 10px;
-  box-shadow: 0 18px 40px -10px #000c; font-family: var(--sans); font-size: 13px; line-height: 1.4; color: #111; opacity: var(--t3, 0); transform: translateX(-50%) translateY(calc((1 - var(--t3, 0)) * -60px)); }
+.j-notif { position: absolute; z-index: 6; left: 50%; top: 9%; width: min(320px, 86%); background: rgba(250, 250, 252, .97); border: 1px solid #DADCE3; border-radius: 14px; padding: 11px 13px; display: flex; gap: 10px;
+  font-family: var(--sans); font-size: 13px; line-height: 1.4; color: #111; opacity: var(--t3, 0); transform: translateX(-50%) translateY(calc((1 - var(--t3, 0)) * -60px)); }
 .j-ic { flex: none; width: 30px; height: 30px; border-radius: 8px; background: #25D366; display: grid; place-items: center; }
 .j-notif b { display: block; }
 
