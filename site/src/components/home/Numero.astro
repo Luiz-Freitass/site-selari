@@ -5,7 +5,7 @@ import { zap } from '../../data/site';
 <section class="numero" aria-labelledby="h-num">
   <div class="wrap">
     <div class="numero-vagalume"><svg width="120" height="120" aria-hidden="true"><use href="#vagalume"/></svg></div>
-    <h2 id="h-num" class="preco-gigante">R$ 129. <span>Por mês.</span></h2>
+    <h2 id="h-num" class="preco-gigante">R$ <b class="odo" data-valor="129" data-odo-auto>129</b>. <span>Por mês.</span></h2>
     <p>Seu site no ar, seu perfil no Google em dia e alguém cuidando das alterações.</p>
     <div class="numero-cartoes">
       <!-- Bento ligado ao scroll: descendo, os cards saem espalhados e tortos e se encaixam; subindo, voltam a se espalhar.
@@ -66,6 +66,7 @@ import { zap } from '../../data/site';
 </section>
 
 <script>
+  import '../../scripts/odometro';
   // Encaixe preso ao scroll, como a jornada do mapa: quando o bloco de cards chega no meio da tela, a tela "trava" ali
   // (o bloco fica parado, preso com sticky) e a rolagem só serve para encaixar os cards; encaixados, a página volta a descer.
   // Cada card recebe --k de 0 (espalhado) a 1 (encaixado), um pouco depois do anterior.
