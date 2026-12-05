@@ -121,7 +121,7 @@ const ok = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ok"/></svg>'
     --f: calc(1 - var(--k)); --b: 0;
     position: relative; z-index: 1;
     display: grid; gap: 16px; align-content: start; grid-template-rows: auto auto auto 1fr auto auto;
-    padding: 26px 24px; border-radius: 22px; border: 1px solid var(--border); background: #0F1222;
+    padding: 26px 24px; border-radius: var(--r-g); border: 1px solid var(--border); background: #0F1222;
     transform-origin: 50% 100%;
     transform:
       translateX(calc(var(--lado) * var(--f) * (-100% - 16px)))
@@ -139,7 +139,7 @@ const ok = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ok"/></svg>'
   }
   .pl-topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
   .pl-topo h3 { font-size: 22px; letter-spacing: -0.02em; }
-  .pl-selo { font-family: var(--mono); font-size: 12px; color: var(--breu); background: var(--vagalume); border-radius: 999px; padding: 4px 12px; }
+  .pl-selo { font-family: var(--mono); font-size: 12px; color: var(--breu); background: var(--vagalume); border-radius: var(--r-pilula); padding: 4px 12px; }
   .pl-preco { font-family: var(--display); font-weight: 700; font-size: 64px; letter-spacing: -0.05em; line-height: 1; display: flex; align-items: baseline; gap: 6px; margin: 0; }
   .pl-preco > small, .pl-preco > span { font-family: var(--sans); font-weight: 400; font-size: 17px; letter-spacing: 0; color: var(--neblina); }
   .pl-sobre { color: var(--apoio); font-size: 15px; margin: 0; }
@@ -151,7 +151,7 @@ const ok = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ok"/></svg>'
   .pl-sob {
     max-width: 1080px; margin: 28px auto 0;
     display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; align-items: center;
-    padding: 32px 36px; border-radius: 22px;
+    padding: 32px 36px; border-radius: var(--r-g);
     border: 1px solid transparent;
     /* fundo levemente azulado no canto e borda acesa em azul-lua, como se uma luz batesse pelo canto de cima */
     background:
@@ -163,7 +163,7 @@ const ok = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ok"/></svg>'
   .pl-sob h3 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.03em; }
   .pl-sob-texto > p:not(.rotulo) { color: var(--apoio); font-size: 16px; max-width: 58ch; margin: 0; }
   .pl-sob-itens { list-style: none; margin: 4px 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .pl-sob-itens li { font-size: 14px; color: var(--asa); border: 1px solid var(--border); background: #141933; border-radius: 8px; padding: 6px 12px; }
+  .pl-sob-itens li { font-size: 14px; color: var(--asa); border: 1px solid var(--border); background: #141933; border-radius: var(--r-p); padding: 6px 12px; }
   .pl-sob .btn { border-color: rgba(201, 209, 230, .5); }
   .pl-sob .btn:hover { border-color: var(--asa); }
   .pl-sob-arte { width: 100%; height: auto; fill: none; stroke: var(--neblina); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
