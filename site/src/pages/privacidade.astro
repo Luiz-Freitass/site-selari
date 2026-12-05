@@ -1,0 +1,133 @@
+---
+// Política de privacidade (LGPD). Estrutura em seções numeradas, curta e direta.
+// Mudou algum fornecedor (hospedagem, pagamento) ou passou a usar contador de visitas? Atualize aqui e a data no topo.
+import Base from '../layouts/Base.astro';
+import { whatsappLegivel, zap } from '../data/site';
+const atualizada = '5 de dezembro de 2026';
+---
+<Base
+  titulo="Política de Privacidade | Selari"
+  descricao="Como a Selari trata os dados de quem visita o site e de quem contrata um site: o que é coletado, para quê, com quem é compartilhado e como pedir a exclusão."
+>
+  <article class="politica">
+    <div class="wrap">
+      <header class="pol-topo">
+        <h1>Política de Privacidade</h1>
+        <p class="pol-data">Atualizada em {atualizada}</p>
+        <p>A Selari faz sites para pequenos negócios e atende pelo WhatsApp. Esta política explica, em linguagem simples, quais dados pessoais a Selari trata, para quê, com quem compartilha e como você pode pedir acesso, correção ou exclusão, conforme a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).</p>
+      </header>
+
+      <section>
+        <h2>1. Definições</h2>
+        <ul>
+          <li><strong>Selari:</strong> quem faz e cuida dos sites, responsável por este site (selari.com.br).</li>
+          <li><strong>Visitante:</strong> qualquer pessoa que acessa selari.com.br.</li>
+          <li><strong>Cliente:</strong> o profissional ou negócio que contrata um site da Selari.</li>
+          <li><strong>Site do cliente:</strong> o site que a Selari faz e mantém para o cliente, no endereço dele.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>2. Visitantes do site da Selari</h2>
+        <p>O site selari.com.br não tem formulário, não pede cadastro e não usa cookies.</p>
+        <ul>
+          <li><strong>Registros técnicos:</strong> a hospedagem (Cloudflare) registra dados como endereço IP, navegador e horário do acesso para manter o site no ar e protegê-lo contra ataques.</li>
+          <li><strong>Contagem de visitas:</strong> o site usa o Cloudflare Web Analytics, que conta visitas, páginas vistas, de onde a pessoa veio e o tipo de aparelho, sem cookies e sem identificar quem visita.</li>
+          <li><strong>Fontes:</strong> as fontes de letra do site são carregadas do Google Fonts, que recebe o endereço IP de quem acessa.</li>
+          <li><strong>WhatsApp:</strong> os botões do site só abrem uma conversa no WhatsApp com uma mensagem pronta. Nada é enviado até você apertar enviar.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. Clientes: quais dados a Selari recebe</h2>
+        <p>Para montar e manter o site, a Selari recebe do cliente, pelo WhatsApp:</p>
+        <ul>
+          <li>nome, telefone e o perfil do Instagram;</li>
+          <li>fotos, textos, serviços, preços, horários e endereço do negócio;</li>
+          <li>dados para registrar o domínio no nome do cliente (nome completo e CPF ou CNPJ), quando a Selari faz o registro;</li>
+          <li>dados de pagamento das parcelas e mensalidades (como o comprovante).</li>
+        </ul>
+        <p>Fotos e informações que o cliente pede para publicar ficam públicas no site dele. As demais ficam guardadas só para a prestação do serviço.</p>
+      </section>
+
+      <section>
+        <h2>4. Para que os dados são usados</h2>
+        <ul>
+          <li>criar, publicar e atualizar o site do cliente;</li>
+          <li>registrar e renovar o domínio, e configurar o perfil de empresa no Google nos planos que incluem isso;</li>
+          <li>atender pelo WhatsApp, cobrar e emitir comprovantes;</li>
+          <li>cumprir obrigações legais e fiscais.</li>
+        </ul>
+        <p>A Selari não vende dados e não usa os dados dos clientes para publicidade.</p>
+      </section>
+
+      <section>
+        <h2>5. Com quem os dados são compartilhados</h2>
+        <p>Só com os serviços necessários para entregar o site, cada um na sua parte:</p>
+        <ul>
+          <li><strong>Cloudflare:</strong> hospedagem e proteção dos sites;</li>
+          <li><strong>Registro.br</strong> ou outro registrador: registro do domínio no nome do cliente;</li>
+          <li><strong>Google:</strong> perfil de empresa no Google, quando o plano inclui;</li>
+          <li><strong>WhatsApp (Meta):</strong> conversa com o cliente;</li>
+          <li><strong>banco ou instituição de pagamento:</strong> recebimento das parcelas e mensalidades;</li>
+          <li>autoridades, quando houver ordem judicial ou obrigação legal.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>6. Visitantes do site do cliente</h2>
+        <p>No site do cliente, quem decide quais dados coletar dos visitantes é o próprio cliente. A Selari só opera o site conforme o que o cliente pede. Se o site do cliente tiver agendamento online ou contador de visitas, esses dados são tratados para o cliente e entregues a ele.</p>
+      </section>
+
+      <section>
+        <h2>7. Por quanto tempo os dados ficam guardados</h2>
+        <p>Enquanto o cliente tiver contrato com a Selari. Quando o contrato termina, o site e os arquivos passam para a conta do cliente e a Selari apaga as cópias em até 90 dias. Dados de cobrança e comprovantes ficam guardados pelo prazo que a lei fiscal exige (em geral, 5 anos).</p>
+      </section>
+
+      <section>
+        <h2>8. Seus direitos</h2>
+        <p>Pela LGPD, você pode pedir a qualquer momento:</p>
+        <ul>
+          <li>confirmação de que a Selari trata seus dados e acesso a eles;</li>
+          <li>correção de dados incompletos ou desatualizados;</li>
+          <li>exclusão dos dados, salvo os que a lei manda guardar;</li>
+          <li>a portabilidade dos dados e informações sobre com quem foram compartilhados.</li>
+        </ul>
+        <p>O pedido é respondido em até 15 dias. Você também pode reclamar na Autoridade Nacional de Proteção de Dados (ANPD).</p>
+      </section>
+
+      <section>
+        <h2>9. Segurança</h2>
+        <p>Os sites usam conexão segura (HTTPS). O acesso às contas de hospedagem, domínio e Google é restrito à equipe da Selari. Nenhum sistema é totalmente imune a falhas; se acontecer um incidente que afete seus dados, a Selari avisa você e, quando a lei exigir, a ANPD.</p>
+      </section>
+
+      <section>
+        <h2>10. Alterações nesta política</h2>
+        <p>Esta política pode mudar quando a Selari mudar algum serviço ou fornecedor. A data no topo mostra a última atualização. Mudanças importantes são avisadas aos clientes pelo WhatsApp.</p>
+      </section>
+
+      <section>
+        <h2>11. Contato</h2>
+        <p>Dúvidas ou pedidos sobre seus dados: WhatsApp <a href={zap('Oi, tenho uma dúvida sobre meus dados na Selari.')} target="_blank" rel="noopener">{whatsappLegivel}</a> ou Instagram <a href="https://www.instagram.com/selari.ag/" target="_blank" rel="noopener">@selari.ag</a>.</p>
+      </section>
+    </div>
+  </article>
+</Base>
+<style>
+  .politica { padding: clamp(48px, 9vw, 110px) 0 clamp(56px, 8vw, 96px); }
+  .politica .wrap { max-width: 760px; }
+  .pol-topo { display: grid; gap: 14px; margin-bottom: 40px; }
+  .pol-topo h1 { font-size: clamp(38px, 6vw, 64px); }
+  .pol-topo p { color: var(--apoio); font-size: 18px; line-height: 1.6; }
+  .pol-data { font-family: var(--mono); font-size: 13px !important; letter-spacing: .06em; color: var(--neblina) !important; text-transform: uppercase; }
+  section { padding: 28px 0; border-top: 1px solid var(--border); }
+  h2 { font-size: clamp(24px, 3.4vw, 32px); margin-bottom: 14px; }
+  p, li { color: var(--asa); font-size: 17px; line-height: 1.65; }
+  p + p, p + ul, ul + p { margin-top: 12px; }
+  ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+  li::marker { color: var(--vagalume); }
+  strong { color: var(--lua); }
+  a { color: var(--vagalume); text-underline-offset: 3px; }
+  /* o vagalume que voa depende do código da home */
+  :global(.voo) { display: none !important; }
+</style>

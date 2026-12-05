@@ -359,6 +359,7 @@ footer { position: relative; z-index: 2; border-top: 1px solid var(--border); ba
 footer .wrap { padding-block: 48px 40px; display: grid; gap: 28px; }
 .rodape-linha { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; }
 .rodape-linha p { color: var(--neblina); font-size: 14px; }
+.rodape-linha p a { color: var(--asa); text-underline-offset: 3px; }
 .segmentos summary { cursor: pointer; font-family: var(--mono); font-size: 12px; letter-spacing: .02em; color: var(--neblina); }
 .segmentos ul { list-style: none; padding: 16px 0 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .segmentos li { font-size: 14px; color: var(--apoio); }
