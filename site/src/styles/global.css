@@ -195,7 +195,7 @@ section { position: relative; z-index: 2; padding-block: clamp(72px, 10vw, 128px
 .odo[data-odo="fim"] .odo-jan { display: none; }
 .odo[data-odo="fim"] .odo-col { color: inherit !important; }
 .odo-fita { position: absolute; left: 50%; top: 0; transform: translate(-50%, 0); transition: transform 1.4s cubic-bezier(.15, .7, .2, 1); will-change: transform; }
-.odo-fita::before { content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A"; white-space: pre; display: block; line-height: inherit; text-align: center; color: var(--odo-cor, var(--lua)); }
+.odo-fita::before { content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9"; white-space: pre; display: block; line-height: inherit; text-align: center; color: var(--odo-cor, var(--lua)); }
 .numero p { color: var(--apoio); font-size: 19px; }
 #h-num + p b { color: var(--lua); font-weight: 600; }
 

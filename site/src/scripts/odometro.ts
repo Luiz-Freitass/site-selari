@@ -42,14 +42,14 @@ export function gira(el: HTMLElement) {
   let maior = 0;
   cols.forEach((f, i) => {
     const alvo = VOLTAS * 10 + Number(digitos[i]);
-    // Cada algarismo da fita ocupa uma linha. A conta é feita em "em" (proporcional à fonte), e não em pixels,
-    // para o número continuar no lugar se a tela mudar de tamanho depois do giro (a fonte do título muda com a tela).
-    const cs = getComputedStyle(f);
-    const linha = parseFloat(cs.lineHeight) / parseFloat(cs.fontSize) || 1;
+    // A fita tem 30 linhas (0 a 9, três vezes), então cada algarismo é 1/30 da altura dela.
+    // A conta é em % da própria fita, e não em pixels: o Safari do iPhone arredonda a altura de cada linha
+    // para pixel inteiro, e a conta em pixels errava alguns pixels por linha (o número ficava torto durante o giro).
+    // Em % vale para qualquer arredondamento e para qualquer tamanho de tela.
     const dura = 1.1 + i * 0.35;
     maior = Math.max(maior, dura);
     f.style.transitionDuration = dura.toFixed(2) + 's';
-    requestAnimationFrame(() => { f.style.transform = `translate(-50%, ${(-alvo * linha).toFixed(4)}em)`; });
+    requestAnimationFrame(() => { f.style.transform = `translate(-50%, ${(-alvo / 30 * 100).toFixed(4)}%)`; });
   });
   // Acabou o giro: troca a fita pelo número de verdade (ver .odo[data-odo="fim"] no CSS).
   // Por tempo, e não por "transitionend", porque o celular às vezes não avisa o fim da animação.
