@@ -14,6 +14,8 @@ interface Props {
   abertura?: boolean; // vinheta do vagalume (só a home usa)
 }
 const { titulo, descricao, abertura = false } = Astro.props;
+// Endereço oficial desta página (evita o Google contar a mesma página duas vezes)
+const endereco = new URL(Astro.url.pathname, Astro.site).href;
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -22,6 +24,15 @@ const { titulo, descricao, abertura = false } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{titulo}</title>
     <meta name="description" content={descricao} />
+    <link rel="canonical" href={endereco} />
+    <!-- Prévia do link no WhatsApp e nas redes -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Selari" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={endereco} />
+    <slot name="cabeca" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

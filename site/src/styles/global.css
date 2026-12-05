@@ -99,6 +99,7 @@ section { position: relative; z-index: 2; padding-block: clamp(72px, 10vw, 128px
 .nicho b.sai { opacity: 0; transform: translateY(-6px); }
 .hero h1 { font-size: clamp(44px, 7.2vw, 88px); letter-spacing: -0.05em; }
 .hero h1 em { font-style: normal; color: var(--vagalume); }
+.hero h1 .nicho { display: block; margin-bottom: 26px; font-weight: 400; line-height: 1.4; text-wrap: wrap; }
 .hero-sub { font-size: 19px; color: var(--apoio); max-width: 54ch; }
 .acoes { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 @media (max-width: 900px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); } .palco { min-width: 0; } }
@@ -182,6 +183,13 @@ section { position: relative; z-index: 2; padding-block: clamp(72px, 10vw, 128px
 .numero-vagalume { width: 120px; height: 120px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 80px 10px var(--halo); }
 .preco-gigante { font-size: clamp(64px, 14vw, 176px); letter-spacing: -0.06em; line-height: .9; }
 .preco-gigante span { color: var(--vagalume); }
+/* Contador que gira (scripts/odometro.ts): o algarismo de verdade fica transparente (segura largura e altura);
+   por cima, uma janela do mesmo tamanho onde rola uma fita 0-9 desenhada pelo ::before, uma linha por algarismo */
+.odo { font-weight: inherit; }
+.odo-col { position: relative; display: inline-block; color: transparent !important; }
+.odo-jan { position: absolute; inset: 0; overflow: hidden; }
+.odo-fita { position: absolute; left: 50%; top: 0; transform: translate(-50%, 0); transition: transform 1.4s cubic-bezier(.15, .7, .2, 1); will-change: transform; }
+.odo-fita::before { content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A"; white-space: pre; display: block; line-height: inherit; text-align: center; color: var(--odo-cor, var(--lua)); }
 .numero p { color: var(--apoio); font-size: 19px; }
 
 /* Cartões em bento, no visual de "card iluminado": cabeçalho pequeno, título e texto no centro, barra que enche,

@@ -5,22 +5,22 @@ import { zap } from '../../data/site';
 <section class="numero" aria-labelledby="h-num">
   <div class="wrap">
     <div class="numero-vagalume"><svg width="120" height="120" aria-hidden="true"><use href="#vagalume"/></svg></div>
-    <h2 id="h-num" class="preco-gigante">R$ 597. <span>Uma vez.</span></h2>
-    <p>Sem mensalidade. Domínio do primeiro ano incluso.</p>
+    <h2 id="h-num" class="preco-gigante">R$ <b class="odo" data-valor="129" data-odo-auto>129</b>. <span>Por mês.</span></h2>
+    <p>Seu site no ar, seu perfil no Google em dia e alguém cuidando das alterações.</p>
     <div class="numero-cartoes">
       <!-- Bento ligado ao scroll: descendo, os cards saem espalhados e tortos e se encaixam; subindo, voltam a se espalhar.
            Cada card tem uma luz no canto (--luz: amarelo vagalume ou azul lua) que acende quando ele encaixa.
            Ícones provisórios (.c-ic): trocar pelos definitivos. -->
       <div class="bento" id="bento">
         <article class="cartao bento-largo" style="--x:-340px;--y:220px;--g:-28deg;--luz:255,228,92">
-          <header class="c-topo"><span>Hospedagem</span></header>
+          <header class="c-topo"><span>Alterações</span></header>
           <div class="c-corpo">
-            <h3>Sem mensalidade</h3>
-            <p>Você paga o site <b>uma vez</b>. A hospedagem <b>não cobra por mês</b>.</p>
+            <h3>Mudou algo? A gente troca</h3>
+            <p>Preço, horário, foto nova: você manda no WhatsApp e <b>a gente atualiza</b>.</p>
           </div>
           <footer class="c-pe">
-            <svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg>
-            <span class="c-pilula">R$ 0 por mês</span>
+            <svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
+            <span class="c-pilula">Até 2 por mês</span>
           </footer>
         </article>
         <article class="cartao bento-alto" style="--x:360px;--y:-60px;--g:32deg;--luz:201,209,230">
@@ -46,26 +46,27 @@ import { zap } from '../../data/site';
           </footer>
         </article>
         <article class="cartao" style="--x:260px;--y:300px;--g:-34deg;--luz:255,228,92">
-          <header class="c-topo"><span>Pagamento</span></header>
+          <header class="c-topo"><span>Google</span></header>
           <div class="c-corpo">
-            <h3>Metade agora, metade no ar</h3>
-            <p><b>R$ 297</b> para começar e <b>R$ 300</b> só com o site pronto, aprovado e no ar.</p>
+            <h3>Seu negócio no Google</h3>
+            <p>Perfil de empresa <b>configurado e atualizado</b>, com mapa, horário e fotos.</p>
           </div>
           <footer class="c-pe">
-            <svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><path d="M5 8h7M12 16h7"/><circle cx="5" cy="8" r="1.5"/><circle cx="19" cy="16" r="1.5"/></svg>
-            <span class="c-pilula">R$ 300 no ar</span>
+            <svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
+            <span class="c-pilula">Perfil no Google</span>
           </footer>
         </article>
       </div>
     </div>
     <div class="cta-meio centro">
-      <a class="btn btn-sec" data-zap="numero" href={zap("Oi, vi o site da Selari e quero o meu por R$ 597. Meu Instagram é @")} target="_blank" rel="noopener">Quero o meu por R$ 597</a>
-      <p>Metade agora, metade quando estiver pronto.</p>
+      <a class="btn btn-sec" data-zap="numero" href={zap("Oi, vi o site da Selari e quero o meu. Meu Instagram é @")} target="_blank" rel="noopener">Quero o meu</a>
+      <p>R$ 400 para criar o site. A primeira mensalidade vence 30 dias depois do site no ar.</p>
     </div>
   </div>
 </section>
 
 <script>
+  import '../../scripts/odometro';
   // Encaixe preso ao scroll, como a jornada do mapa: quando o bloco de cards chega no meio da tela, a tela "trava" ali
   // (o bloco fica parado, preso com sticky) e a rolagem só serve para encaixar os cards; encaixados, a página volta a descer.
   // Cada card recebe --k de 0 (espalhado) a 1 (encaixado), um pouco depois do anterior.
