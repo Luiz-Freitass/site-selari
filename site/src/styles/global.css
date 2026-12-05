@@ -337,7 +337,7 @@ tr.selari th { color: var(--vagalume); }
 .faq details p { padding: 0 22px 20px; color: var(--apoio); font-size: 16px; }
 
 /* Final */
-.final { text-align: center; }
+.final { text-align: center; padding-bottom: 0; } /* a rua encosta no rodapé */
 .final .wrap { display: grid; justify-items: center; gap: 24px; }
 .final h2 { font-size: clamp(38px, 6vw, 72px); max-width: 16ch; }
 .final h2 em { font-style: normal; color: var(--vagalume); }
