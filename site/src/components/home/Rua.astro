@@ -1,0 +1,172 @@
+---
+// Rua de bairro no fim da página: fachadas de pequenos negócios apagadas, à noite.
+// Conforme a pessoa rola, o vagalume atravessa a rua e cada loja acende quando ele passa. No fim, ele pousa na última placa.
+// Tudo desenhado em SVG aqui mesmo (sem imagem): uns 6 KB. Sem JS ou com "reduzir movimento", as lojas já aparecem acesas.
+// Computador: 6 lojas. Celular: 3 lojas, maiores.
+
+type Loja = { nome: string; w: number; h: number; cor: string };
+const desenha = (lojas: Loja[], largura: number, chao: number) => {
+  // distribui as lojas na largura, com um respiro entre elas
+  const total = lojas.reduce((s, l) => s + l.w, 0);
+  const vao = (largura - total) / (lojas.length + 1);
+  let x = vao;
+  return lojas.map((l, i) => {
+    const pos = { ...l, i, x, topo: chao - l.h, meio: x + l.w / 2 };
+    x += l.w + vao;
+    return pos;
+  });
+};
+
+const pc = { largura: 1200, altura: 340, chao: 286 };
+const lojasPc = desenha([
+  { nome: 'Barbearia', w: 150, h: 200, cor: '#121A38' },
+  { nome: 'Nutrição', w: 170, h: 236, cor: '#0F1631' },
+  { nome: 'Psicologia', w: 150, h: 186, cor: '#141C3D' },
+  { nome: 'Estética', w: 160, h: 222, cor: '#10172F' },
+  { nome: 'Advocacia', w: 166, h: 250, cor: '#131B3A' },
+  { nome: 'Odonto', w: 148, h: 196, cor: '#0F1633' },
+], pc.largura, pc.chao);
+
+const cel = { largura: 600, altura: 400, chao: 336 };
+const lojasCel = desenha([
+  { nome: 'Barbearia', w: 168, h: 220, cor: '#121A38' },
+  { nome: 'Nutrição', w: 184, h: 262, cor: '#0F1631' },
+  { nome: 'Advocacia', w: 168, h: 236, cor: '#131B3A' },
+], cel.largura, cel.chao);
+
+const telas = [
+  { classe: 'rua-pc', ...pc, lojas: lojasPc },
+  { classe: 'rua-cel', ...cel, lojas: lojasCel },
+];
+---
+<div class="rua" id="rua" aria-hidden="true">
+  {telas.map((t) => (
+    <svg class={`rua-tela ${t.classe}`} viewBox={`0 0 ${t.largura} ${t.altura}`} preserveAspectRatio="xMidYMax meet">
+      <defs>
+        <linearGradient id={`vitrine-${t.classe}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFF1B0" />
+          <stop offset="1" stop-color="#FFD43B" />
+        </linearGradient>
+        <linearGradient id={`facho-${t.classe}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFE45C" stop-opacity=".38" />
+          <stop offset="1" stop-color="#FFE45C" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      {/* calçada e rua */}
+      <rect class="rua-calcada" x="0" y={t.chao} width={t.largura} height="20" />
+      <rect class="rua-meiofio" x="0" y={t.chao + 20} width={t.largura} height="3" />
+      <rect class="rua-asfalto" x="0" y={t.chao + 23} width={t.largura} height={t.altura - t.chao - 23} />
+      <line class="rua-faixa" x1="0" x2={t.largura} y1={t.chao + 40} y2={t.chao + 40} />
+      {t.lojas.map((l) => {
+        const vitrineW = l.w * 0.56, portaW = l.w * 0.2;
+        const baseVit = t.chao - 14, topoVit = t.chao - 92;
+        return (
+          <g class="loja" data-meio={(l.meio / t.largura).toFixed(4)}>
+            {/* prédio, platibanda e janelas de cima */}
+            <rect x={l.x} y={l.topo} width={l.w} height={l.h} fill={l.cor} />
+            <rect class="rua-platibanda" x={l.x - 6} y={l.topo - 8} width={l.w + 12} height="12" rx="3" />
+            {l.h > 200 && [0.22, 0.58].map((f) => (
+              <rect class="jan" x={l.x + l.w * f} y={l.topo + 26} width={l.w * 0.2} height="34" rx="3" />
+            ))}
+            {/* placa com o nome do negócio */}
+            <rect class="placa" x={l.x + 12} y={topoVit - 46} width={l.w - 24} height="30" rx="6" />
+            <text class="placa-txt" x={l.meio} y={topoVit - 26} text-anchor="middle">{l.nome}</text>
+            {/* vitrine, porta e a luz que cai na calçada */}
+            <rect class="vitrine" x={l.x + 12} y={topoVit} width={vitrineW} height={baseVit - topoVit} rx="4" />
+            {/* gente dentro da loja: só aparece com a luz acesa (cliente sendo atendido) */}
+            {[0.3, 0.68].map((f, k) => {
+              const cx = l.x + 12 + vitrineW * f, r = k ? 8 : 9, ombro = baseVit - r * 2.55;
+              return <g class="gente"><circle cx={cx} cy={ombro - r * 0.75} r={r} /><path d={`M${cx - r * 1.9} ${baseVit} c0 ${-r * 3.4} ${r * 3.8} ${-r * 3.4} ${r * 3.8} 0 z`} /></g>;
+            })}
+            <path class="vitrine-luz" d={`M${l.x + 12} ${baseVit} h${vitrineW} l18 34 h${-vitrineW - 36} z`} />
+            <rect class="porta" x={l.x + l.w - 12 - portaW} y={topoVit + 8} width={portaW} height={t.chao - topoVit - 8} rx="3" />
+            <circle class="macaneta" cx={l.x + l.w - 12 - portaW + 6} cy={t.chao - 40} r="2" />
+          </g>
+        );
+      })}
+    </svg>
+  ))}
+  {/* o vagalume que acende a rua */}
+  <svg class="rua-voo" viewBox="-70 -70 140 140"><use href="#vagalume-voo" /></svg>
+</div>
+
+<style>
+  .rua { position: relative; width: 100%; margin-top: clamp(32px, 6vw, 72px); pointer-events: none; }
+  .rua-tela { display: block; width: 100%; height: auto; max-height: 420px; }
+  .rua-cel { display: none; }
+  @media (max-width: 700px) { .rua-pc { display: none; } .rua-cel { display: block; } }
+
+  .rua-calcada { fill: #161E40; }
+  .rua-meiofio { fill: #232C55; }
+  .rua-asfalto { fill: #070B18; }
+  .rua-faixa { stroke: #1C2447; stroke-width: 3; stroke-dasharray: 26 22; }
+  .rua-platibanda { fill: #1E2750; }
+  .porta { fill: #0A0F22; stroke: #1E2750; stroke-width: 2; }
+  .macaneta { fill: #3A4570; }
+
+  /* Apagada (padrão com JS): tudo escuro. Acesa: vitrine amarela, placa acende, janelas de cima com luz fraca. */
+  .vitrine { fill: #182042; transition: fill .6s ease; }
+  .vitrine-luz { fill: url(#facho-rua-pc); opacity: 0; transition: opacity .8s ease; }
+  .rua-cel .vitrine-luz { fill: url(#facho-rua-cel); }
+  .placa { fill: #1A2246; stroke: #283262; stroke-width: 1.5; transition: fill .5s, stroke .5s; }
+  .placa-txt { font-family: var(--mono); font-size: 14px; letter-spacing: .06em; fill: #3D4772; transition: fill .5s; }
+  .rua-cel .placa-txt { font-size: 17px; }
+  .gente { fill: #5C4A0C; opacity: 0; transition: opacity .6s ease .25s; }
+  .loja.acesa .gente { opacity: .55; }
+  .jan { fill: #141B38; transition: fill .9s ease .2s; }
+
+  .loja.acesa .vitrine { fill: url(#vitrine-rua-pc); }
+  .rua-cel .loja.acesa .vitrine { fill: url(#vitrine-rua-cel); }
+  .loja.acesa .vitrine-luz { opacity: 1; }
+  .loja.acesa .placa { fill: #0A0F1F; stroke: #FFE45C; }
+  .loja.acesa .placa-txt { fill: #FFE45C; }
+  .loja.acesa .jan { fill: #6B5A1E; }
+  .loja.acesa .porta { stroke: #8A7424; }
+
+  /* o vagalume: posição em % da rua, controlada pelo script */
+  .rua-voo { position: absolute; left: 0; top: 0; width: clamp(34px, 4vw, 52px); height: auto; overflow: visible; opacity: 0;
+    transform: translate(calc(var(--vx, 0) * 1px - 50%), calc(var(--vy, 0) * 1px - 50%)) rotate(var(--vr, 0deg)); transition: opacity .4s; will-change: transform; }
+  .rua.voando .rua-voo { opacity: 1; }
+</style>
+
+<script>
+  // Progresso da rolagem na rua (0 a 1). O vagalume vai da esquerda até a última placa; cada loja acende quando ele passa por ela.
+  // A conta termina antes do fim da página, para a última loja acender mesmo sem dar para rolar mais.
+  const rua = document.getElementById('rua');
+  if (rua && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const voo = rua.querySelector('.rua-voo') as SVGElement;
+    const lim = (v: number) => Math.min(1, Math.max(0, v));
+    let pedido = 0;
+    const tela = () => [...rua.querySelectorAll<SVGSVGElement>('.rua-tela')].find((s) => s.getBoundingClientRect().width > 0)!;
+    const atualiza = () => {
+      pedido = 0;
+      const s = tela();
+      const lojas = [...s.querySelectorAll<SVGGElement>('.loja')];
+      const r = rua.getBoundingClientRect(), vh = window.innerHeight;
+      const sobra = document.documentElement.scrollHeight - window.innerHeight - window.scrollY; // quanto ainda dá para rolar
+      const alcance = vh - (r.top - sobra); // até onde a rua sobe na tela, no fim da página
+      const p = lim((vh - r.top - r.height * 0.15) / Math.max(120, Math.min(r.height * 0.9 + vh * 0.25, alcance - r.height * 0.15 - 8)));
+      // caminho do vagalume: entra pela esquerda acima dos telhados, ondula, e desce até a placa da última loja
+      const box = s.getBoundingClientRect(), vb = s.viewBox.baseVal, esc = box.width / vb.width;
+      const ultima = lojas[lojas.length - 1];
+      const fimX = Number(ultima.dataset.meio) * vb.width;
+      const placa = ultima.querySelector('.placa') as SVGRectElement;
+      const fimY = placa.y.baseVal.value - 30; // pousa em cima da placa, sem cobrir o nome
+      const x = -40 + (fimX + 40) * p;
+      const alto = vb.height * 0.12;
+      const y = (alto + Math.sin(p * Math.PI * 3) * vb.height * 0.06) * (1 - p * p) + fimY * p * p;
+      const ox = box.left - r.left, oy = box.top - r.top;
+      rua.style.setProperty('--vx', (ox + x * esc).toFixed(1));
+      rua.style.setProperty('--vy', (oy + y * esc).toFixed(1));
+      rua.style.setProperty('--vr', (p >= 1 ? 0 : 55 + Math.cos(p * Math.PI * 3) * 20).toFixed(1) + 'deg');
+      rua.classList.toggle('voando', p > 0);
+      lojas.forEach((l) => l.classList.toggle('acesa', x >= Number(l.dataset.meio) * vb.width - 10));
+    };
+    const pede = () => { if (!pedido) pedido = requestAnimationFrame(atualiza); };
+    window.addEventListener('scroll', pede, { passive: true });
+    window.addEventListener('resize', pede);
+    atualiza();
+  } else if (rua) {
+    rua.querySelectorAll('.loja').forEach((l) => l.classList.add('acesa'));
+  }
+</script>
