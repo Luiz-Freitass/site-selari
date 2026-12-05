@@ -1,0 +1,200 @@
+---
+import { zap } from '../../data/site';
+// Planos (substitui a antiga seção de preço; mantém o id="preco" para o botão "Ver planos" do topo).
+// Três cards em leque ligados ao scroll: descendo, o leque abre; subindo, fecha atrás do Presença.
+// Valores vêm do doc "Escada de produtos e planos". Mudou preço? Muda aqui e no schema da index.astro.
+const ok = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ok"/></svg>';
+---
+<section id="preco" class="planos-sec" aria-labelledby="h-preco">
+  <div class="wrap">
+    <div class="cabeca">
+      <h2 id="h-preco">Comece pelo site. <span>Fique pelo cuidado.</span></h2>
+      <p>Na Página, você tem um site. No Presença, você tem alguém cuidando dele.</p>
+    </div>
+
+    <div class="pl-pista">
+      <div class="pl-leque" id="leque">
+        <article class="pl-card" style="--lado:-1;--rf:-3deg;--yf:18px;--m:-5deg">
+          <header class="pl-topo"><h3>Página</h3></header>
+          <p class="pl-preco"><small>R$</small>597<span>uma vez</span></p>
+          <p class="pl-sobre">Pra quem quer o site e cuida do resto.</p>
+          <ul class="lista">
+            <li set:html={ok + 'Site de uma página, feito para celular'} />
+            <li set:html={ok + 'Serviços, fotos, mapa e botão de WhatsApp'} />
+            <li set:html={ok + 'Domínio do 1º ano incluso'} />
+            <li set:html={ok + 'Hospedagem inclusa enquanto o site estiver com a gente'} />
+            <li set:html={ok + 'Alterações depois da entrega: R$ 80 cada'} />
+          </ul>
+          <p class="parcelas"><b>R$ 297</b> para começar e <b>R$ 300</b> com o site no ar.</p>
+          <a class="btn btn-sec" data-zap="plano-pagina" href={zap("Oi, vi o site da Selari e quero o plano Página. Meu Instagram é @")} target="_blank" rel="noopener">Quero a Página</a>
+        </article>
+
+        <article class="pl-card pl-destaque" style="--lado:0;--rf:0deg;--yf:0px;--m:4deg">
+          <header class="pl-topo"><h3>Presença</h3><span class="pl-selo">Recomendado</span></header>
+          <p class="pl-preco"><small>R$</small>129<span>/mês</span></p>
+          <p class="pl-sobre"><b>R$ 400</b> para criar o site. A primeira mensalidade vence 30 dias depois do site no ar.</p>
+          <ul class="lista">
+            <li set:html={ok + 'Tudo da Página'} />
+            <li set:html={ok + 'Mudou algo? A gente troca (até 2 por mês)'} />
+            <li set:html={ok + 'Seu perfil no Google configurado e atualizado'} />
+            <li set:html={ok + 'Backup e site sempre no ar'} />
+            <li set:html={ok + 'Relatório de visitas todo mês'} />
+          </ul>
+          <p class="parcelas">Fidelidade de 6 meses. O site é seu, mesmo se cancelar.</p>
+          <a class="btn btn-principal" data-zap="plano-presenca" href={zap("Oi, vi o site da Selari e quero o plano Presença. Meu Instagram é @")} target="_blank" rel="noopener">Quero o Presença</a>
+        </article>
+
+        <article class="pl-card" style="--lado:1;--rf:2.5deg;--yf:8px;--m:5deg">
+          <header class="pl-topo"><h3>Crescimento</h3></header>
+          <p class="pl-preco"><small>R$</small>249<span>/mês</span></p>
+          <p class="pl-sobre"><b>R$ 600</b> para criar o site. Pra quem quer a agenda cheia.</p>
+          <ul class="lista">
+            <li set:html={ok + 'Tudo do Presença'} />
+            <li set:html={ok + 'Até 4 alterações por mês'} />
+            <li set:html={ok + 'Agendamento online no site'} />
+            <li set:html={ok + 'Pedido de avaliação no Google depois do atendimento'} />
+          </ul>
+          <p class="parcelas">Fidelidade de 6 meses.</p>
+          <a class="btn btn-sec" data-zap="plano-crescimento" href={zap("Oi, vi o site da Selari e quero o plano Crescimento. Meu Instagram é @")} target="_blank" rel="noopener">Quero o Crescimento</a>
+        </article>
+      </div>
+    </div>
+
+    <div class="nao-e pl-sob">
+      <h3>Loja virtual ou sistema?</h3>
+      <p>Se você precisa de loja completa, sistema com login ou site com muitas páginas, nenhum desses planos serve. A gente monta sob medida.</p>
+      <a class="btn btn-sec" data-zap="sob-medida" href={zap("Oi, vi o site da Selari e quero um orçamento sob medida.")} target="_blank" rel="noopener">Pedir orçamento</a>
+    </div>
+
+    <details class="comparar" id="comparar">
+      <summary><span>O que olhar antes de escolher</span></summary>
+      <div class="tabela-box">
+        <table>
+          <thead><tr><th scope="col">Opção</th><th scope="col">Quem pesquisa no Google vê</th><th scope="col">Quem cuida depois</th><th scope="col">Quem monta</th><th scope="col">Prazo</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Só Instagram</th><td data-rotulo="No Google">Só o perfil</td><td data-rotulo="Quem cuida">Você</td><td data-rotulo="Quem monta">Você</td><td data-rotulo="Prazo">Na hora</td></tr>
+            <tr><th scope="row">Linktree</th><td data-rotulo="No Google">Uma página de links</td><td data-rotulo="Quem cuida">Você</td><td data-rotulo="Quem monta">Você</td><td data-rotulo="Prazo">Na hora</td></tr>
+            <tr><th scope="row">Fazer sozinho no Wix</th><td data-rotulo="No Google">Seu site</td><td data-rotulo="Quem cuida">Você, e o plano pago todo mês</td><td data-rotulo="Quem monta">Você</td><td data-rotulo="Prazo">O tempo que você tiver</td></tr>
+            <tr><th scope="row">Agência tradicional</th><td data-rotulo="No Google">Seu site</td><td data-rotulo="Quem cuida">Varia, quase sempre cobrado à parte</td><td data-rotulo="Quem monta">A agência</td><td data-rotulo="Prazo">Varia</td></tr>
+            <tr class="selari"><th scope="row">Selari</th><td data-rotulo="No Google">Seu site e seu perfil no Google</td><td data-rotulo="Quem cuida">A gente, todo mês</td><td data-rotulo="Quem monta">A gente</td><td data-rotulo="Prazo">Até 3 dias úteis</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</section>
+
+<style>
+  .planos-sec h2 span { color: var(--neblina); display: block; }
+  .pl-pista { position: relative; }
+  .pl-leque {
+    --k: 1;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch;
+    max-width: 1080px; margin-inline: auto;
+  }
+  /* Fechado (--k 0): os dos lados ficam inteiros atrás do Presença, um pouco menores.
+     Abrindo: saem de trás e se inclinam para fora no meio do caminho (--b vai de 0 a 1 e volta a 0), como um leque.
+     Aberto (--k 1): cada um no seu lugar, mas meio torto (--rf, --yf), como cartas jogadas na mesa. */
+  .pl-card {
+    --f: calc(1 - var(--k)); --b: 0;
+    position: relative; z-index: 1;
+    display: grid; gap: 16px; align-content: start; grid-template-rows: auto auto auto 1fr auto auto;
+    padding: 26px 24px; border-radius: 22px; border: 1px solid var(--border); background: #0F1222;
+    transform-origin: 50% 100%;
+    transform:
+      translateX(calc(var(--lado) * var(--f) * (-100% - 16px)))
+      translateY(calc(var(--yf) * var(--k) + var(--f) * 20px - var(--b) * 24px))
+      rotate(calc(var(--rf) * var(--k) + var(--lado) * var(--b) * 8deg))
+      scale(calc(1 - var(--f) * .1));
+    will-change: transform;
+  }
+  .pl-destaque {
+    z-index: 2;
+    border-color: transparent;
+    background:
+      linear-gradient(#0F1222, #0F1222) padding-box,
+      radial-gradient(70% 60% at 100% 0, rgba(255, 228, 92, .9), var(--border) 70%) border-box;
+  }
+  .pl-topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .pl-topo h3 { font-size: 22px; letter-spacing: -0.02em; }
+  .pl-selo { font-family: var(--mono); font-size: 12px; color: var(--breu); background: var(--vagalume); border-radius: 999px; padding: 4px 12px; }
+  .pl-preco { font-family: var(--display); font-weight: 700; font-size: 64px; letter-spacing: -0.05em; line-height: 1; display: flex; align-items: baseline; gap: 6px; margin: 0; }
+  .pl-preco small, .pl-preco span { font-family: var(--sans); font-weight: 400; font-size: 17px; letter-spacing: 0; color: var(--neblina); }
+  .pl-sobre { color: var(--apoio); font-size: 15px; margin: 0; }
+  .pl-sobre b { color: var(--lua); font-weight: 600; }
+  .pl-card .lista { gap: 8px; }
+  .pl-card .lista li { font-size: 15px; line-height: 1.4; }
+  .pl-card .parcelas { margin: 0; font-size: 14px; }
+  .pl-card .btn { width: 100%; }
+  .pl-sob { grid-template-columns: 1fr auto; align-items: center; }
+  .pl-sob h3, .pl-sob p { grid-column: 1; }
+  .pl-sob .btn { grid-column: 2; grid-row: 1 / 3; }
+
+  /* Trava a tela enquanto o leque abre (só quando o leque cabe na tela) */
+  .pl-pista.trava .pl-leque { position: sticky; top: var(--topo, 10svh); }
+
+  @media (max-width: 860px) {
+    .pl-leque { grid-template-columns: 1fr; max-width: 460px; gap: 14px; }
+    .pl-destaque { order: -1; }
+    /* No celular cada card endireita sozinho quando entra na tela */
+    .pl-card {
+      transform-origin: 50% 0;
+      transform: translateY(calc(var(--f) * 50px)) rotate(calc(var(--rf) * .5 * var(--k) + var(--m) * var(--f)));
+    }
+    .pl-preco { font-size: 60px; }
+    .pl-sob { grid-template-columns: 1fr; }
+    .pl-sob .btn { grid-column: 1; grid-row: auto; justify-self: start; }
+  }
+  .pl-leque.rolando .pl-card { --k: 0; }
+</style>
+
+<script>
+  // Leque preso ao scroll. Computador: a tela trava e a rolagem abre o leque (subindo, fecha).
+  // Celular: cada card endireita conforme entra na tela.
+  // Começa a abrir assim que os cards aparecem, não só quando a tela trava. Sem JS ou com "reduzir movimento": tudo aberto.
+  const pista = document.querySelector('.pl-pista') as HTMLElement | null;
+  const leque = document.getElementById('leque');
+  if (pista && leque && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const cards = [...leque.children] as HTMLElement[];
+    const lim = (v: number) => Math.min(1, Math.max(0, v));
+    const celular = window.matchMedia('(max-width: 860px)');
+    let visivel = false, pedido = 0, trava = false;
+
+    // --k: quanto o card já abriu (0 a 1). --b: inclinação extra que sobe e desce no meio do caminho.
+    const poe = (c: HTMLElement, k: number) => {
+      c.style.setProperty('--k', k.toFixed(3));
+      c.style.setProperty('--b', Math.sin(Math.PI * k).toFixed(3));
+    };
+    const topoTrava = () => Math.round(Math.max(84, (window.innerHeight - leque.offsetHeight) / 2));
+    const decide = () => {
+      pista.classList.remove('trava'); pista.style.height = '';
+      // Trava em telas de computador. Se o leque não couber inteiro, ele trava encostado no topo
+      // (a parte de cima dos cards, com nome e preço, é o que importa enquanto abre).
+      trava = !celular.matches && window.innerHeight >= 560;
+      // a pista tem a altura do leque + 45% da tela: é o tempo que a tela fica parada terminando de abrir
+      if (trava) { pista.style.setProperty('--topo', topoTrava() + 'px'); pista.style.height = Math.round(leque.offsetHeight + window.innerHeight * 0.45) + 'px'; }
+      pista.classList.toggle('trava', trava);
+    };
+    const atualiza = () => {
+      pedido = 0;
+      const vh = window.innerHeight;
+      if (celular.matches) {
+        cards.forEach((c) => poe(c, lim((vh - c.getBoundingClientRect().top) / (vh * 0.6))));
+        return;
+      }
+      // Começa a abrir assim que o topo dos cards aparece na tela e termina pouco antes de a tela destravar.
+      const r = pista.getBoundingClientRect();
+      const p = trava
+        ? lim((vh - r.top) / ((vh - topoTrava()) + (r.height - leque.offsetHeight) * 0.85))
+        : lim((vh - r.top) / (vh * 0.9));
+      cards.forEach((c) => poe(c, p));
+    };
+    const pede = () => { if (visivel && !pedido) pedido = requestAnimationFrame(atualiza); };
+    decide();
+    leque.classList.add('rolando');
+    new IntersectionObserver((es) => { visivel = es[0].isIntersecting; pede(); }, { rootMargin: '20% 0px' }).observe(pista);
+    window.addEventListener('scroll', pede, { passive: true });
+    window.addEventListener('resize', () => { decide(); pede(); });
+    visivel = true; atualiza();
+  }
+</script>

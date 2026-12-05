@@ -7,18 +7,50 @@ import Numero from '../components/home/Numero.astro';
 import ComoFunciona from '../components/home/ComoFunciona.astro';
 import Exemplos from '../components/home/Exemplos.astro';
 import Calculadora from '../components/home/Calculadora.astro';
-import Preco from '../components/home/Preco.astro';
+import Planos from '../components/home/Planos.astro';
 import Duvidas from '../components/home/Duvidas.astro';
 import Final from '../components/home/Final.astro';
 import { nichos } from '../data/nichos';
-import { zapBase } from '../data/site';
+import { zapBase, whatsapp } from '../data/site';
 import codigo from '../scripts/home.js?raw';
+
+// Dados invisíveis para o Google e as IAs: quem é a Selari e o que ela vende, com preço.
+// Mudou preço ou plano? Muda aqui também.
+const reais = (preco: number, nome: string, descricao: string, mensal?: number) => ({
+  '@type': 'Offer',
+  name: nome,
+  description: descricao,
+  price: preco,
+  priceCurrency: 'BRL',
+  ...(mensal && {
+    priceSpecification: [
+      { '@type': 'UnitPriceSpecification', name: 'Entrada', price: preco, priceCurrency: 'BRL' },
+      { '@type': 'UnitPriceSpecification', name: 'Mensalidade', price: mensal, priceCurrency: 'BRL', unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } },
+    ],
+  }),
+});
+const dadosGoogle = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Selari',
+  url: 'https://selari.com.br/',
+  description: 'Criação de site para pequenos negócios: site com a cara do Instagram, perfil no Google e botão de WhatsApp, pronto em 3 dias úteis.',
+  telephone: '+' + whatsapp,
+  areaServed: { '@type': 'Country', name: 'Brasil' },
+  priceRange: 'R$ 129 a R$ 600',
+  makesOffer: [
+    reais(400, 'Plano Presença', 'Site, hospedagem, domínio, perfil no Google e até 2 alterações por mês. A primeira mensalidade vence 30 dias depois do site no ar.', 129),
+    reais(597, 'Página', 'Site de uma página, pago uma vez, sem mensalidade. Domínio do 1º ano e hospedagem inclusos.'),
+    reais(600, 'Plano Crescimento', 'Tudo do Presença, agendamento online, pedido de avaliação no Google e até 4 alterações por mês.', 249),
+  ],
+};
 ---
 <Base
   abertura
-  titulo="Selari | Sites para pequenos negócios"
-  descricao="Sites para pequenos negócios: quem você é, serviços, endereço com mapa e botão de WhatsApp. R$ 597, sem mensalidade. Pronto em até 3 dias úteis."
+  titulo="Criação de site para pequenos negócios | Selari"
+  descricao="Site com a cara do seu Instagram, seu negócio no Google e WhatsApp a um clique. R$ 400 de entrada e R$ 129/mês, ou R$ 597 uma vez. Pronto em 3 dias úteis."
 >
+  <script slot="cabeca" type="application/ld+json" set:html={JSON.stringify(dadosGoogle)} />
   <div class="ceu" id="ceu" aria-hidden="true"></div>
   <Hero />
   <Jornada />
@@ -26,7 +58,7 @@ import codigo from '../scripts/home.js?raw';
   <ComoFunciona />
   <Exemplos />
   <Calculadora />
-  <Preco />
+  <Planos />
   <Duvidas />
   <Final />
   <Fragment slot="depois">
