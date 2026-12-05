@@ -185,12 +185,14 @@ section { position: relative; z-index: 2; padding-block: clamp(72px, 10vw, 128px
 .preco-gigante span { color: var(--vagalume); }
 /* Contador que gira (scripts/odometro.ts): o algarismo de verdade fica transparente (segura largura e altura);
    por cima, uma janela do mesmo tamanho onde rola uma fita 0-9 desenhada pelo ::before, uma linha por algarismo */
-.odo { font-weight: inherit; }
+.odo { font-weight: inherit; white-space: nowrap; } /* "R$ 129." nunca quebra no meio */
 .odo-col { position: relative; display: inline-block; color: transparent !important; }
-.odo-jan { position: absolute; inset: 0; overflow: hidden; }
+/* corta só em cima e embaixo: dos lados o algarismo pode passar um pouco do espaço dele (a fonte tem espaçamento apertado) */
+.odo-jan { position: absolute; inset: 0; clip-path: inset(0 -0.3em); }
 .odo-fita { position: absolute; left: 50%; top: 0; transform: translate(-50%, 0); transition: transform 1.4s cubic-bezier(.15, .7, .2, 1); will-change: transform; }
 .odo-fita::before { content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A"; white-space: pre; display: block; line-height: inherit; text-align: center; color: var(--odo-cor, var(--lua)); }
 .numero p { color: var(--apoio); font-size: 19px; }
+#h-num + p b { color: var(--lua); font-weight: 600; }
 
 /* Cartões em bento, no visual de "card iluminado": cabeçalho pequeno, título e texto no centro, barra que enche,
    rodapé mais escuro com ícone e pílula. Cada card tem a sua luz (--luz, em R,G,B) no canto de cima, dentro do card e na borda.

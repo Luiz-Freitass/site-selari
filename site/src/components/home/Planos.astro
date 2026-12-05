@@ -162,14 +162,14 @@ const ok = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ok"/></svg>'
     let visivel = false, pedido = 0, trava = false;
 
     // --k: quanto o card já abriu (0 a 1). --b: inclinação extra que sobe e desce no meio do caminho.
-    // O preço de cada card gira de 0 até o valor quando o card já saiu mais da metade de trás;
-    // quando o leque fecha de novo, o preço volta ao 0 para girar outra vez.
+    // O preço de cada card começa a girar assim que o leque começa a abrir (nunca fica parado no 000);
+    // quando o leque fecha de todo, o preço volta ao 0 para girar outra vez.
     const precos = cards.map((c) => c.querySelector<HTMLElement>('.odo'));
     precos.forEach((o) => o && prepara(o));
     const poe = (c: HTMLElement, k: number) => {
       const o = precos[cards.indexOf(c)];
-      if (o && k > 0.55) gira(o);
-      else if (o && k < 0.1) zera(o);
+      if (o && k > 0.02) gira(o);
+      else if (o && k <= 0) zera(o);
       c.style.setProperty('--k', k.toFixed(3));
       c.style.setProperty('--b', Math.sin(Math.PI * k).toFixed(3));
     };

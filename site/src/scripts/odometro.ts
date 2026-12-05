@@ -17,17 +17,17 @@ export function prepara(el: HTMLElement) {
   const valor = el.dataset.valor || el.textContent || '';
   el.textContent = '';
   [...valor].forEach((ch) => {
+    // o que não é algarismo (R$, ponto, espaço) entra como texto simples, sem girar
+    if (!/\d/.test(ch)) { el.appendChild(document.createTextNode(ch)); return; }
     const col = document.createElement('span');
+    col.className = 'odo-col';
     col.textContent = ch;
-    if (/\d/.test(ch)) {
-      col.className = 'odo-col';
-      // janela do tamanho exato da linha do algarismo; dentro dela, a fita que rola
-      const jan = document.createElement('span');
-      jan.className = 'odo-jan';
-      jan.setAttribute('aria-hidden', 'true');
-      jan.innerHTML = '<span class="odo-fita"></span>';
-      col.appendChild(jan);
-    }
+    // janela do tamanho exato da linha do algarismo; dentro dela, a fita que rola
+    const jan = document.createElement('span');
+    jan.className = 'odo-jan';
+    jan.setAttribute('aria-hidden', 'true');
+    jan.innerHTML = '<span class="odo-fita"></span>';
+    col.appendChild(jan);
     el.appendChild(col);
   });
 }
@@ -41,9 +41,12 @@ export function gira(el: HTMLElement) {
   const digitos = [...valor].filter((c) => /\d/.test(c));
   cols.forEach((f, i) => {
     const alvo = VOLTAS * 10 + Number(digitos[i]);
-    const linha = (f.parentElement as HTMLElement).offsetHeight; // cada algarismo da fita ocupa uma linha
+    // Cada algarismo da fita ocupa uma linha. A conta é feita em "em" (proporcional à fonte), e não em pixels,
+    // para o número continuar no lugar se a tela mudar de tamanho depois do giro (a fonte do título muda com a tela).
+    const cs = getComputedStyle(f);
+    const linha = parseFloat(cs.lineHeight) / parseFloat(cs.fontSize) || 1;
     f.style.transitionDuration = (1.1 + i * 0.35).toFixed(2) + 's';
-    requestAnimationFrame(() => { f.style.transform = `translate(-50%, ${-alvo * linha}px)`; });
+    requestAnimationFrame(() => { f.style.transform = `translate(-50%, ${(-alvo * linha).toFixed(4)}em)`; });
   });
 }
 
