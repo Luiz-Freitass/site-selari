@@ -60,11 +60,33 @@ const ok = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ok"/></svg>'
       </div>
     </div>
 
-    <div class="nao-e pl-sob">
-      <h3>Loja virtual ou sistema?</h3>
-      <p>Se você precisa de loja completa, sistema com login ou site com muitas páginas, nenhum desses planos serve. A gente monta sob medida.</p>
-      <a class="btn btn-sec" data-zap="sob-medida" href={zap("Oi, vi o site da Selari e quero um orçamento sob medida.")} target="_blank" rel="noopener">Pedir orçamento</a>
-    </div>
+    <!-- Sob medida: card largo embaixo do leque (não é um 4º plano). Luz azul-lua para se diferenciar do Presença. -->
+    <article class="pl-sob" aria-labelledby="h-sob">
+      <div class="pl-sob-texto">
+        <p class="rotulo">Sob medida</p>
+        <h3 id="h-sob">Loja virtual ou sistema interno?</h3>
+        <p>Quando o projeto é maior que um site, a gente monta do jeito do seu negócio. O escopo é fechado por escrito antes de começar, e projetos grandes são entregues em fases.</p>
+        <ul class="pl-sob-itens">
+          <li>Loja na Nuvemshop ou Shopify</li>
+          <li>Painel interno</li>
+          <li>Integração entre ferramentas</li>
+          <li>Site com várias páginas</li>
+        </ul>
+        <a class="btn btn-sec" data-zap="sob-medida" href={zap("Oi, vi o site da Selari e quero conversar sobre um projeto sob medida.")} target="_blank" rel="noopener">Conversar sobre o projeto</a>
+      </div>
+      <!-- Desenho: uma janela com loja (carrinho e produtos) e um painel (gráfico), em traço azul-lua -->
+      <svg class="pl-sob-arte" viewBox="0 0 260 190" aria-hidden="true">
+        <rect x="8" y="8" width="244" height="174" rx="14"/>
+        <path d="M8 36h244"/>
+        <circle cx="26" cy="22" r="3.5"/><circle cx="40" cy="22" r="3.5"/><circle cx="54" cy="22" r="3.5"/>
+        <rect x="26" y="54" width="62" height="54" rx="8"/><rect x="99" y="54" width="62" height="54" rx="8"/>
+        <path d="M26 122h62M26 134h40M99 122h62M99 134h40"/>
+        <rect x="176" y="54" width="58" height="110" rx="8"/>
+        <path class="pl-sob-luz" d="M186 146l12-16 10 8 16-24"/>
+        <path d="M186 80h38M186 92h26"/>
+        <path class="pl-sob-luz" d="M48 158h6l4 10h20l4-8H60"/><circle class="pl-sob-luz" cx="64" cy="174" r="2"/><circle class="pl-sob-luz" cx="76" cy="174" r="2"/>
+      </svg>
+    </article>
 
     <details class="comparar" id="comparar">
       <summary><span>O que olhar antes de escolher</span></summary>
@@ -126,9 +148,26 @@ const ok = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ok"/></svg>'
   .pl-card .lista li { font-size: 15px; line-height: 1.4; }
   .pl-card .parcelas { margin: 0; font-size: 14px; }
   .pl-card .btn { width: 100%; }
-  .pl-sob { grid-template-columns: 1fr auto; align-items: center; }
-  .pl-sob h3, .pl-sob p { grid-column: 1; }
-  .pl-sob .btn { grid-column: 2; grid-row: 1 / 3; }
+  .pl-sob {
+    max-width: 1080px; margin: 28px auto 0;
+    display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; align-items: center;
+    padding: 32px 36px; border-radius: 22px;
+    border: 1px solid transparent;
+    /* fundo levemente azulado no canto e borda acesa em azul-lua, como se uma luz batesse pelo canto de cima */
+    background:
+      radial-gradient(70% 120% at 0 0, rgba(201, 209, 230, .09), transparent 60%) padding-box,
+      linear-gradient(#0F1222, #0F1222) padding-box,
+      radial-gradient(55% 140% at 0 0, rgba(201, 209, 230, .95), rgba(201, 209, 230, .35) 45%, var(--border) 80%) border-box;
+  }
+  .pl-sob-texto { display: grid; gap: 14px; justify-items: start; }
+  .pl-sob h3 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.03em; }
+  .pl-sob-texto > p:not(.rotulo) { color: var(--apoio); font-size: 16px; max-width: 58ch; margin: 0; }
+  .pl-sob-itens { list-style: none; margin: 4px 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pl-sob-itens li { font-size: 14px; color: var(--asa); border: 1px solid var(--border); background: #141933; border-radius: 8px; padding: 6px 12px; }
+  .pl-sob .btn { border-color: rgba(201, 209, 230, .5); }
+  .pl-sob .btn:hover { border-color: var(--asa); }
+  .pl-sob-arte { width: 100%; height: auto; fill: none; stroke: var(--neblina); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .pl-sob-arte .pl-sob-luz { stroke: var(--asa); stroke-width: 2.2; }
 
   /* Trava a tela enquanto o leque abre (só quando o leque cabe na tela) */
   .pl-pista.trava .pl-leque { position: sticky; top: var(--topo, 10svh); }
@@ -142,8 +181,9 @@ const ok = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ok"/></svg>'
       transform: translateY(calc(var(--f) * 50px)) rotate(calc(var(--rf) * .5 * var(--k) + var(--m) * var(--f)));
     }
     .pl-preco { font-size: 60px; }
-    .pl-sob { grid-template-columns: 1fr; }
-    .pl-sob .btn { grid-column: 1; grid-row: auto; justify-self: start; }
+    .pl-sob { grid-template-columns: 1fr; padding: 24px 22px; gap: 20px; max-width: 460px; }
+    .pl-sob-arte { order: -1; width: 180px; }
+    .pl-sob .btn { width: 100%; }
   }
   .pl-leque.rolando .pl-card { --k: 0; }
 </style>
