@@ -188,7 +188,12 @@ section { position: relative; z-index: 2; padding-block: clamp(72px, 10vw, 128px
 .odo { font-weight: inherit; white-space: nowrap; } /* "R$ 129." nunca quebra no meio */
 .odo-col { position: relative; display: inline-block; color: transparent !important; }
 /* corta só em cima e embaixo: dos lados o algarismo pode passar um pouco do espaço dele (a fonte tem espaçamento apertado) */
-.odo-jan { position: absolute; inset: 0; clip-path: inset(0 -0.3em); }
+/* janela um pouco mais larga que o algarismo (o espaçamento negativo da fonte cortava o 9 e o 2) e cortando só o que sai dela.
+   overflow em vez de clip-path: no Safari do iPhone o clip-path com a fita girando por dentro às vezes travava no meio do giro. */
+.odo-jan { position: absolute; top: 0; bottom: 0; left: -0.3em; right: -0.3em; overflow: hidden; }
+/* Terminou de girar: a fita sai e fica o número de verdade, parado. Assim, se o celular engasgar na animação, o número final aparece certo mesmo assim. */
+.odo[data-odo="fim"] .odo-jan { display: none; }
+.odo[data-odo="fim"] .odo-col { color: inherit !important; }
 .odo-fita { position: absolute; left: 50%; top: 0; transform: translate(-50%, 0); transition: transform 1.4s cubic-bezier(.15, .7, .2, 1); will-change: transform; }
 .odo-fita::before { content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A"; white-space: pre; display: block; line-height: inherit; text-align: center; color: var(--odo-cor, var(--lua)); }
 .numero p { color: var(--apoio); font-size: 19px; }

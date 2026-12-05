@@ -39,20 +39,28 @@ export function gira(el: HTMLElement) {
   const valor = el.dataset.valor || '';
   const cols = [...el.querySelectorAll<HTMLElement>('.odo-fita')];
   const digitos = [...valor].filter((c) => /\d/.test(c));
+  let maior = 0;
   cols.forEach((f, i) => {
     const alvo = VOLTAS * 10 + Number(digitos[i]);
     // Cada algarismo da fita ocupa uma linha. A conta é feita em "em" (proporcional à fonte), e não em pixels,
     // para o número continuar no lugar se a tela mudar de tamanho depois do giro (a fonte do título muda com a tela).
     const cs = getComputedStyle(f);
     const linha = parseFloat(cs.lineHeight) / parseFloat(cs.fontSize) || 1;
-    f.style.transitionDuration = (1.1 + i * 0.35).toFixed(2) + 's';
+    const dura = 1.1 + i * 0.35;
+    maior = Math.max(maior, dura);
+    f.style.transitionDuration = dura.toFixed(2) + 's';
     requestAnimationFrame(() => { f.style.transform = `translate(-50%, ${(-alvo * linha).toFixed(4)}em)`; });
   });
+  // Acabou o giro: troca a fita pelo número de verdade (ver .odo[data-odo="fim"] no CSS).
+  // Por tempo, e não por "transitionend", porque o celular às vezes não avisa o fim da animação.
+  window.clearTimeout(Number(el.dataset.odoTimer));
+  el.dataset.odoTimer = String(window.setTimeout(() => { if (el.dataset.odo === 'girou') el.dataset.odo = 'fim'; }, maior * 1000 + 150));
 }
 
 // Volta para o 0 sem animação, para poder girar de novo (o leque dos planos zera quando fecha).
 export function zera(el: HTMLElement) {
-  if (el.dataset.odo !== 'girou') return;
+  if (el.dataset.odo !== 'girou' && el.dataset.odo !== 'fim') return;
+  window.clearTimeout(Number(el.dataset.odoTimer));
   el.dataset.odo = 'pronto';
   el.querySelectorAll<HTMLElement>('.odo-fita').forEach((f) => {
     f.style.transition = 'none';
