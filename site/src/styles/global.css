@@ -263,6 +263,9 @@ section { position: relative; z-index: 2; padding-block: clamp(72px, 10vw, 128px
 .exemplo-capa strong { position: relative; font-family: var(--display); font-size: 30px; letter-spacing: -0.03em; line-height: 1; }
 .exemplo-info { padding: 20px 22px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
 .exemplo-info p { color: var(--apoio); font-size: 15px; }
+.depo { flex-basis: 100%; margin: 0 0 4px; padding: 0 0 18px; border-bottom: 1px solid var(--border); }
+.exemplo-info .depo p { color: var(--lua); font-family: var(--display); font-size: clamp(18px, 2.2vw, 21px); line-height: 1.4; letter-spacing: -0.01em; }
+.depo cite { display: block; margin-top: 10px; font-style: normal; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--apoio); }
 .em-breve { font-family: var(--mono); font-size: 12px; letter-spacing: .02em; color: var(--neblina); border: 1px dashed var(--border); border-radius: var(--r-p); padding: 8px 14px; }
 
 /* Calculadora */
